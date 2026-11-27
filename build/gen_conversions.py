@@ -113,7 +113,7 @@ def build(p):
     title = p['title'] + ' Converter'
     desc = 'Convert %s to %s instantly. %s. Free, no sign-up, works in your browser.' % (p['title'].split(' to ')[0].lower(), p['title'].split(' to ')[1].lower(), p['desc'])
     t = top0
-    t = t.replace('<title>Universal Converter | MadeByWaleed</title>', '<title>%s | MadeByWaleed</title>' % title)
+    t = t.replace('<title>Unit Converter – Tola, Kg, Marla, Kanal and More | MadeByWaleed</title>', '<title>%s | MadeByWaleed</title>' % title)
     t = re.sub(r'<meta name="description" content="[^"]*">', lambda m: '<meta name="description" content="%s">' % desc, t, 1)
     t = re.sub(r'<meta property="og:title" content="[^"]*">', '<meta property="og:title" content="%s">' % title, t, 1)
     t = re.sub(r'<meta property="og:description" content="[^"]*">', lambda m: '<meta property="og:description" content="%s">' % desc, t, 1)
