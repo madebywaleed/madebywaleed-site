@@ -15,8 +15,9 @@ F = {  # factor to base unit
 }
 def conv(p, v):
     if p['cat'] == 'Temperature':
-        if p['from'].startswith('Celsius'): return v * 9 / 5 + 32
-        return (v - 32) * 5 / 9
+        f, t = p['from'], p['to']
+        k = v + 273.15 if f.startswith('Celsius') else (v - 32) * 5 / 9 + 273.15 if f.startswith('Fahrenheit') else v
+        return k - 273.15 if t.startswith('Celsius') else (k - 273.15) * 9 / 5 + 32 if t.startswith('Fahrenheit') else k
     return v * F[p['from']] / F[p['to']]
 def num(x):
     s = ('%.4f' % x).rstrip('0').rstrip('.')
@@ -102,8 +103,12 @@ P = [
   samples=[1,2,5,6,10,12,24,36], rsamples=[1,5,10,30,50,100,150,180],
   faqs=[("How many cm is 1 inch?","1 inch is exactly 2.54 centimetres."),("How many cm is 1 foot?","1 foot is 12 inches, which is 30.48 centimetres."),("How many inches is 1 cm?","1 centimetre is about 0.3937 inches.")]),
 ]
+import sys; sys.path.insert(0, 'build')
+import conv_extra
+F.update(conv_extra.FACTORS); conv_extra.FACTORS_ALL = F
+P += conv_extra.make_all(num, conv)
 PAGES = {p['slug']: p for p in P}
-GROUPS = {'weight':'Weight', 'land':'Land area', 'temp':'Temperature', 'length':'Length'}
+GROUPS = {'length':'Length', 'weight':'Weight', 'land':'Land area', 'volume':'Volume', 'temp':'Temperature', 'speed':'Speed', 'time':'Time'}
 
 def row(p, a, b, ua, ub):
     return '<tr><td>%s %s</td><td>%s %s</td></tr>' % (num(a), ua, num(b), ub)
