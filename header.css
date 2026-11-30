@@ -1,6 +1,6 @@
 
 /* Shared header for madeby pages: desktop pill nav with hover dropdowns, mobile menu with tap dropdowns. */
-:root { --black:#2A3547; --white:#fff; }
+:root { --black:#0A0A0A; --white:#fff; }
 header.site-header { display:block; flex-wrap:nowrap; margin:0; padding-inline:0; border:0; }
 .site-header { position: absolute; top: 0; left: 0; right: 0; width: 100%; z-index: 50; padding-top: .75rem; pointer-events: none; }
 .site-header .wrap { width:100%; box-sizing:border-box; display:flex; flex-direction:row; flex-wrap:nowrap; align-items:center; justify-content:space-between; margin-top:0; margin-bottom:0; align-items:center; justify-content:space-between; gap:1rem; position:relative; pointer-events:auto; max-width:82rem; margin-inline:auto; padding:.35rem clamp(1.25rem,4vw,2.5rem); border:1px solid transparent; border-radius:999px; }
@@ -16,7 +16,7 @@ header.site-header { display:block; flex-wrap:nowrap; margin:0; padding-inline:0
 /* The .dd box starts at the trigger's bottom edge (padding bridges the gap), so the pointer can move into it. */
 .nav-dd .dd { display:none; position:absolute; top:100%; left:50%; transform:translateX(-50%); padding-top:.5rem; z-index:40; min-width:14rem; }
 .nav-dd:hover .dd, .nav-dd:has(:focus-visible) .dd { display:block; }
-.dd-panel { display:flex; flex-direction:column; gap:.1rem; padding:.6rem; background:#2A3547; color:#fff; border-radius:1rem; box-shadow:0 18px 40px rgba(0,0,0,.25); }
+.dd-panel { display:flex; flex-direction:column; gap:.1rem; padding:.6rem; background:#0A0A0A; color:#fff; border-radius:1rem; box-shadow:0 18px 40px rgba(0,0,0,.25); }
 .nav .dd-panel a { color:#fff; text-decoration:none; font-family: var(--font-mono, "JetBrains Mono", monospace); font-size:.82rem; font-weight:500; padding:.5rem .8rem; border-radius:.6rem; white-space:nowrap; }
 .nav .dd-panel a:hover, .nav .dd-panel a:focus-visible { background:rgba(255,255,255,.14); outline:none; }
 .dd-h { margin:.5rem .8rem .2rem; font-family: var(--font-mono, "JetBrains Mono", monospace); font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; opacity:.6; color:#fff; }
@@ -40,7 +40,7 @@ header.site-header { display:block; flex-wrap:nowrap; margin:0; padding-inline:0
 .nav-dd:hover > .nav-dd-btn, .nav-dd:has(:focus-visible) > .nav-dd-btn { background: var(--black); color: var(--white); }
 .nav-dd:hover > .nav-dd-btn::after, .nav-dd:has(:focus-visible) > .nav-dd-btn::after { transform: translateY(.1em) rotate(-135deg); }
 .nav .dd-panel a { transition: background .15s, color .15s; }
-.nav .dd-panel a:hover, .nav .dd-panel a:focus-visible { background: #fff; color: #2A3547; }
+.nav .dd-panel a:hover, .nav .dd-panel a:focus-visible { background: #fff; color: #0A0A0A; }
 .nav .dd-panel a.dd-all { font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; opacity: .65; padding: .3rem .8rem .55rem; margin-bottom: .3rem; border-radius: 0; border-bottom: 1px solid rgba(255,255,255,.2); background: none; color: #fff; }
 .nav .dd-panel a.dd-all:hover, .nav .dd-panel a.dd-all:focus-visible { background: none; color: #fff; opacity: 1; }
 .nav .dd-panel a.dd-all::after { content: " \2192"; }

@@ -94,7 +94,7 @@ a.tile:hover { background: rgba(255,255,255,0.75); }
 .doc h3 { font-size: clamp(1.2rem, 2.4vw, 1.5rem); line-height: 1.15; letter-spacing: -0.03em; margin: 2.2rem 0 0; }
 
 /* ===== Theme: Blurple primary, Emerald accent, Blackish text ===== */
-:root { --blurple:#5A78F0; --blurple-deep:#4561D6; --blackish:#2A3547; --snorlax:#5A6A85; --smoke:#ADB0BB; --bean:#FA5F69; --beer:#F8AF19; --monster:#13DE94; --water:#26C6F9; }
+:root { --blurple:#5A78F0; --blurple-deep:#4561D6; --blackish:#0A0A0A; --snorlax:#5A6A85; --smoke:#ADB0BB; --bean:#FA5F69; --beer:#F8AF19; --monster:#13DE94; --water:#26C6F9; }
 .term { background:#0a0a0a; }
 .button, .site-header .button { background:var(--blurple) !important; border-color:var(--blurple) !important; color:#fff !important; }
 .button:hover, .site-header .button:hover { background:var(--blurple-deep) !important; border-color:var(--blurple-deep) !important; color:#fff !important; }

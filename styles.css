@@ -3,7 +3,7 @@
    rounded cards, a dark stacked-cards section and a giant closing statement. */
 
 :root {
-  --black: #2A3547;
+  --black: #0A0A0A;
   --white: #ffffff;
   --bg: #F7F8FD;
   --card: #EEF1FA;
@@ -42,7 +42,7 @@ body {
 svg { display: block; max-width: 100%; }
 a { color: inherit; text-underline-offset: 0.2em; }
 p { margin: 0; }
-:focus-visible { outline: 3px solid #2A3547; outline-offset: 3px; }
+:focus-visible { outline: 3px solid #0A0A0A; outline-offset: 3px; }
 .cta :focus-visible, .finale :focus-visible, .process :focus-visible, .site-footer :focus-visible { outline-color: #fff; }
 [id] { scroll-margin-top: var(--header); }
 
@@ -246,9 +246,9 @@ h3 { font-size: clamp(1.9rem, 3.4vw, 2.9rem); }
 .step h3 { font-size: clamp(2.2rem, 4.4vw, 3.8rem); margin-bottom: 0.9rem; }
 .step p { max-width: 26rem; font-weight: 500; }
 .step-art { display: grid; place-items: center; font-family: var(--font-display); font-weight: 700; letter-spacing: -0.06em; font-size: clamp(8rem, 18vw, 16rem); line-height: 1; }
-.s1 .step-art { background: #ffffff; color: #2A3547; }
-.s2 .step-art { background: #E3E6EE; color: #2A3547; }
-.s3 .step-art { background: #ADB0BB; color: #2A3547; }
+.s1 .step-art { background: #ffffff; color: #0A0A0A; }
+.s2 .step-art { background: #E3E6EE; color: #0A0A0A; }
+.s3 .step-art { background: #ADB0BB; color: #0A0A0A; }
 .s4 .step-art { background: #6e6e6a; color: #fff; }
 .s5 .step-art { background: #2a2a2a; color: #fff; }
 

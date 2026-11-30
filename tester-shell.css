@@ -1,6 +1,6 @@
 /* Shared look for the device testers: compact title, tool at the top, plain background.
    Matches the Keyboard, Mouse and Gamepad testers. */
-:root { --bg:#F7F8FD; --surface:#EEF1FA; --fg:#2A3547; --muted:#5A6A85; --line:#E3E6EE; --done:#4561D6; --mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; --display:"Instrument Sans", system-ui, sans-serif; }
+:root { --bg:#F7F8FD; --surface:#EEF1FA; --fg:#0A0A0A; --muted:#5A6A85; --line:#E3E6EE; --done:#4561D6; --mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; --display:"Instrument Sans", system-ui, sans-serif; }
 html { color-scheme: light; }
 body.tester { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--display); font-size: 15px; line-height: 1.5;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 84px 40px; }
