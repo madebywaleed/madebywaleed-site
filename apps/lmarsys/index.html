@@ -8,10 +8,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>LmarSys | MadeByWaleed</title>
-  <meta name="description" content="LmarSys is a solar monitor for Deye-based inverters such as Inverex, Deye and Sunsynk. See solar, battery, grid and home power live on one screen. Try the demo.">
+  <meta name="description" content="LmarSys is an Android solar monitor for Deye-based inverters such as Inverex, Deye and Sunsynk. See solar, battery, grid and home power live on one screen. Try the demo.">
   <meta name="theme-color" content="#F7F8FD">
   <meta property="og:title" content="LmarSys | MadeByWaleed">
-  <meta property="og:description" content="LmarSys is a solar monitor for Deye-based inverters such as Inverex, Deye and Sunsynk. See solar, battery, grid and home power live on one screen. Try the demo.">
+  <meta property="og:description" content="LmarSys is an Android solar monitor for Deye-based inverters such as Inverex, Deye and Sunsynk. See solar, battery, grid and home power live on one screen. Try the demo.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="MadeByWaleed">
   <meta name="twitter:card" content="summary">
@@ -27,7 +27,7 @@
   <link rel="stylesheet" href="/dev.css">
   <script src="/script.js" defer></script>
 <link rel="stylesheet" href="/header.css"><style>.site-header{font-family:"Instrument Sans",system-ui,sans-serif;font-size:17px;line-height:1.5}.site-header .nav > a,.site-header .nav-dd-btn{font-size:.82rem}</style>
-  <link rel="stylesheet" href="/apps/lmarsys/solar.css">
+  <style>.lm-phone{max-width:400px;margin:1.5rem auto;padding:10px;border-radius:44px;background:#12141c}.lm-phone iframe{display:block;width:100%;height:min(780px,82vh);border:0;border-radius:34px;background:#dde4f0}.lm-note{max-width:400px;margin:0 auto;text-align:center;font-size:.9rem}</style>
   <meta name="google-adsense-account" content="ca-pub-1356293872894760">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1356293872894760"
      crossorigin="anonymous"></script>
@@ -49,47 +49,33 @@
     <section class="hero page-hero">
       <div class="wrap">
         <h1>LmarSys<span class="dot">.</span></h1>
-        <p class="lead">A solar monitor for your inverter. See solar, battery, grid and home power live on one screen.</p>
-        <p class="note-line"><span class="tag" style="border:1.5px solid var(--black);border-radius:999px;padding:0 .7rem;font-size:.72rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase">Demo available</span> <span class="tag" style="border:1.5px solid var(--black);border-radius:999px;padding:0 .7rem;font-size:.72rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase">PC version (early) &middot; Android app coming soon</span></p>
+        <p class="lead">A solar monitor for your inverter, on your Android phone. See solar, battery, grid and home power live on one screen.</p>
+        <p class="note-line"><span class="tag" style="border:1.5px solid var(--black);border-radius:999px;padding:0 .7rem;font-size:.72rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase">Android app in testing</span> <span class="tag" style="border:1.5px solid var(--black);border-radius:999px;padding:0 .7rem;font-size:.72rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase">Demo available</span></p>
       </div>
     </section>
     <section class="section tight">
       <div class="wrap">
         <p class="eyebrow">// live demo</p><h2>Try the demo<span class="dot">.</span></h2>
-        <p>These numbers are simulated in your browser so you can see how LmarSys looks. They are not from a real inverter.</p>
-        <div class="sm-app" id="sm-app">
-          <div class="sm-top">
-            <h3 class="sm-title">Home solar system</h3>
-            <div class="sm-controls">
-              <span class="sm-badge online" id="sm-badge"><i></i><span id="sm-badge-t">Online (demo)</span></span>
-              <label class="sm-toggle"><input type="checkbox" id="sm-demo" checked> Demo mode</label>
-            </div>
-          </div>
-          <div class="sm-glass sm-flow" id="sm-flow"></div>
-          <div class="sm-grid-cards">
-            <div class="sm-glass sm-card"><div class="k">Battery</div>
-              <div class="sm-gauge"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="7"/><circle id="sm-ring" cx="32" cy="32" r="26" fill="none" stroke="#3ddc97" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 163.4" transform="rotate(-90 32 32)"/></svg>
-              <div><div class="v" id="sm-soc">0%</div><div class="s" id="sm-soc-sub">&nbsp;</div></div></div></div>
-            <div class="sm-glass sm-card"><div class="k">Solar now</div><div class="v" id="sm-pv">0 W</div><div class="s" id="sm-pv-sub">&nbsp;</div></div>
-            <div class="sm-glass sm-card"><div class="k">Generated today</div><div class="v" id="sm-daily">0 kWh</div><div class="s">Since midnight</div></div>
-            <div class="sm-glass sm-card"><div class="k">Grid (WAPDA)</div><div class="v" id="sm-gridst">&mdash;</div><div class="s" id="sm-grid-sub">&nbsp;</div></div>
-            <div class="sm-glass sm-card"><div class="k">Inverter</div><div class="v" id="sm-temp">0 &deg;C</div><div class="s" id="sm-temp-sub">&nbsp;</div></div>
-          </div>
-          <div class="sm-glass sm-chart"><div id="sm-analytics"></div></div>
-          <p class="sm-note">Switch Demo mode off to see the Offline state. Moving dots show which way power flows, and move faster when more power is flowing. The analytics section below uses simulated history, so you can try the 60 minute to all-time views.</p>
-        </div>
-        <script src="/apps/lmarsys/analytics.js" defer></script>
-        <script src="/apps/lmarsys/solar.js" defer></script>
+        <p>This is the Android app&rsquo;s own screen, running on made-up numbers in your browser. They are not from a real inverter.</p>
+        <div class="lm-phone"><iframe src="/apps/lmarsys/demo/" title="LmarSys app demo with simulated numbers" loading="lazy"></iframe></div>
+        <p class="lm-note">Scroll inside the phone to see more. The demo changes every few seconds between charging, discharging and exporting, so you can watch the power lines change direction.</p>
       </div>
     </section>
     <section class="section tight">
       <div class="wrap">
         <div class="support">
           <p class="eyebrow">// about</p><h2>About LmarSys<span class="dot">.</span></h2>
-          <p>LmarSys reads your inverter through its Wi-Fi data logger and shows you what is happening right now: how much your panels make, how full your battery is, whether you are using grid power, and how much your home uses.</p>
-          <p>It starts with Deye-based inverters that use a Solarman Wi-Fi logger, such as Inverex, Deye and Sunsynk units. More brands may follow later, because each brand needs its own setup.</p>
-          <p>Your inverter data stays on your own network. LmarSys does not need an account and does not send your readings to us.</p>
-          <p><strong>Where it stands:</strong> the dashboard has been tested only with a simulated logger. It still needs testing on real inverters, so some values may need adjusting on your unit. A PC version (early, free) can be downloaded below. The Android app is planned and has no store link yet.</p><p><a class="button" href="/apps/lmarsys/lmarsys-pc.zip" download>Download PC version (zip, 35 KB)</a></p><p>It needs Python on a Windows, Mac or Linux computer on the same Wi-Fi as your inverter. Unzip it and follow the README inside.</p>
+          <p>LmarSys reads your inverter through its Wi-Fi data logger and shows you what is happening right now: how much your panels make, whether your battery is charging or discharging, whether you are using grid power, and how much your home uses.</p>
+          <ul>
+            <li>Power lines from solar, battery and grid to your home, with each source&rsquo;s share.</li>
+            <li>Dials for solar power and for the battery, with its voltage between the low and high of the last 24 hours.</li>
+            <li>Energy totals and a 24-hour graph you can pinch to zoom.</li>
+            <li>Local weather, if you choose your city.</li>
+            <li>History saved on your phone.</li>
+          </ul>
+          <p>It starts with Deye-based inverters that use a Solarman Wi-Fi logger, such as Inverex, Deye and Sunsynk units. More brands may follow later, because each brand needs its own setup. Your phone needs Android 8 or newer and has to be on the same Wi-Fi as the logger.</p>
+          <p>Your inverter readings stay on your phone. LmarSys does not need an account and does not send your readings to us.</p>
+          <p><strong>Where it stands:</strong> the Android app is in testing on a real inverter. Other models may need adjustments. It is not on Google Play yet and there is no public download.</p>
           <p>LmarSys is not affiliated with or endorsed by Inverex, Deye, Sunsynk or Solarman. Those names are used only to say which inverters it is designed to work with.</p>
           <p><a href="/apps/lmarsys/privacy">Privacy policy</a> &middot; <a href="/apps/lmarsys/support">Support</a></p>
         </div>

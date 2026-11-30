@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#c9d4e6">
+<title>LmarSys demo</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#1c2433;--mut:#64708a;--red:#e8472b;--yel:#eef21a;--grey:#c3c9d4;--slate:#26324a;--ok:#1f9d6b;--grid:#2a8fd6;}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%}
+  body{font-family:"Space Grotesk","Segoe UI",Roboto,system-ui,-apple-system,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums;
+       background:linear-gradient(180deg,#dde4f0 0%,#c3cfe4 45%,#a9b9d8 100%) fixed;overflow-x:hidden}
+  #scene{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+  .app{position:relative;z-index:1;max-width:480px;margin:0 auto;min-height:100%;padding:0 12px calc(28px + env(safe-area-inset-bottom))}
+  header{display:flex;align-items:center;justify-content:space-between;padding:calc(16px + env(safe-area-inset-top)) 6px 8px}
+  .brand{display:flex;align-items:center;gap:8px;font-weight:600;font-size:1.05rem;letter-spacing:-.01em}
+  .brand svg{width:26px;height:26px}
+  .hr{display:flex;align-items:center;gap:10px;font-size:.74rem}
+  .hr i{width:1px;height:20px;background:rgba(28,36,51,.35)}
+  .stat{line-height:1.15;font-size:.64rem;color:var(--mut)}.stat b{display:block;font-size:.72rem;color:var(--ink);font-weight:600}
+  .stat.on b{color:var(--ok)}.stat.off b{color:var(--red)}
+  .gear{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--ink);background:rgba(255,255,255,.55);backdrop-filter:blur(10px);text-decoration:none}
+  .gear svg{width:19px;height:19px}
+  .banner{display:none;margin:0 0 10px;padding:10px 14px;border-radius:16px;background:rgba(255,218,214,.95);color:#93000a;font-size:.82rem}.banner.show{display:block}
+  .view{display:block}
+  .glass{background:rgba(255,255,255,.74);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:24px;padding:16px 18px;margin-bottom:12px;box-shadow:0 2px 10px rgba(30,45,80,.08)}
+  .glass h3{margin:0 0 6px;font-weight:600;font-size:1.05rem}
+  .mut{color:var(--mut);font-size:.8rem}
+  .dialwrap{position:relative}
+  .dialwrap svg{width:100%;display:block}
+  .dialtxt{position:absolute;left:0;right:0;bottom:2px;text-align:center}
+  .dialtxt b{display:block;font-size:2.8rem;font-weight:300;letter-spacing:-.03em;line-height:1.05}
+  .pill{display:inline-block;background:var(--red);color:#fff;border-radius:99px;padding:8px 30px;font-size:.78rem;font-weight:500;margin-top:10px}
+  .pill.off{background:#8b94a6}
+  .two{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+  .big{font-size:2.3rem;font-weight:300;letter-spacing:-.03em;line-height:1.1}.big small{font-size:.95rem;font-weight:500;color:var(--mut);margin-left:4px}
+  .tiles{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}
+  .tile{background:rgba(255,255,255,.74);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:18px;padding:12px 12px}
+  .tile span{display:block;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+  .tile b{font-size:1.45rem;font-weight:500;letter-spacing:-.02em}.tile b small{font-size:.7rem;color:var(--mut);margin-left:2px}
+  .tile em{display:block;font-style:normal;font-size:.62rem;color:var(--mut)}
+  .kv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}.kv span{display:block;font-size:.66rem;color:var(--mut)}.kv b{font-size:.98rem;font-weight:500}
+  .sheet{border-radius:26px;background:rgba(36,48,72,.94);color:#fff;padding:16px 20px 10px;margin-bottom:12px;backdrop-filter:blur(14px)}
+  .sheet .h{display:flex;align-items:center;gap:10px;margin-bottom:6px;font-size:.92rem}
+  .yel{background:var(--yel);color:#222;border-radius:5px;padding:2px 9px;font-size:.68rem;font-weight:600}.yel.off{background:#ff9d8f}
+  .sheet .r{display:flex;justify-content:space-between;font-size:.78rem;padding:8px 0;color:#d5dbe8;border-top:1px solid rgba(255,255,255,.07)}.sheet .r b{font-weight:400;color:#fff;text-align:right}
+  .rule .row{margin:12px 0 6px}.rule .rt{display:flex;justify-content:space-between;font-size:.76rem}.rule .rt span{color:var(--mut)}.rule .rt b{font-weight:500}
+  .foot{text-align:center;color:rgba(255,255,255,.85);font-size:.62rem;letter-spacing:.2em;margin:18px 0 0}
+  .hero{height:150px;position:relative}
+  .hhero{position:absolute;right:6px;bottom:-4px;width:170px;height:170px}
+  .ico{width:100px;height:100px;display:block;margin:0 auto 2px}
+  .tile{position:relative}.tile .ti{width:34px;height:34px;display:block;margin-bottom:4px}
+  .ti.big{width:64px;height:64px;flex:none}
+
+  /* card icons, top left of each dial */
+  .dialwrap .cicon{position:absolute;left:-10px;top:-4px;width:64px;height:64px;pointer-events:none}
+  /* Home card: where the home's power is coming from */
+  .hsrc{display:grid;grid-template-columns:repeat(3,1fr)}
+  .hsrc div{display:flex;flex-direction:column;align-items:center;line-height:1.2;transition:opacity .6s}.hsrc div.none{opacity:.5}
+  .hsrc svg{width:52px;height:44px;display:block}
+  .hsrc span{font-size:.76rem;font-weight:600;color:var(--mut);margin-top:2px}.hsrc b{font-size:1.45rem;font-weight:600}.hsrc em{font-style:normal;font-size:.76rem;color:var(--mut)}
+  /* the house sits exactly where the lines meet, the reading to its right */
+  .hhome{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:8px;text-align:left}.hhome .cicon{grid-column:2}.hhome>div{grid-column:3}.hhome>div>.mut{white-space:nowrap;font-size:.78rem}.hhome .bval b{font-size:2.2rem}
+  .hhome .cicon{width:72px;height:72px}
+  .dialtxt .vline{line-height:1.1}.dialtxt .vline b{display:inline}.dialtxt .vline .mut{font-size:1.05rem;font-weight:600;margin-left:1px}
+  /* 24 h peak: level with the house, on its left */
+  .hhome #homeSub{grid-column:1;grid-row:1;justify-self:end;text-align:right;font-size:.8rem;line-height:1.35;text-wrap:balance}
+  .hhome .cicon,.hhome>div{grid-row:1}
+  /* peak text, house base and power value share one bottom line */
+  #homecard .hhome{align-items:end}#homecard .hhome #homeSub{margin-bottom:3.5px}
+  /* circuit lines meet at one junction: power goes in from the sources and out to the house, a charging battery or export */
+  .hlines{width:100%;height:auto;display:block;margin-top:4px}
+  .hl path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:4px}
+  .hl .trk{stroke:#cfd8ea}
+  .hl .run{stroke:var(--c);stroke-dasharray:9 15;animation:hrun var(--dur,1.6s) linear infinite}
+  @keyframes hrun{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
+  .hl.back .run{animation-direction:reverse}
+  .hjoint{fill:#1c3f8f;stroke:#fff;stroke-width:3px}#homecard.idle .hjoint{fill:#8b94a6}
+  .hl.none .run,#homecard.idle .hl .run{display:none}
+  @media (prefers-reduced-motion:reduce){.hl .run{animation:none}}
+  /* card name in the top left corner */
+  #scard,#bcard{position:relative}.ctitle{position:absolute;left:18px;top:12px;z-index:1;font-size:1rem;font-weight:700;color:var(--mut)}
+  /* weather in the top bar */
+  header{gap:8px}.brand,.hr{flex:none}
+  .wxhead{display:flex;align-items:center;justify-content:center;gap:5px;flex:1 1 0;min-width:0;min-height:44px;color:var(--ink);text-decoration:none}
+  .wxi{width:32px;height:32px;flex:none}.wxi svg{width:32px;height:32px;display:block}
+  .wxhead>div:last-child{min-width:0;line-height:1.15}.wxhead b{display:block;font-size:1.05rem;font-weight:700}
+  .wxhead span{display:block;font-size:.7rem;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  /* narrow phones: make room for the weather */
+  @media (max-width:399px){header{gap:5px;padding-left:12px;padding-right:12px}.brand{font-size:1.02rem;gap:5px}.brand svg{width:21px;height:21px}.hr{gap:5px}.stat{padding:0 10px;gap:6px}#dateTxt{display:none}.gear{width:40px;height:40px}.wxi,.wxi svg{width:26px;height:26px}.wxhead{gap:3px}}
+
+  .dcard{padding:12px 16px 10px;text-align:center}
+  .dcard .dialwrap{max-width:290px;margin:0 auto}.dcard .dialtxt b{font-size:2.5rem}
+  .dline{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:6px}.dline .pill{margin-top:0;padding:6px 20px}
+  .glass{margin-bottom:10px}
+  .tile em{font-size:.66rem}
+
+
+  /* ---------- layout, tabs, readability ---------- */
+  .app{padding:0 14px calc(24px + env(safe-area-inset-bottom))}
+  header{position:sticky;top:0;z-index:15;margin:0 -14px 8px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:rgba(221,228,240,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .brand{font-size:1.2rem;font-weight:700}
+  .hr{gap:8px}
+  .stat{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:99px;background:rgba(255,255,255,.65)}
+  .stat::before{content:"";width:9px;height:9px;border-radius:50%;background:#d99a00;flex:none}
+  .stat.on::before{background:var(--ok);box-shadow:0 0 0 4px rgba(31,157,107,.18)}.stat.off::before{background:var(--red);box-shadow:0 0 0 4px rgba(232,71,43,.18)}
+  .stat{font-size:.7rem}.stat b{font-size:.82rem}.stat.on b{color:#12754d}.stat.off b{color:#b8321a}
+  .gear{width:44px;height:44px;background:rgba(255,255,255,.65)}.gear svg{width:21px;height:21px}
+  .banner{border-radius:18px;line-height:1.45}.banner a{color:inherit;font-weight:700}
+  :focus-visible{outline:2px solid var(--grid);outline-offset:2px}
+  .glass,.tile{border:1px solid rgba(255,255,255,.7)}
+  .glass{margin-bottom:10px}
+  .tiles{margin-bottom:10px}
+  .tile{padding:12px 8px;text-align:center}.tile .ti{margin:0 auto 4px}
+  .tile span{font-size:.72rem;letter-spacing:.03em}.tile em{font-size:.7rem}.tile b{display:block;font-size:1.5rem;font-weight:600}.tile b small{font-size:.74rem}
+  .mut{font-size:.84rem}
+  .rule .rt{font-size:.86rem}
+  .foot{color:#3d486a}
+  /* battery card: the bar fills to the charge level, stripes run the way the energy flows */
+  .bval b{font-size:2.5rem;font-weight:300;letter-spacing:-.03em;line-height:1.1}
+  .bshell{position:relative;flex:1;height:82px;padding:5px;border:3px solid var(--ink);border-radius:20px;background:rgba(255,255,255,.65)}
+  .bfill{--c1:#2fd08c;--c2:#12945f;position:relative;height:100%;width:0;border-radius:12px;overflow:hidden;background:linear-gradient(180deg,var(--c1),var(--c2));transition:width .8s}
+  .bfill.mid{--c1:#ffd04d;--c2:#e99a08}.bfill.low{--c1:#ff8a73;--c2:#d8361b}
+  .bfill i{position:absolute;top:0;bottom:0;left:-48px;right:-48px;opacity:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.45) 0 11px,transparent 11px 22px);animation:bflow var(--dur,1.4s) linear infinite}
+  /* 24.27px across is one stripe pattern at 115deg, so the loop has no jump */
+  @keyframes bflow{to{transform:translateX(24.27px)}}
+  .bcard.charging .bfill i,.bcard.discharging .bfill i{opacity:1}
+  .bcard.discharging .bfill i{animation-direction:reverse}
+  .bcard.charging .bfill{animation:bglow 1.8s ease-in-out infinite}
+  @keyframes bglow{50%{filter:brightness(1.12)}}
+  .bcard.fwd .bfill i,.bcard.back .bfill i{opacity:1}.bcard.back .bfill i{animation-direction:reverse}
+  .meter{display:flex;align-items:center;gap:10px;max-width:320px;margin:8px auto 0}
+  .meter .bshell{height:54px;border-radius:18px}.meter .bfill{border-radius:11px}
+  .meter .mi{width:54px;height:54px;flex:none}
+  .mscale{display:flex;justify-content:space-between;max-width:320px;margin:2px auto 0;font-size:.72rem}
+  #gridcard .mscale{padding:0 64px}
+  .bfill.imp{--c1:#6cbcf5;--c2:#1b77c2}
+  .bcard .pill.use{background:var(--red)}.bcard .pill.imp{background:#1b6fb5}
+  /* battery and grid: status and voltage sit beside the power value */
+  .brow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;column-gap:14px}.brow .dline{margin:0;gap:8px}.brow .dline .pill{margin:0;padding:5px 14px}
+  .bcard .pill.chg{background:#12805a}.bcard .pill.dis{background:var(--red)}
+  @media (prefers-reduced-motion:reduce){.bfill i,.bcard.charging .bfill{animation:none}}
+  .strip{grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 10px}
+  .strip .tile{padding:8px 2px;border-radius:16px}.strip .tile .ti{width:28px;height:28px;margin-bottom:2px}
+  .strip .tile span{text-transform:none;letter-spacing:0;font-size:.74rem;white-space:nowrap}.strip .tile b{font-size:1.2rem}.strip .tile b small{font-size:.64rem}.strip .tile em{font-size:.66rem}
+</style>
+</head>
+<body>
+<svg id="scene" viewBox="0 0 400 800" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+  <defs><radialGradient id="sg" cx="72%" cy="14%" r="42%"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".4" stop-color="#fff6c2" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  <filter id="bl"><feGaussianBlur stdDeviation="7"/></filter><linearGradient id="gPanel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a74cc"/><stop offset="1" stop-color="#1b2e66"/></linearGradient>
+<linearGradient id="gMetal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fafbfd"/><stop offset="1" stop-color="#bfc8d8"/></linearGradient>
+<linearGradient id="gMetalDark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b7c0d2"/><stop offset="1" stop-color="#7d889f"/></linearGradient>
+<linearGradient id="gWallF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf8f2"/><stop offset="1" stop-color="#e9e2d4"/></linearGradient>
+<linearGradient id="gWallS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2dacb"/><stop offset="1" stop-color="#bdb3a0"/></linearGradient>
+<linearGradient id="gBat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#63f0b3"/><stop offset="1" stop-color="#11a56b"/></linearGradient>
+<linearGradient id="gDark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d3957"/><stop offset="1" stop-color="#141a2c"/></linearGradient><linearGradient id="gShingle" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b6272"/><stop offset="1" stop-color="#2f3442"/></linearGradient>
+<linearGradient id="gGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9ecff"/><stop offset=".55" stop-color="#8fb4de"/><stop offset="1" stop-color="#5f84b3"/></linearGradient>
+<linearGradient id="gWood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a6246"/><stop offset="1" stop-color="#5e3f2b"/></linearGradient>
+<linearGradient id="gStone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b3b0a6"/><stop offset="1" stop-color="#7d7a72"/></linearGradient>
+<linearGradient id="gShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+<linearGradient id="gBody" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#eef1f6"/><stop offset="1" stop-color="#d3d9e4"/></linearGradient>
+<linearGradient id="gBodySide" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b9c1d1"/><stop offset="1" stop-color="#8e98ad"/></linearGradient>
+<linearGradient id="gBodyTop" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e9edf4"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+<linearGradient id="gScreen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2740"/><stop offset="1" stop-color="#0b1020"/></linearGradient>
+<linearGradient id="gCell" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5df2b1"/><stop offset="1" stop-color="#0fae6e"/></linearGradient>
+<radialGradient id="gBush" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#8fc784"/><stop offset="1" stop-color="#4b8a49"/></radialGradient></defs>
+  <rect width="400" height="800" fill="url(#sg)"/>
+  <g filter="url(#bl)" opacity=".8"><path d="M0 250 Q90 200 190 238 T400 222 V520 H0Z" fill="#9fb0cf"/><path d="M0 300 Q130 258 230 292 T400 272 V560 H0Z" fill="#8a9fc4"/></g>
+</svg>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-solar" viewBox="4 6 92 84"><path d="M23 18H77L92 66H8z" fill="#3b82f6"/><path d="M18 34H82M13 50H87M41 18L33 66M59 18L67 66" fill="none" stroke="#fff" stroke-width="4"/><path d="M45 66h10v12H45z" fill="#1c3f8f"/><rect x="28" y="76" width="44" height="8" rx="4" fill="#1c3f8f"/></symbol><symbol id="i-house" viewBox="4 6 92 84"><path d="M66 18h12v26H66z" fill="#1c3f8f"/><path d="M22 50H78V84H22z" fill="#3b82f6"/><path d="M50 16L92 53L86 60L50 29L14 60L8 53z" fill="#1c3f8f"/><path d="M50 29L78 53H22z" fill="#3b82f6"/><circle cx="50" cy="49" r="7" fill="#ffc233"/><path d="M42 84V70a8 8 0 0116 0v14z" fill="#fff"/></symbol><symbol id="i-bat" viewBox="4 6 92 84"><rect x="21" y="18" width="18" height="14" rx="3" fill="#1c3f8f"/><rect x="61" y="18" width="18" height="14" rx="3" fill="#1c3f8f"/><rect x="9" y="28" width="82" height="54" rx="8" fill="#3b82f6"/><path d="M55 35L38 59h11l-5 17 19-26H51z" fill="#ffc233"/></symbol><symbol id="i-grid" viewBox="4 6 92 84"><g fill="#1c3f8f"><rect x="16" y="22" width="8" height="66" rx="3"/><rect x="76" y="22" width="8" height="66" rx="3"/><rect x="6" y="28" width="28" height="7" rx="3"/><rect x="66" y="28" width="28" height="7" rx="3"/></g><path d="M9 37Q50 62 91 37M30 36Q50 48 70 36" fill="none" stroke="#3b82f6" stroke-width="4" stroke-linecap="round"/><path transform="translate(50 72) scale(.55)" d="M5-24L-14 4h11l-5 20L13-8H1z" fill="#ffc233"/></symbol></defs></svg>
+<div class="app">
+  <header>
+    <div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="#1c2433" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>LmarSys</div>
+    <a class="wxhead" id="wxHead" href="/setup.html" aria-label="Weather"><div class="wxi" id="wxIcon"></div><div><b id="wxTemp">--</b><span id="wxCond">Weather</span></div></a>
+    <div class="hr">
+      <div id="stat" class="stat" role="status"><div><b id="statTxt">Connecting</b><span id="dateTxt">--</span></div></div>
+      <a class="gear" href="/setup.html" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4v16M12 4v16M19 4v16"/><circle cx="5" cy="9" r="2" fill="#fff"/><circle cx="12" cy="15" r="2" fill="#fff"/><circle cx="19" cy="8" r="2" fill="#fff"/></svg></a>
+    </div>
+  </header>
+  <div id="banner" class="banner"></div>
+
+  <!-- SUN -->
+  <section id="v-sun" class="view">
+    <div class="glass dcard bcard idle" id="homecard">
+      <div class="hsrc">
+        <div id="hsSolar"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-solar"/></svg><span>Solar</span><b id="hsSolarPct">--</b><em id="hsSolarW">--</em></div>
+        <div id="hsBatt"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-bat"/></svg><span>Battery</span><b id="hsBattPct">--</b><em id="hsBattW">--</em></div>
+        <div id="hsGrid"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-grid"/></svg><span>Grid</span><b id="hsGridPct">--</b><em id="hsGridW">--</em></div>
+      </div>
+      <svg class="hlines" viewBox="0 0 300 66" aria-hidden="true">
+        <g id="hlSolar" class="hl none"><path class="trk" d="M50 3V30Q50 40 60 40H150"/><path class="run" d="M50 3V30Q50 40 60 40H150"/></g>
+        <g id="hlBatt" class="hl none"><path class="trk" d="M150 3V40"/><path class="run" d="M150 3V40"/></g>
+        <g id="hlGrid" class="hl none"><path class="trk" d="M250 3V30Q250 40 240 40H150"/><path class="run" d="M250 3V30Q250 40 240 40H150"/></g>
+        <g id="hlHome" class="hl none"><path class="trk" d="M150 40V64"/><path class="run" d="M150 40V64"/></g>
+        <circle class="hjoint" cx="150" cy="40" r="6"/>
+      </svg>
+      <div class="hhome"><span class="mut" id="homeSub">&nbsp;</span><svg class="cicon" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-house"/></svg>
+        <div><div class="bval"><b id="homeVal">--</b> <span class="mut" id="homeUnit">W</span></div></div></div>
+    </div>
+    <div class="glass dcard idle" id="scard">
+      <span class="ctitle">Solar</span>
+      <div class="dialwrap"><svg id="dial" viewBox="0 0 300 150"></svg>
+        <div class="dialtxt"><div class="vline"><b id="dialVal">--</b> <span class="mut" id="dialUnit">kW</span></div></div></div>
+    </div>
+    <div class="glass dcard bcard idle" id="bcard">
+      <span class="ctitle">Battery</span>
+      <div class="dialwrap"><svg id="bDial" viewBox="0 0 300 150" role="img" aria-label="Battery charge"></svg>
+        <div class="dialtxt"><div class="vline"><b id="bVal">--</b> <span class="mut" id="bUnit">W</span></div></div></div>
+    </div>
+    <div class="tiles strip" id="strip">
+      <div class="tile"><svg class="ti" viewBox="0 0 100 100"><use href="#i-solar"/></svg><span>Solar</span><b id="dailyLive">--<small>kWh</small></b><em>today</em></div>
+      <div class="tile"><svg class="ti" viewBox="0 0 100 100"><use href="#i-house"/></svg><span>Home</span><b id="tLoad">--<small>kWh</small></b><em>24 h</em></div>
+      <div class="tile"><svg class="ti" viewBox="0 0 100 100"><use href="#i-grid"/></svg><span>Grid in</span><b id="tImp">--<small>kWh</small></b><em>24 h</em></div>
+      <div class="tile"><svg class="ti" viewBox="0 0 100 100"><use href="#i-bat"/></svg><span>Batt. out</span><b id="tDis">--<small>kWh</small></b><em>24 h</em></div>
+    </div>
+  </section>
+
+  <!-- HISTORY -->
+  <section id="v-hist" class="view">
+    
+    <div class="glass"><div id="analytics"></div></div>
+    <div class="glass rule"><h3>Battery &amp; inverter</h3>
+      <div class="row"><div class="rt"><span>Inverter temperature</span><b id="rInv">--</b></div><svg id="r1" viewBox="0 0 280 26" width="100%"></svg></div>
+      <div class="row"><div class="rt"><span>Battery voltage</span><b id="rBat">--</b></div><svg id="r2" viewBox="0 0 280 26" width="100%"></svg></div>
+      <div class="row"><div class="rt"><span>Grid voltage</span><b id="rGrid">--</b></div><svg id="r3" viewBox="0 0 280 26" width="100%"></svg></div>
+    </div>
+  </section>
+  <div class="foot">MADEBYWALEED</div>
+</div>
+
+
+<script src="analytics.js"></script>
+<script src="demo.js"></script>
+<script>
+(function(){
+  "use strict";
+  var $=function(id){return document.getElementById(id);};
+  var NS="http://www.w3.org/2000/svg", es=null, esOpen=false, last=null, dialMaxKw=5, tick=0;
+  (function(){try{var k=parseFloat(JSON.parse(localStorage.getItem("lmarsysKwp")));if(k>0)dialMaxKw=Math.max(1,Math.ceil(k*10)/10);}catch(e){}})();
+
+  fetch("/api/config").then(function(r){return r.json();}).then(function(c){if(c&&c.configured===false)location.href="/setup.html";}).catch(function(){});
+  function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+  function n(x,d){return(x===null||x===undefined||isNaN(x))?"--":Number(x).toFixed(d||0);}
+  function fw(w){if(w===null||w===undefined)return"--";var a=Math.abs(w);return a>=1000?(a/1000).toFixed(2)+" kW":Math.round(a)+" W";}
+  function unit(id,v,u){$(id).innerHTML=v+"<small>"+u+"</small>";}
+
+  /* ---------- dial ---------- */
+  var dialG=null;
+  function drawDial(kw){gauge("dial",kw/dialMaxKw,"#e99a08",(Math.round(dialMaxKw*10)/10)+" kW");}
+  function gauge(id,frac,color,maxLabel,minLabel,dotLabel){
+    var s=$(id);s.innerHTML="";
+    var cx=150,cy=140,r=110,a0=Math.PI*1.08,a1=Math.PI*1.92;
+    function pt(a,rad){return[cx+rad*Math.cos(a),cy+rad*Math.sin(a)];}
+    for(var i=0;i<=20;i++){var a=a0+(a1-a0)*i/20,big=i%5===0,p=pt(a,r+8),q=pt(a,r+(big?20:14));el("line",{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:big?"#222":"#9aa3b2","stroke-width":big?1.4:1},s);}
+    var f=Math.max(0,Math.min(1,frac||0)),av=a0+(a1-a0)*f,p0=pt(a0,r),p1=pt(a1,r),pv=pt(av,r);
+    el("path",{d:"M"+p0[0]+" "+p0[1]+" A"+r+" "+r+" 0 0 1 "+p1[0]+" "+p1[1],fill:"none",stroke:"#d3d9e4","stroke-width":1.6},s);
+    if(f>0.003)el("path",{d:"M"+p0[0]+" "+p0[1]+" A"+r+" "+r+" 0 "+((av-a0)>Math.PI?1:0)+" 1 "+pv[0]+" "+pv[1],fill:"none",stroke:color,"stroke-width":2.4,"stroke-linecap":"round"},s);
+    if(!dotLabel)el("circle",{cx:pv[0],cy:pv[1],r:6,fill:color},s);
+    var t0=pt(a0,r-14),t1=pt(a1,r-14);
+    var x=el("text",{x:t0[0],y:t0[1]+16,"text-anchor":"middle","font-size":9,fill:"#64708a"},s);x.textContent=minLabel||"0";
+    x=el("text",{x:t1[0],y:t1[1]+16,"text-anchor":"middle","font-size":9,fill:"#64708a"},s);x.textContent=maxLabel;
+    if(dotLabel){
+      /* the tag is the pointer: it sits on the arc where the dot would be */
+      var w=dotLabel.length*6.2+14,mx=pv[0],my=pv[1];
+      el("rect",{x:mx-w/2,y:my-10,width:w,height:20,rx:10,fill:color,stroke:"#fff","stroke-width":2},s);
+      var tx=el("text",{x:mx,y:my+4,"text-anchor":"middle","font-size":11,"font-weight":700,fill:"#fff"},s);
+      tx.textContent=dotLabel;
+    }
+  }
+  function ruler(id,frac,col){
+    var s=$(id);s.innerHTML="";frac=Math.max(0,Math.min(1,frac||0));
+    el("rect",{x:0,y:2,width:280*frac,height:16,rx:2,fill:col||"#f4d9d3",opacity:.9},s);
+    for(var k=0;k<=56;k++)el("line",{x1:k*5,x2:k*5,y1:22,y2:k%7===0?26:24,stroke:"#9aa3b2","stroke-width":.8},s);
+    el("rect",{x:Math.max(0,280*frac-1.5),y:0,width:3,height:20,fill:"#e8472b"},s);
+  }
+  /* ---------- battery card ---------- */
+  /* lowest and highest battery voltage of the last 24 h */
+  var vRange={lo:null,hi:null};
+  function battery(b){
+    var p=b.power_w,state=p===null||Math.abs(p)<20?"idle":b.state,v=b.voltage_v;
+    $("bcard").className="glass dcard bcard "+state;
+    var w=p===null?null:Math.abs(p);
+    $("bVal").textContent=w===null?"--":w>=1000?(w/1000).toFixed(2):Math.round(w);
+    $("bUnit").textContent=w!==null&&w>=1000?"kW":"W";
+    /* the dial runs from the lowest to the highest voltage, including the live reading */
+    var seen=[vRange.lo,vRange.hi,v].filter(function(x){return x!==null&&x!==undefined&&x>20;});
+    var lo=seen.length?Math.min.apply(null,seen):null,hi=seen.length?Math.max.apply(null,seen):null;
+    /* until the voltage has moved a little, keep at least 1 V on the dial */
+    var a=lo,z=hi;if(lo!==null&&hi-lo<1){a=(lo+hi)/2-.5;z=a+1;}
+    var frac=v===null||a===null?0:(v-a)/(z-a);
+    gauge("bDial",frac,state==="charging"?"#12945f":state==="discharging"?"#e8472b":"#8b94a6",
+      z===null?"--":n(z,1)+" V",a===null?"--":n(a,1)+" V",v===null?"":n(v,1)+" V");
+    $("bDial").setAttribute("aria-label","Battery "+state+(v===null?"":", "+n(v,1)+" volts")+(a===null?"":", between "+n(a,1)+" and "+n(z,1)));
+  }
+
+  /* ---------- home and grid cards ---------- */
+  var homePeak=null;
+  function home(l){
+    var a=l.power_w===null||l.power_w===undefined?null:Math.abs(l.power_w),on=a!==null&&a>=20;
+    $("homecard").className="glass dcard bcard "+(on?"fwd":"idle");
+    $("homeVal").textContent=a===null?"--":a>=1000?(a/1000).toFixed(2):Math.round(a);
+    $("homeUnit").textContent=a!==null&&a>=1000?"kW":"W";
+    $("homeSub").textContent=homePeak?"Peak "+fw(homePeak)+" (24 h)":"";
+  }
+  /* each source's share of everything being supplied right now; a charging battery or an
+     exporting grid takes power instead, so its line runs the other way */
+  function sources(pv,b,g,l){
+    function live(w){w=w===null||w===undefined?0:Math.abs(w);return w>=20?w:0;}
+    var charging=b.state==="charging",exporting=g.state==="exporting";
+    var list=[
+      {id:"Solar",w:live(pv.total_w),out:false,color:"#e99a08",note:""},
+      {id:"Batt",w:b.state==="idle"?0:live(b.power_w),out:charging,color:charging?"#12945f":"#e8472b",note:charging?"charging":""},
+      {id:"Grid",w:g.state==="idle"?0:live(g.power_w),out:exporting,color:exporting?"#0d9488":"#1b77c2",note:exporting?"export":""}];
+    var total=list.reduce(function(s,x){return s+(x.out?0:x.w);},0);
+    list.forEach(function(x){x.pct=total?Math.round(Math.min(1,x.w/total)*100):0;});
+    /* from the junction to the house */
+    var use=live(l.power_w),hl=$("hlHome");
+    hl.setAttribute("class","hl"+(use?"":" none"));hl.style.setProperty("--c","#1c3f8f");
+    hl.style.setProperty("--dur",(1.5-.9*(total?Math.min(1,use/total):0)).toFixed(2)+"s");
+    /* the supplying shares must still add up to 100 after rounding */
+    var from=list.filter(function(x){return !x.out&&x.w;});
+    if(from.length){
+      var big=from.reduce(function(m,x){return x.w>m.w?x:m;});
+      big.pct+=100-from.reduce(function(s,x){return s+x.pct;},0);
+    }
+    list.forEach(function(x){
+      var share=total?Math.min(1,x.w/total):0,line=$("hl"+x.id),pct=$("hs"+x.id+"Pct");
+      $("hs"+x.id).className=x.w?"":"none";
+      pct.textContent=x.pct+"%";pct.style.color=x.out&&x.w?x.color:"";
+      $("hs"+x.id+"W").textContent=x.id==="Grid"&&g.voltage_v!==null&&g.voltage_v<50?"No grid":fw(x.w)+(x.w&&x.note?" \u00b7 "+x.note:"");
+      line.setAttribute("class","hl"+(x.w?(x.out?" back":""):" none"));
+      line.style.setProperty("--c",x.color);
+      /* all lines are the same width; a bigger share only moves faster */
+      if(x.w)line.style.setProperty("--dur",(1.5-.9*share).toFixed(2)+"s");
+    });
+  }
+  /* ---------- status / banner ---------- */
+  function status(){
+    var st=$("stat"),b=$("banner"),msg=null,txt="Connecting",cls="stat";
+    if(!esOpen){msg="Cannot reach the monitor inside the app. Retrying...";}
+    else if(last&&last.status==="online"){txt="Online";cls="stat on";if(last.error)msg="Partial data: "+last.error;}
+    else{txt="Offline";cls="stat off";msg="Inverter not responding."+(last&&last.age_s!=null?" Showing values from "+Math.round(last.age_s)+" s ago.":" No data yet.")+(last&&last.error?" ("+last.error+")":"")+" Is the phone on the logger's Wi-Fi?";}
+    st.className=cls;$("statTxt").textContent=txt;
+    /* old readings must not look like energy is still flowing */
+    if(txt!=="Online")$("scard").className="glass dcard idle";
+    if(txt!=="Online")["b","home"].forEach(function(id){$(id+"card").className="glass dcard bcard idle";var p=$(id+"Pill");if(p){p.className="pill off";p.textContent=txt;}});
+    
+    if(msg){if(b.getAttribute("data-msg")!==msg){b.setAttribute("data-msg",msg);b.textContent=msg+" ";if(txt==="Offline"){var a=document.createElement("a");a.href="/setup.html";a.textContent="Check settings";b.appendChild(a);}}b.classList.add("show");}else b.classList.remove("show");
+  }
+  $("dateTxt").textContent=new Date().toLocaleDateString([],{weekday:"short",day:"numeric",month:"short"});
+
+  /* ---------- render ---------- */
+  function render(d){
+    last=d;var pv=d.pv,b=d.battery,g=d.grid,l=d.load,inv=d.inverter;
+    var kw=(pv.total_w||0)/1000;
+    if(kw>dialMaxKw*0.98)dialMaxKw=Math.ceil(kw*1.15);
+    drawDial(kw);
+    $("scard").className="glass dcard "+((pv.total_w||0)>=20?"fwd":"idle");
+    $("dialVal").textContent=kw>=1?kw.toFixed(2):Math.round(kw*1000);
+    $("dialUnit").textContent=kw>=1?"kW":"W";
+    var today=d.energy.daily_pv_kwh===null?"--":n(d.energy.daily_pv_kwh,1);unit("dailyLive",today,"kWh");
+
+    $("rInv").textContent=inv.temperature_c===null?"--":n(inv.temperature_c,1)+" °C";ruler("r1",inv.temperature_c===null?0:inv.temperature_c/80,"#f4d9d3");
+    $("rBat").textContent=b.voltage_v===null?"--":n(b.voltage_v,2)+" V";ruler("r2",b.voltage_v===null?0:(b.voltage_v-44)/(60-44),"#cfeee0");
+    $("rGrid").textContent=g.voltage_v===null?"--":n(g.voltage_v,1)+" V";ruler("r3",g.voltage_v===null?0:(g.voltage_v-160)/(280-160),"#d4e8f8");
+    battery(b);home(l);sources(pv,b,g,l);
+    status();
+  }
+
+  function loadTotals(){
+    fetch("/api/stats?range=1d").then(function(r){return r.json();}).then(function(s){
+      var t=s&&s.totals;if(!t)return;
+      unit("tLoad",n(t.load,1),"kWh");unit("tImp",n(t.imp,1),"kWh");unit("tDis",n(t.dis,1),"kWh");
+      homePeak=t.peak_load_w||null;vRange={lo:t.batt_v_min,hi:t.batt_v_max};if(last&&last.status==="online"){home(last.load);battery(last.battery);}
+      if(t.peak_solar_w&&t.peak_solar_w/1000>dialMaxKw*0.5)dialMaxKw=Math.max(dialMaxKw,Math.ceil(t.peak_solar_w/1000*1.15));
+      if(last)drawDial((last.pv.total_w||0)/1000);else drawDial(0);
+    }).catch(function(){});
+  }
+
+
+  /* ---------- weather + sun potential (Open-Meteo, needs internet) ---------- */
+  function wxIcon(code,day){
+    var sun='<circle cx="26" cy="26" r="9" fill="#f6c21a"/><g stroke="#f6c21a" stroke-width="2.4" stroke-linecap="round"><path d="M26 6v5M26 41v5M6 26h5M41 26h5M12 12l3.5 3.5M36.5 36.5L40 40M40 12l-3.5 3.5M15.5 36.5L12 40"/></g>';
+    var moon='<path d="M34 34a13 13 0 1 1-10-22 10 10 0 0 0 10 22z" fill="#cdd6ea"/>';
+    var cloud='<path d="M16 38a8 8 0 0 1 .6-16 10 10 0 0 1 19.3 2.2A7 7 0 0 1 36 38z" fill="#eef2f9" stroke="#b6c0d4" stroke-width="1.2"/>';
+    var dark='<path d="M14 36a8 8 0 0 1 .6-16 10 10 0 0 1 19.3 2.2A7 7 0 0 1 34 36z" fill="#aeb8cc"/>';
+    var rain='<g stroke="#4a90d9" stroke-width="2.4" stroke-linecap="round"><path d="M18 42l-2 5M26 42l-2 5M34 42l-2 5"/></g>';
+    var g;
+    if(code===0||code===1)g=day?sun:moon;
+    else if(code===2)g=(day?'<g transform="translate(-6,-6) scale(.85)">'+sun+'</g>':'<g transform="translate(-6,-6) scale(.85)">'+moon+'</g>')+cloud;
+    else if(code===3)g=dark+'<g transform="translate(6,2) scale(.9)">'+cloud+'</g>';
+    else if(code===45||code===48)g=cloud+'<g stroke="#9aa6bd" stroke-width="2.4" stroke-linecap="round"><path d="M12 43h26M16 48h20"/></g>';
+    else if(code>=95)g=dark+'<path d="M27 34l-5 8h5l-3 7 8-10h-5z" fill="#f6c21a"/>';
+    else if(code>=51&&code<=86&&!(code>=71&&code<=77))g=dark+rain;
+    else if(code>=71&&code<=77)g=dark+'<g fill="#fff"><circle cx="20" cy="44" r="2"/><circle cx="28" cy="46" r="2"/><circle cx="36" cy="44" r="2"/></g>';
+    else g=cloud;
+    return '<svg viewBox="0 0 52 52">'+g+'</svg>';
+  }
+  var WXC={0:"Clear sky",1:"Mainly clear",2:"Partly cloudy",3:"Overcast",45:"Fog",48:"Fog",51:"Light drizzle",53:"Drizzle",55:"Heavy drizzle",61:"Light rain",63:"Rain",65:"Heavy rain",71:"Light snow",73:"Snow",75:"Heavy snow",80:"Rain showers",81:"Rain showers",82:"Violent showers",95:"Thunderstorm",96:"Thunderstorm",99:"Thunderstorm"};
+  var wx=null;
+  function ls(k){try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}}
+
+  function wxRender(){
+    var loc=ls("lmarsysLoc");
+    if(!loc){$("wxIcon").innerHTML=wxIcon(1,true);$("wxTemp").textContent="--";$("wxCond").textContent="Set place";$("wxHead").setAttribute("aria-label","Set your location in Settings");return;}
+    var cur=wx&&wx.current;
+    if(!cur){$("wxCond").textContent="Loading";return;}
+    $("wxIcon").innerHTML=wxIcon(cur.weather_code,cur.is_day===1);
+    $("wxTemp").textContent=Math.round(cur.temperature_2m)+"\u00b0C";
+    $("wxCond").textContent=WXC[cur.weather_code]||"Weather";
+    $("wxHead").setAttribute("aria-label",$("wxTemp").textContent+", "+$("wxCond").textContent+", "+loc.name);
+  }
+  function wxLoad(){
+    var loc=ls("lmarsysLoc");if(!loc){wxRender();return;}
+    var url="https://api.open-meteo.com/v1/forecast?latitude="+loc.lat+"&longitude="+loc.lon+"&current=temperature_2m,weather_code,is_day&timezone=auto";
+    wxRender();
+    fetch(url).then(function(r){if(!r.ok)throw new Error("wx");return r.json();}).then(function(j){wx=j;try{localStorage.setItem("lmarsysWx",JSON.stringify(j));}catch(e){}wxRender();}).catch(function(){
+      if(!wx){var c=ls("lmarsysWx");if(c){wx=c;}}
+      if(wx)wxRender();else{$("wxCond").textContent="No net";}
+    });
+  }
+
+  function connect(){
+    es=new EventSource("/ws/live");
+    es.onopen=function(){esOpen=true;status();};
+    es.addEventListener("telemetry",function(ev){esOpen=true;try{render(JSON.parse(ev.data));}catch(e){console.error(e);}});
+    es.onerror=function(){esOpen=false;status();};
+  }
+
+  if(typeof LmarAnalytics!=="undefined"){
+    window.__an=LmarAnalytics.mount($("analytics"),{fetchStats:function(r){return fetch("/api/stats?range="+r).then(function(x){if(!x.ok)throw new Error("stats");return x.json();});},csvUrl:null});
+  }else $("analytics").innerHTML="<p>Analytics could not load.</p>";
+
+  drawDial(0);gauge("bDial",0,"#8b94a6","--","--");ruler("r1",0);ruler("r2",0);ruler("r3",0);
+  connect();wxLoad();setInterval(wxLoad,900000);loadTotals();setInterval(loadTotals,30000);status();
+})();
+</script>
+</body>
+</html>

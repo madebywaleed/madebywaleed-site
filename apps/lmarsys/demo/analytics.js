@@ -9,9 +9,12 @@
 (function (global) {
   "use strict";
 
-  var COLORS = { solar: "#fbbf24", load: "#c084fc", grid: "#60a5fa", batt: "#34d399", soc: "#f472b6", exp: "#2dd4bf" };
-  var RANGE_LIST = [["60m", "60 min"], ["1d", "1 day"], ["1w", "1 week"], ["1m", "1 month"], ["1y", "1 year"], ["all", "All time"]];
-  var SERIES = [["solar", "Solar"], ["load", "Home"], ["grid", "Grid (+import)"], ["batt", "Battery (+discharge)"], ["soc", "Battery %"]];
+  var LIGHT = document.documentElement.getAttribute("data-theme") === "light";
+  var COLORS = LIGHT ? { solar: "#d97706", load: "#7c3aed", grid: "#0284c7", batt: "#059669", soc: "#db2777", exp: "#0d9488" }
+                     : { solar: "#fbbf24", load: "#c084fc", grid: "#60a5fa", batt: "#34d399", soc: "#f472b6", exp: "#2dd4bf" };
+  var TH = LIGHT ? { muted: "#64748b", axis0: "rgba(15,23,42,.35)", grid: "rgba(15,23,42,.08)", cross: "rgba(15,23,42,.4)", hover: "rgba(15,23,42,.06)", dotStroke: "#ffffff" }
+                 : { muted: "#8d97b3", axis0: "rgba(255,255,255,.28)", grid: "rgba(255,255,255,.07)", cross: "rgba(255,255,255,.35)", hover: "rgba(255,255,255,.07)", dotStroke: "#0a0f1e" };
+  var SERIES = [["solar", "Solar"], ["load", "Home"], ["grid", "Grid"], ["batt", "Battery"]];
   var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
   var CSS = [
@@ -25,7 +28,7 @@
     ".lma .chip i{width:10px;height:10px;border-radius:50%;display:inline-block;background:var(--c)}",
     ".lma .chip.off{opacity:.45}.lma .chip.off i{background:transparent;box-shadow:inset 0 0 0 1.5px var(--c)}",
     ".lma .cbox{position:relative;height:300px}.lma .cbox.short{height:210px}",
-    ".lma canvas{width:100%;height:100%;display:block}",
+    ".lma canvas{width:100%;height:100%;display:block;touch-action:pan-y}",
     ".lma .tip{position:absolute;display:none;pointer-events:none;z-index:5;padding:8px 11px;font-size:.78rem;line-height:1.55;border-radius:10px;background:rgba(10,15,30,.95);border:1px solid rgba(255,255,255,.18);white-space:nowrap;color:#e8ecf6}",
     ".lma .note{margin-top:10px;color:#8d97b3;font-size:.78rem}.lma .note a{color:#a5b4fc}",
     ".lma h3{margin:20px 0 8px;font-size:.78rem;text-transform:uppercase;letter-spacing:1.2px;color:#8d97b3;font-weight:600}",
@@ -34,6 +37,22 @@
     ".lma .total span{display:block;font-size:.72rem;color:#8d97b3;margin-bottom:3px}",
     ".lma .total b{font-size:1.25rem;font-weight:650;color:#e8ecf6}.lma .total small{font-size:.78rem;font-weight:500;color:#8d97b3;margin-left:3px}",
     ".lma .empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:#8d97b3;font-size:.86rem}"
+  ].join("\n");
+
+  var LIGHT_CSS = [
+    ".lma .an-title,.lma h3,.lma .total span,.lma .note,.lma .empty,.lma .total small{color:#64748b}",
+    ".lma .tab,.lma .chip{color:#334155;background:#fff;border:1px solid #cbd5e1}",
+    ".lma .tab.on{color:#fff;background:#1c2433;border-color:#1c2433}",
+    ".lma .chip{color:#0f172a}",
+    ".lma .tip{background:#fff;border:1px solid #cbd5e1;color:#0f172a;box-shadow:0 4px 12px rgba(15,23,42,.12)}",
+    ".lma .total{background:#fff;border:1px solid #e2e8f0}",
+    ".lma .total b{color:#0f172a}",
+    ".lma .note a{color:#0284c7}",
+    ".lma .tabs{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none}.lma .tabs::-webkit-scrollbar{display:none}",
+    ".lma .tab{flex:none;min-height:40px;padding:6px 14px}.lma button.chip{min-height:36px}",
+    ".lma .totals{grid-template-columns:repeat(2,1fr);gap:8px}",
+    ".lma .zoom{display:flex;gap:6px}.lma .zoom .tab{min-width:44px;font-size:.95rem}.lma .zoom .tab:disabled{opacity:.4;cursor:default}",
+    ".lma .zoom [data-r=zreset]{font-size:.8rem}"
   ].join("\n");
 
   function pad(n) { return n < 10 ? "0" + n : "" + n; }
@@ -133,61 +152,85 @@
   // ---------------------------------------------------------------- mount
   function mount(root, opts) {
     if (!document.getElementById("lma-css")) {
-      var st = document.createElement("style"); st.id = "lma-css"; st.textContent = CSS; document.head.appendChild(st);
+      var st = document.createElement("style"); st.id = "lma-css"; st.textContent = CSS + (LIGHT ? LIGHT_CSS : ""); document.head.appendChild(st);
     }
     root.classList.add("lma");
-    var range = "1d";
-    try { range = localStorage.getItem("lmarsysRange") || "1d"; } catch (e) {}
-    if (!RANGE_LIST.some(function (r) { return r[0] === range; })) range = "1d";
-    var on = { solar: true, load: true, grid: false, batt: false, soc: false };
-    var fetchStats = opts.fetchStats, csvUrl = opts.csvUrl, data = null, hover = -1, hover2 = -1, token = 0;
+    var range = "1d";   // the app shows the last 24 hours only
+    var view = null;    // zoomed time window {a, b, live}; null = all 24 hours
+    var on = { solar: true, load: true, grid: true, batt: true };
+    var fetchStats = opts.fetchStats, csvUrl = opts.csvUrl, data = null, hover = -1, token = 0;
 
     root.innerHTML =
-      '<div class="an-head"><h2 class="an-title">Analytics</h2><div class="tabs" data-r="tabs"></div></div>' +
+      '<div class="an-head"><h2 class="an-title">Last 24 hours</h2><div class="zoom">' +
+        '<button type="button" class="tab" data-r="zout" aria-label="Zoom out">&minus;</button>' +
+        '<button type="button" class="tab" data-r="zin" aria-label="Zoom in">+</button>' +
+        '<button type="button" class="tab" data-r="zreset">Reset</button></div></div>' +
       '<div class="chips" data-r="chips"></div>' +
       '<div class="cbox"><canvas data-r="line"></canvas><div class="tip" data-r="tip"></div><div class="empty" data-r="empty" style="display:none"></div></div>' +
       '<div class="note" data-r="note"></div>' +
-      '<div data-r="energy"><h3>Energy per period (kWh)</h3><div class="chips" data-r="legend"></div>' +
-      '<div class="cbox short"><canvas data-r="bars"></canvas><div class="tip" data-r="tip2"></div></div></div>' +
-      '<h3>Totals for this period</h3><div class="totals" data-r="totals"></div>' +
-      '<div class="note"><a data-r="csv" href="#" download>Download this period as CSV</a><span data-r="csvnote"> &middot; History is saved on this computer and only grows while the program is running.</span></div>';
+      '<h3>Totals</h3><div class="totals" data-r="totals"></div>' +
+      '<div class="note"><a data-r="csv" href="#" download>Download the last 24 hours as CSV</a><span data-r="csvnote"> &middot; History is saved on this phone and only grows while the app is running.</span></div>';
     function q(n) { return root.querySelector('[data-r="' + n + '"]'); }
-    var tabs = q("tabs"), chips = q("chips"), line = q("line"), bars = q("bars"), tip = q("tip"), tip2 = q("tip2"), empty = q("empty");
+    var chips = q("chips"), line = q("line"), tip = q("tip"), empty = q("empty");
 
-    RANGE_LIST.forEach(function (r) {
-      var b = document.createElement("button"); b.type = "button"; b.className = "tab"; b.textContent = r[1]; b.dataset.range = r[0];
-      b.addEventListener("click", function () { range = r[0]; try { localStorage.setItem("lmarsysRange", range); } catch (e) {} load(); });
-      tabs.appendChild(b);
-    });
     SERIES.forEach(function (s) {
       var b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.style.setProperty("--c", COLORS[s[0]]);
       b.innerHTML = "<i></i>" + s[1]; b.dataset.key = s[0];
       b.addEventListener("click", function () { on[s[0]] = !on[s[0]]; hover = -1; drawAll(); });
       chips.appendChild(b);
     });
-    var legend = q("legend");
-    [["solar", "Solar made"], ["load", "Home used"], ["imp", "Grid imported"]].forEach(function (s) {
-      var b = document.createElement("span"); b.className = "chip"; b.style.setProperty("--c", s[0] === "imp" ? COLORS.grid : COLORS[s[0]]); b.style.cursor = "default";
-      b.innerHTML = "<i></i>" + s[1]; legend.appendChild(b);
-    });
-
     function load() {
       var my = ++token;
-      [].forEach.call(tabs.children, function (b) { b.classList.toggle("on", b.dataset.range === range); });
       q("csv").href = csvUrl ? csvUrl(range) : "#";
       q("csv").style.display = csvUrl ? "" : "none";
       q("csvnote").style.display = csvUrl ? "" : "none";
       Promise.resolve(fetchStats(range)).then(function (d) {
         if (my !== token) return;
-        data = d; hover = -1; hover2 = -1; drawAll();
+        data = d; hover = -1; tip.style.display = "none"; drawAll();
       }).catch(function () {
         if (my !== token) return;
-        data = null; showEmpty("Could not load history. Is the program still running?");
+        data = null; showEmpty("Could not load history. Please try again.");
       });
     }
     function showEmpty(msg) {
       empty.style.display = ""; empty.textContent = msg;
       var c = prep(line); c.c.clearRect(0, 0, c.w, c.h);
+    }
+
+    // ------------------------------------------------ zoom window
+    var MIN_SPAN = 1800;   // closest zoom: 30 minutes
+    function fullRange() {
+      var p = data.points;
+      return { a: data.start, b: Math.max(data.end, p[p.length - 1].t + data.bucket_s) };
+    }
+    function shownRange() {
+      var f = fullRange();
+      if (!view) return f;
+      var span = Math.min(view.b - view.a, f.b - f.a);
+      var a = view.live ? f.b - span : Math.max(f.a, Math.min(view.a, f.b - span));
+      return { a: a, b: a + span };
+    }
+    function setView(a, span) {
+      if (!data || !data.points.length) return;
+      var f = fullRange(), max = f.b - f.a;
+      span = Math.max(Math.min(MIN_SPAN, max), Math.min(max, span));
+      if (span >= max - 1) view = null;
+      else {
+        a = Math.max(f.a, Math.min(a, f.b - span));
+        view = { a: a, b: a + span, live: a + span >= f.b - 1 };   // a window at the right edge follows new data
+      }
+      hover = -1; tip.style.display = "none"; drawLineFull();
+    }
+    function zoomBy(factor, px) {   // factor < 1 zooms in; px keeps that spot still (default: middle)
+      if (!geo) return;
+      var s = shownRange(), span = s.b - s.a;
+      var k = px === undefined ? 0.5 : Math.max(0, Math.min(1, (px - geo.L) / geo.pw));
+      var next = Math.max(MIN_SPAN, span * factor);
+      setView(s.a + k * span - k * next, next);
+    }
+    function zoomButtons() {
+      q("zin").disabled = !geo || geo.x1 - geo.x0 <= MIN_SPAN + 1;
+      q("zout").disabled = q("zreset").disabled = !view;
     }
 
     // ------------------------------------------------ power chart
@@ -196,18 +239,17 @@
       [].forEach.call(chips.children, function (b) { b.classList.toggle("off", !on[b.dataset.key]); });
       if (!data || !data.points.length) {
         showEmpty("No history yet. LmarSys saves a reading every few seconds while it is running, and this chart fills in over time.");
-        geo = null; return;
+        geo = null; zoomButtons(); return;
       }
       empty.style.display = "none";
       var p = data.points, ctx = prep(line), c = ctx.c, W = ctx.w, H = ctx.h;
       var L = 52, R = on.soc ? 42 : 14, T = 12, B = 26, pw = W - L - R, ph = H - T - B;
-      var x0 = data.start, x1 = Math.max(data.end, p[p.length - 1].t + data.bucket_s);
-      if (data.range === "all") x0 = Math.min(x0, p[0].t);
+      var shown = shownRange(), x0 = shown.a, x1 = shown.b;
       var ymin = 0, ymax = 0, any = false;
       ["solar", "load", "grid", "batt"].forEach(function (k) {
         if (!on[k]) return;
         any = true;
-        p.forEach(function (r) { if (r[k] < ymin) ymin = r[k]; if (r[k] > ymax) ymax = r[k]; });
+        p.forEach(function (r) { if (r.t + data.bucket_s < x0 || r.t > x1) return; if (r[k] < ymin) ymin = r[k]; if (r[k] > ymax) ymax = r[k]; });
       });
       if (!any || (ymax === 0 && ymin === 0)) ymax = 1000;
       var ys = niceScale(ymin, ymax * 1.05, 5);
@@ -218,12 +260,12 @@
       c.font = "11px system-ui, sans-serif"; c.textBaseline = "middle";
       for (var v = ys.min; v <= ys.max + ys.step / 2; v += ys.step) {
         var y = Y(v);
-        c.strokeStyle = Math.abs(v) < 1e-9 ? "rgba(255,255,255,.28)" : "rgba(255,255,255,.07)"; c.lineWidth = 1;
+        c.strokeStyle = Math.abs(v) < 1e-9 ? TH.axis0 : TH.grid; c.lineWidth = 1;
         c.beginPath(); c.moveTo(L, y); c.lineTo(W - R, y); c.stroke();
-        c.fillStyle = "#8d97b3"; c.textAlign = "right";
+        c.fillStyle = TH.muted; c.textAlign = "right";
         c.fillText(Math.abs(v) >= 1000 ? (v / 1000) + "k" : Math.round(v), L - 8, y);
       }
-      c.save(); c.translate(11, T + ph / 2); c.rotate(-Math.PI / 2); c.textAlign = "center"; c.fillStyle = "#8d97b3"; c.fillText("Watts", 0, 0); c.restore();
+      c.save(); c.translate(11, T + ph / 2); c.rotate(-Math.PI / 2); c.textAlign = "center"; c.fillStyle = TH.muted; c.fillText("Watts", 0, 0); c.restore();
       if (on.soc) {
         c.textAlign = "left"; c.fillStyle = COLORS.soc;
         [0, 50, 100].forEach(function (v) { c.fillText(v + "%", W - R + 6, YS(v)); });
@@ -232,8 +274,8 @@
       c.textAlign = "center"; c.textBaseline = "top";
       tk.ticks.forEach(function (t) {
         var x = X(t);
-        c.strokeStyle = "rgba(255,255,255,.05)"; c.beginPath(); c.moveTo(x, T); c.lineTo(x, T + ph); c.stroke();
-        c.fillStyle = "#8d97b3"; c.fillText(tickLabel(t, tk.step), x, T + ph + 7);
+        c.strokeStyle = TH.grid; c.beginPath(); c.moveTo(x, T); c.lineTo(x, T + ph); c.stroke();
+        c.fillStyle = TH.muted; c.fillText(tickLabel(t, tk.step), x, T + ph + 7);
       });
       c.textBaseline = "middle";
 
@@ -244,6 +286,7 @@
           run.push(r);
         });
         if (run.length) runs.push(run);
+        c.save(); c.beginPath(); c.rect(L, T - 3, pw, ph + 6); c.clip();   // keep lines inside the axes
         runs.forEach(function (rn) {
           c.beginPath();
           rn.forEach(function (r, i) { var x = X(r.t + data.bucket_s / 2), y = mapY(r[key]); if (i) c.lineTo(x, y); else c.moveTo(x, y); });
@@ -255,8 +298,10 @@
             c.fillStyle = gr; c.fill();
           }
         });
+        c.restore();
       }
-      geo = { X: X, Y: Y, YS: YS, L: L, R: R, T: T, ph: ph, W: W, x0: x0, x1: x1 };
+      geo = { X: X, Y: Y, YS: YS, L: L, R: R, T: T, pw: pw, ph: ph, W: W, x0: x0, x1: x1 };
+      zoomButtons();
       return { draw: draw, c: c };
     }
     function drawLineFull() {
@@ -267,24 +312,23 @@
       if (on.load) h.draw("load", COLORS.load, true, false, geo.Y);
       if (on.grid) h.draw("grid", COLORS.grid, false, false, geo.Y);
       if (on.batt) h.draw("batt", COLORS.batt, false, false, geo.Y);
-      if (on.soc) h.draw("soc", COLORS.soc, false, true, geo.YS);
       if (hover >= 0 && hover < p.length) {
         var r = p[hover], x = geo.X(r.t + data.bucket_s / 2), c = h.c;
-        c.strokeStyle = "rgba(255,255,255,.35)"; c.lineWidth = 1; c.beginPath(); c.moveTo(x, geo.T); c.lineTo(x, geo.T + geo.ph); c.stroke();
+        c.strokeStyle = TH.cross; c.lineWidth = 1; c.beginPath(); c.moveTo(x, geo.T); c.lineTo(x, geo.T + geo.ph); c.stroke();
         ["solar", "load", "grid", "batt"].forEach(function (k) { if (on[k]) dot(c, x, geo.Y(r[k]), COLORS[k]); });
         if (on.soc) dot(c, x, geo.YS(r.soc), COLORS.soc);
       }
-      var note = "Each point is the average of " + bucketName(data.bucket_s) + ". ";
+      var note = "Pinch to zoom, drag to move. Each point is the average of " + bucketName(data.bucket_s) + ". ";
       var cov = data.totals && data.totals.coverage_pct;
-      if (cov !== undefined && cov !== null && !data.demo) note += "Data covers " + cov + "% of this period; gaps are times the program was not running. ";
+      if (cov !== undefined && cov !== null && !data.demo) note += "Data covers " + cov + "% of this period; gaps are times the app was not running. ";
       if (data.demo) note += "Simulated numbers, not from a real inverter.";
       q("note").textContent = note;
     }
-    function dot(c, x, y, col) { c.beginPath(); c.arc(x, y, 4, 0, 7); c.fillStyle = col; c.fill(); c.strokeStyle = "#0a0f1e"; c.lineWidth = 2; c.stroke(); }
-    line.addEventListener("mousemove", function (e) {
+    function dot(c, x, y, col) { c.beginPath(); c.arc(x, y, 4, 0, 7); c.fillStyle = col; c.fill(); c.strokeStyle = TH.dotStroke; c.lineWidth = 2; c.stroke(); }
+    function lineMove(e) {
       if (!data || !geo || !data.points.length) return;
       var r = line.getBoundingClientRect(), x = e.clientX - r.left, p = data.points, best = -1, bd = 1e9;
-      for (var i = 0; i < p.length; i++) { var d = Math.abs(geo.X(p[i].t + data.bucket_s / 2) - x); if (d < bd) { bd = d; best = i; } }
+      for (var i = 0; i < p.length; i++) { var px = geo.X(p[i].t + data.bucket_s / 2), d = Math.abs(px - x); if (px < geo.L - 1 || px > geo.L + geo.pw + 1) continue; if (d < bd) { bd = d; best = i; } }
       hover = bd < 40 ? best : -1; drawLineFull();
       if (hover < 0) { tip.style.display = "none"; return; }
       var pt = p[hover], html = "<b>" + fullTime(pt.t, data.bucket_s) + "</b>";
@@ -296,55 +340,57 @@
       var tx = geo.X(pt.t + data.bucket_s / 2) + 14;
       if (tx + tip.offsetWidth > r.width - 4) tx = geo.X(pt.t + data.bucket_s / 2) - tip.offsetWidth - 14;
       tip.style.left = Math.max(4, tx) + "px"; tip.style.top = "14px";
-    });
-    line.addEventListener("mouseleave", function () { hover = -1; tip.style.display = "none"; if (data) drawLineFull(); });
-
-    // ------------------------------------------------ energy bars
-    var bgeo = null;
-    function drawBars() {
-      var wrap = q("energy");
-      if (!data || !data.energy || !data.energy.length) { wrap.style.display = "none"; bgeo = null; return; }
-      wrap.style.display = "";
-      var e = data.energy, ctx = prep(bars), c = ctx.c, W = ctx.w, H = ctx.h, L = 52, R = 14, T = 10, B = 26, pw = W - L - R, ph = H - T - B;
-      var ymax = 0;
-      e.forEach(function (r) { ymax = Math.max(ymax, r.solar, r.load, r.imp); });
-      var ys = niceScale(0, (ymax || 1) * 1.05, 4);
-      function Y(v) { return T + (1 - v / ys.max) * ph; }
-      c.clearRect(0, 0, W, H); c.font = "11px system-ui, sans-serif"; c.textBaseline = "middle";
-      for (var v = 0; v <= ys.max + ys.step / 2; v += ys.step) {
-        c.strokeStyle = v === 0 ? "rgba(255,255,255,.28)" : "rgba(255,255,255,.07)"; c.lineWidth = 1;
-        c.beginPath(); c.moveTo(L, Y(v)); c.lineTo(W - R, Y(v)); c.stroke();
-        c.fillStyle = "#8d97b3"; c.textAlign = "right"; c.fillText(+v.toFixed(2), L - 8, Y(v));
-      }
-      var gw = pw / e.length, bw = Math.max(1.5, Math.min(18, gw / 3.5));
-      var step = data.energy_bucket_s >= 86400 ? 86400 : 3600, every = Math.max(1, Math.ceil(e.length / Math.max(3, Math.floor(pw / 70))));
-      e.forEach(function (r, i) {
-        var cx = L + gw * (i + 0.5), vals = [[r.solar, COLORS.solar], [r.load, COLORS.load], [r.imp, COLORS.grid]];
-        if (i === hover2) { c.fillStyle = "rgba(255,255,255,.07)"; c.fillRect(L + gw * i, T, gw, ph); }
-        vals.forEach(function (vv, j) {
-          var x = cx + (j - 1) * (bw + 1) - bw / 2, y = Y(vv[0]);
-          c.fillStyle = vv[1]; c.fillRect(x, y, bw, T + ph - y);
-        });
-        if (i % every === 0) { c.fillStyle = "#8d97b3"; c.textAlign = "center"; c.textBaseline = "top"; c.fillText(tickLabel(r.t, step), cx, T + ph + 7); c.textBaseline = "middle"; }
-      });
-      bgeo = { L: L, gw: gw, n: e.length };
     }
-    bars.addEventListener("mousemove", function (e) {
-      if (!data || !bgeo) return;
-      var r = bars.getBoundingClientRect(), i = Math.floor((e.clientX - r.left - bgeo.L) / bgeo.gw);
-      if (i < 0 || i >= bgeo.n) { hover2 = -1; tip2.style.display = "none"; drawBars(); return; }
-      if (i !== hover2) { hover2 = i; drawBars(); }
-      var pt = data.energy[i];
-      tip2.innerHTML = "<b>" + fullTime(pt.t, data.energy_bucket_s) + "</b>" +
-        '<br><span style="color:' + COLORS.solar + '">&#9679;</span> Solar made: ' + fmtKwh(pt.solar) + " kWh" +
-        '<br><span style="color:' + COLORS.load + '">&#9679;</span> Home used: ' + fmtKwh(pt.load) + " kWh" +
-        '<br><span style="color:' + COLORS.grid + '">&#9679;</span> Grid imported: ' + fmtKwh(pt.imp) + " kWh" +
-        '<br><span style="color:' + COLORS.exp + '">&#9679;</span> Grid exported: ' + fmtKwh(pt.exp) + " kWh";
-      tip2.style.display = "block";
-      var tx = e.clientX - r.left + 14; if (tx + tip2.offsetWidth > r.width - 4) tx = e.clientX - r.left - tip2.offsetWidth - 14;
-      tip2.style.left = Math.max(4, tx) + "px"; tip2.style.top = "10px";
+    var fingers = {}, drag = null, pinch = null;
+    function xs() { return Object.keys(fingers).map(function (k) { return fingers[k]; }); }
+    function localX(x) { return x - line.getBoundingClientRect().left; }
+    function startGesture() {
+      var f = xs(); drag = null; pinch = null;
+      if (!geo) return;
+      var s = shownRange(), span = s.b - s.a;
+      if (f.length === 1) drag = { x: f[0].x, a: s.a, span: span, moved: false };
+      else if (f.length >= 2) {
+        var mid = localX((f[0].x + f[1].x) / 2);
+        pinch = { d: Math.max(24, Math.hypot(f[0].x - f[1].x, f[0].y - f[1].y)), span: span, t: s.a + (mid - geo.L) / geo.pw * span };
+        hover = -1; tip.style.display = "none";
+      }
+    }
+    line.addEventListener("pointerdown", function (e) {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      fingers[e.pointerId] = { x: e.clientX, y: e.clientY };
+      try { line.setPointerCapture(e.pointerId); } catch (err) {}
+      startGesture();
+      if (xs().length === 1) lineMove(e);
     });
-    bars.addEventListener("mouseleave", function () { hover2 = -1; tip2.style.display = "none"; if (data) drawBars(); });
+    line.addEventListener("pointermove", function (e) {
+      if (!fingers[e.pointerId]) { if (e.pointerType === "mouse") lineMove(e); return; }
+      fingers[e.pointerId] = { x: e.clientX, y: e.clientY };
+      var f = xs();
+      if (pinch && f.length >= 2) {
+        var d = Math.max(24, Math.hypot(f[0].x - f[1].x, f[0].y - f[1].y));
+        var span = Math.max(MIN_SPAN, pinch.span * pinch.d / d), mid = localX((f[0].x + f[1].x) / 2);
+        setView(pinch.t - (mid - geo.L) / geo.pw * span, span);
+      } else if (drag) {
+        if (view && (drag.moved || Math.abs(e.clientX - drag.x) > 6)) {   // zoomed: drag moves through time
+          drag.moved = true;
+          setView(drag.a - (e.clientX - drag.x) / geo.pw * drag.span, drag.span);
+        } else lineMove(e);
+      }
+    });
+    function lift(e) {
+      if (!fingers[e.pointerId]) return;
+      delete fingers[e.pointerId];
+      if (xs().length) { startGesture(); if (drag) drag.moved = true; } else { drag = null; pinch = null; }
+    }
+    line.addEventListener("pointerup", lift); line.addEventListener("pointercancel", lift);
+    // two fingers always belong to the graph, never to page scrolling
+    line.addEventListener("touchmove", function (e) { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+    line.addEventListener("wheel", function (e) { e.preventDefault(); zoomBy(Math.exp(e.deltaY * 0.0015), localX(e.clientX)); }, { passive: false });
+    line.addEventListener("dblclick", function () { setView(0, Infinity); });
+    q("zin").addEventListener("click", function () { zoomBy(0.5); });
+    q("zout").addEventListener("click", function () { zoomBy(2); });
+    q("zreset").addEventListener("click", function () { setView(0, Infinity); });
+    line.addEventListener("pointerleave", function (e) { if (e.pointerType === "touch") return; hover = -1; tip.style.display = "none"; if (data) drawLineFull(); });
 
     // ------------------------------------------------ totals
     function drawTotals() {
@@ -361,7 +407,7 @@
         tile("Peak solar", fmtW(t.peak_solar_w || 0), "") + tile("Peak home load", fmtW(t.peak_load_w || 0), "");
     }
 
-    function drawAll() { drawLineFull(); drawBars(); drawTotals(); }
+    function drawAll() { drawLineFull(); drawTotals(); }
     var rt = null;
     window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { if (data) drawAll(); }, 120); });
     var timer = setInterval(function () { if (!document.hidden) load(); }, 15000);
