@@ -1,6 +1,6 @@
 /* Shared look for the device testers: compact title, tool at the top, plain background.
    Matches the Keyboard, Mouse and Gamepad testers. */
-:root { --bg:#fbfbfa; --surface:#f4f3f0; --fg:#0a0a0a; --muted:#55554f; --line:#dcdcd8; --done:#2f5bd8; --mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; --display:"Instrument Sans", system-ui, sans-serif; }
+:root { --bg:#F7F8FD; --surface:#EEF1FA; --fg:#2A3547; --muted:#5A6A85; --line:#E3E6EE; --done:#4561D6; --mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; --display:"Instrument Sans", system-ui, sans-serif; }
 html { color-scheme: light; }
 body.tester { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--display); font-size: 15px; line-height: 1.5;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 84px 40px; }
@@ -23,6 +23,6 @@ body.tester .mbw-foot a:hover { text-decoration: underline; }
 body.tester .mbw-legal { margin: 0; color: var(--muted); font-size: 0.8rem; }
 @media (max-width: 640px) { body.tester .mbw-cols { grid-template-columns: 1fr 1fr; } }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --bg:#12161d; --surface:#1a1f28; --fg:#e6ebf3; --muted:#93a0b4; --line:#2c3441; --done:#6e93ff; color-scheme: dark; }
+  :root:not([data-theme="light"]) { --bg:#12161d; --surface:#1a1f28; --fg:#e6ebf3; --muted:#93a0b4; --line:#2c3441; --done:#5A78F0; color-scheme: dark; }
 }
-:root[data-theme="dark"] { --bg:#12161d; --surface:#1a1f28; --fg:#e6ebf3; --muted:#93a0b4; --line:#2c3441; --done:#6e93ff; color-scheme: dark; }
+:root[data-theme="dark"] { --bg:#12161d; --surface:#1a1f28; --fg:#e6ebf3; --muted:#93a0b4; --line:#2c3441; --done:#5A78F0; color-scheme: dark; }

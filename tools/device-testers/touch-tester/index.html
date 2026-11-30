@@ -9,7 +9,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Touchscreen Test – Multi-Touch Check | MadeByWaleed</title>
   <meta name="description" content="Free online touchscreen tester. Place several fingers on the pad to check multi-touch, count simultaneous touch points and find ghost touches on your phone, tablet or touchpad.">
-  <meta name="theme-color" content="#fbfbfa">
+  <meta name="theme-color" content="#F7F8FD">
   <meta property="og:title" content="Touchscreen Test – Multi-Touch Check | MadeByWaleed">
   <meta property="og:description" content="Free online touchscreen tester. Place several fingers on the pad to check multi-touch, count simultaneous touch points and find ghost touches on your phone, tablet or touchpad.">
   <meta property="og:type" content="website">
@@ -26,14 +26,14 @@
   <link rel="stylesheet" href="/header.css"><style>.site-header{font-family:"Instrument Sans",system-ui,sans-serif;font-size:17px;line-height:1.5}.site-header .nav > a,.site-header .nav-dd-btn{font-size:.82rem}</style>
   <style>
 .tool { display: grid; gap: 1rem; margin-top: 1.5rem; }
-.tbox { background: #fff; border: 1px solid #dcdcd8; border-radius: 14px; padding: 1.2rem; color: #0a0a0a; }
+.tbox { background: #fff; border: 1px solid #E3E6EE; border-radius: 14px; padding: 1.2rem; color: #2A3547; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tbox { background: #1a1f28; border-color: #2c3441; color: #e6ebf3; } }
 .tbox h2 { font-size: 1.1rem; margin: 0 0 .6rem; }
 .tool-row { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; }
-.tbtn { font: inherit; font-weight: 600; padding: .6rem 1.05rem; border-radius: 999px; border: 1px solid #0a0a0a; background: #0a0a0a; color: #fff; cursor: pointer; text-decoration: none; display: inline-block; }
-.tbtn.alt { background: transparent; color: inherit; border-color: #8a8a8a; }
+.tbtn { font: inherit; font-weight: 600; padding: .6rem 1.05rem; border-radius: 999px; border: 1px solid #2A3547; background: #2A3547; color: #fff; cursor: pointer; text-decoration: none; display: inline-block; }
+.tbtn.alt { background: transparent; color: inherit; border-color: #8A93A8; }
 .tbtn:disabled { opacity: .45; cursor: default; }
-.tfield { font: inherit; padding: .55rem .7rem; border-radius: 10px; border: 1px solid #8a8a8a; background: transparent; color: inherit; min-width: 14rem; }
+.tfield { font: inherit; padding: .55rem .7rem; border-radius: 10px; border: 1px solid #8A93A8; background: transparent; color: inherit; min-width: 14rem; }
 .readout { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: .6rem; }
 .readout div { background: rgba(127,127,127,.09); border-radius: 10px; padding: .7rem .8rem; }
 .readout span { display: block; font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; opacity: .7; }
@@ -42,19 +42,19 @@
 .tguide ol, .tguide ul { line-height: 1.7; padding-left: 1.3rem; }
 .meter { height: 18px; border-radius: 999px; background: rgba(127,127,127,.18); overflow: hidden; }
 .meter i { display: block; height: 100%; width: 0; background: linear-gradient(90deg,#2fb35a,#e0b02f 75%,#d23b3b); transition: width .05s linear; }
-.pad { position: relative; height: 320px; border-radius: 14px; border: 2px dashed #8a8a8a; touch-action: none; user-select: none; -webkit-user-select: none; overflow: hidden; background: rgba(127,127,127,.05); }
-.pad .tp { position: absolute; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: rgba(47,91,216,.35); border: 2px solid #2f5bd8; display: grid; place-items: center; font-weight: 700; font-size: .95rem; pointer-events: none; }
+.pad { position: relative; height: 320px; border-radius: 14px; border: 2px dashed #8A93A8; touch-action: none; user-select: none; -webkit-user-select: none; overflow: hidden; background: rgba(127,127,127,.05); }
+.pad .tp { position: absolute; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: rgba(47,91,216,.35); border: 2px solid #4561D6; display: grid; place-items: center; font-weight: 700; font-size: .95rem; pointer-events: none; }
 .fullscreen-test { position: fixed; inset: 0; z-index: 9999; display: none; cursor: pointer; }
 .fullscreen-test.on { display: block; }
 .fullscreen-test .hint { position: absolute; left: 12px; bottom: 12px; font: 600 13px/1.4 system-ui, sans-serif; background: rgba(0,0,0,.55); color: #fff; padding: .45rem .65rem; border-radius: 8px; }
 .swatches { display: flex; flex-wrap: wrap; gap: .5rem; }
-.swatches button { font: inherit; font-size: .9rem; padding: .5rem .8rem; border-radius: 10px; border: 1px solid #8a8a8a; background: transparent; color: inherit; cursor: pointer; display: flex; gap: .45rem; align-items: center; }
-.swatches button i { width: 14px; height: 14px; border-radius: 4px; border: 1px solid #8a8a8a; display: inline-block; }
-.snap { max-width: 100%; border-radius: 12px; border: 1px solid #8a8a8a; margin-top: .6rem; }
-.video-box { position: relative; background: #0a0a0a; border-radius: 14px; overflow: hidden; aspect-ratio: 16 / 9; }
+.swatches button { font: inherit; font-size: .9rem; padding: .5rem .8rem; border-radius: 10px; border: 1px solid #8A93A8; background: transparent; color: inherit; cursor: pointer; display: flex; gap: .45rem; align-items: center; }
+.swatches button i { width: 14px; height: 14px; border-radius: 4px; border: 1px solid #8A93A8; display: inline-block; }
+.snap { max-width: 100%; border-radius: 12px; border: 1px solid #8A93A8; margin-top: .6rem; }
+.video-box { position: relative; background: #2A3547; border-radius: 14px; overflow: hidden; aspect-ratio: 16 / 9; }
 .video-box video { width: 100%; height: 100%; object-fit: contain; display: block; }
-.faq details { border-top: 1px solid #dcdcd8; padding: .9rem 0; }
-.faq details:last-child { border-bottom: 1px solid #dcdcd8; }
+.faq details { border-top: 1px solid #E3E6EE; padding: .9rem 0; }
+.faq details:last-child { border-bottom: 1px solid #E3E6EE; }
 .faq summary { font-weight: 600; cursor: pointer; }
 .faq details p { margin: .5rem 0 0; line-height: 1.65; }
 </style>

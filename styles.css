@@ -3,17 +3,17 @@
    rounded cards, a dark stacked-cards section and a giant closing statement. */
 
 :root {
-  --black: #0a0a0a;
+  --black: #2A3547;
   --white: #ffffff;
-  --bg: #fbfbfa;
-  --card: #f4f3f0;
-  --soft: #55554f;
-  --line: #dcdcd8;
+  --bg: #F7F8FD;
+  --card: #EEF1FA;
+  --soft: #5A6A85;
+  --line: #E3E6EE;
 
-  --strategy: #f4f3f0;
-  --design: #e4e4e0;
-  --marketing: #cfcfcb;
-  --technology: #b4b4b0;
+  --strategy: #EEF1FA;
+  --design: #E3E6EE;
+  --marketing: #D3D7E2;
+  --technology: #ADB0BB;
 
   --font-display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
   --font-body: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
@@ -42,7 +42,7 @@ body {
 svg { display: block; max-width: 100%; }
 a { color: inherit; text-underline-offset: 0.2em; }
 p { margin: 0; }
-:focus-visible { outline: 3px solid #0a0a0a; outline-offset: 3px; }
+:focus-visible { outline: 3px solid #2A3547; outline-offset: 3px; }
 .cta :focus-visible, .finale :focus-visible, .process :focus-visible, .site-footer :focus-visible { outline-color: #fff; }
 [id] { scroll-margin-top: var(--header); }
 
@@ -232,7 +232,7 @@ h3 { font-size: clamp(1.9rem, 3.4vw, 2.9rem); }
 
 /* process: dark stacked cards */
 .process { background: var(--black); color: var(--white); padding-block: clamp(3.5rem, 8vw, 6.5rem); }
-.process .sub { color: #cfcfcb; }
+.process .sub { color: #D3D7E2; }
 .stack { list-style: none; margin: clamp(2rem, 4vw, 3.5rem) 0 0; padding: 0; }
 .step {
   display: grid; grid-template-columns: 1fr 1fr;
@@ -246,9 +246,9 @@ h3 { font-size: clamp(1.9rem, 3.4vw, 2.9rem); }
 .step h3 { font-size: clamp(2.2rem, 4.4vw, 3.8rem); margin-bottom: 0.9rem; }
 .step p { max-width: 26rem; font-weight: 500; }
 .step-art { display: grid; place-items: center; font-family: var(--font-display); font-weight: 700; letter-spacing: -0.06em; font-size: clamp(8rem, 18vw, 16rem); line-height: 1; }
-.s1 .step-art { background: #ffffff; color: #0a0a0a; }
-.s2 .step-art { background: #e4e4e0; color: #0a0a0a; }
-.s3 .step-art { background: #b4b4b0; color: #0a0a0a; }
+.s1 .step-art { background: #ffffff; color: #2A3547; }
+.s2 .step-art { background: #E3E6EE; color: #2A3547; }
+.s3 .step-art { background: #ADB0BB; color: #2A3547; }
 .s4 .step-art { background: #6e6e6a; color: #fff; }
 .s5 .step-art { background: #2a2a2a; color: #fff; }
 
@@ -265,12 +265,12 @@ h3 { font-size: clamp(1.9rem, 3.4vw, 2.9rem); }
 .cta, .finale { background: var(--black); color: var(--white); padding-top: clamp(4rem, 9vw, 8rem); }
 .cta h2, .finale h2 {
   font-size: clamp(4rem, 19vw, 17rem); line-height: 0.88; letter-spacing: -0.06em;
-  background: linear-gradient(180deg, #ffffff 40%, #8a8a8a 100%);
+  background: linear-gradient(180deg, #ffffff 40%, #8A93A8 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
   padding-bottom: 0.08em;
 }
 .cta-row { margin-top: clamp(1.5rem, 3vw, 2.5rem); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; }
-.cta-row p { max-width: 30rem; color: #cfcfcb; font-weight: 500; }
+.cta-row p { max-width: 30rem; color: #D3D7E2; font-weight: 500; }
 
 /* ---------- Apps page ---------- */
 .page-hero { padding-bottom: clamp(1rem, 3vw, 2rem); }
@@ -278,7 +278,7 @@ h3 { font-size: clamp(1.9rem, 3.4vw, 2.9rem); }
 .support p { margin-top: 1rem; font-weight: 500; }
 
 /* ---------- footer ---------- */
-.site-footer { background: var(--black); color: #cfcfcb; padding-block: clamp(2.5rem, 5vw, 4rem) 2.5rem; font-size: 0.92rem; }
+.site-footer { background: var(--black); color: #D3D7E2; padding-block: clamp(2.5rem, 5vw, 4rem) 2.5rem; font-size: 0.92rem; }
 .site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1.5rem 2rem; border-top: 1px solid rgba(255, 255, 255, 0.14); padding-top: clamp(1.5rem, 3vw, 2.5rem); }
 .site-footer nav { display: flex; flex-direction: column; gap: 0.5rem; font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; letter-spacing: -0.03em; color: #fff; }
 .site-footer a { text-decoration: none; }

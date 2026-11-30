@@ -9,7 +9,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Celsius to Kelvin Converter | MadeByWaleed</title>
   <meta name="description" content="Convert celsius to kelvin instantly. 0 °C is 273.15 K. Free, no sign-up, works in your browser.">
-  <meta name="theme-color" content="#0f172a">
+  <meta name="theme-color" content="#222C3D">
   <meta property="og:title" content="Celsius to Kelvin Converter">
   <meta property="og:description" content="Convert celsius to kelvin instantly. 0 °C is 273.15 K. Free, no sign-up, works in your browser.">
   <meta property="og:type" content="website">
@@ -23,14 +23,14 @@
   <link rel="stylesheet" href="/dev.css">
   <style>
     :root {
-      --base: #fbfbfa;
+      --base: #F7F8FD;
       --glass: #ffffff;
-      --glass-line: #dcdcd8;
-      --text: #0a0a0a;
-      --muted: #55554f;
-      --violet: #0a0a0a;
-      --cyan: #0a0a0a;
-      --amber: #55554f;
+      --glass-line: #E3E6EE;
+      --text: #2A3547;
+      --muted: #5A6A85;
+      --violet: #2A3547;
+      --cyan: #2A3547;
+      --amber: #5A6A85;
       --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
       --body: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
       --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
@@ -142,7 +142,7 @@
     .output .answer { font-family: var(--display); font-size: clamp(1.25rem, 4vw, 1.6rem); font-weight: 600; line-height: 1.25; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
     .output .note { color: var(--muted); font-size: 0.92rem; margin: 0.7rem 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
     .output.error { border-color: rgba(248,113,113,0.6); }
-    .output.error .answer { color: #b91c1c; font-size: 1.05rem; font-weight: 500; font-family: var(--body); }
+    .output.error .answer { color: #D13A47; font-size: 1.05rem; font-weight: 500; font-family: var(--body); }
     .placeholder { color: var(--muted); font-size: 0.95rem; margin: 0; }
 
     /* Content section */
@@ -151,7 +151,7 @@
     .content h2 { font-family: var(--display); font-size: clamp(1.5rem, 4vw, 1.9rem); letter-spacing: -0.03em; margin: 0 0 0.8rem; }
     .content h3 { font-family: var(--display); font-size: 1.15rem; margin: 1.4rem 0 0.5rem; }
     .content li::marker { color: var(--muted); }
-    .content p, .content li { color: #2f2f2b; font-size: 1.02rem; line-height: 1.65; }
+    .content p, .content li { color: #2A3547; font-size: 1.02rem; line-height: 1.65; }
     .content ol, .content ul { padding-left: 1.25rem; margin: 0.4rem 0 0; display: grid; gap: 0.4rem; }
     .content a { color: var(--text); text-decoration: underline; text-underline-offset: 2px; }
     .content a.tab { text-decoration: none; }
@@ -188,7 +188,7 @@
       padding: 0.5rem 0.95rem; cursor: pointer; line-height: 1.2;
       transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
     }
-    .tab:hover { border-color: #0a0a0a; background: #f1f1ee; }
+    .tab:hover { border-color: #2A3547; background: #EEF1FA; }
     .tab[aria-selected="true"] {
       background: linear-gradient(135deg, var(--violet), var(--cyan));
       border-color: transparent; color: #fff;
@@ -201,7 +201,7 @@
       background: #fff; border: 1px solid var(--glass-line);
       border-radius: 10px; padding: 0.45rem 0.7rem; cursor: pointer; line-height: 1.2;
     }
-    .chip:hover { border-color: #0a0a0a; background: #f1f1ee; }
+    .chip:hover { border-color: #2A3547; background: #EEF1FA; }
     .chip[aria-pressed="true"] { background: linear-gradient(135deg, var(--violet), var(--cyan)); border-color: transparent; color: #fff; box-shadow: none; }
     .chip:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
     .flabel + .chips, .flabel + .tabs { margin-top: 0; }
@@ -221,7 +221,7 @@
     .result .label { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); margin: 0 0 0.4rem; }
     .result .answer { font-family: var(--display); font-size: clamp(1.5rem, 5vw, 2.1rem); font-weight: 700; line-height: 1.15; margin: 0; overflow-wrap: anywhere; }
     .result .formula { color: var(--muted); font-size: 0.92rem; margin: 0.6rem 0 0; overflow-wrap: anywhere; }
-    .result.error .answer { color: #b91c1c; font-size: 1.05rem; font-weight: 500; font-family: var(--body); }
+    .result.error .answer { color: #D13A47; font-size: 1.05rem; font-weight: 500; font-family: var(--body); }
     .quick { margin-top: 1.1rem; }
     .quick h2 { font-family: var(--mono); font-size: 0.75rem; font-weight: 500; color: var(--muted); letter-spacing: 0.02em; margin: 0 0 0.5rem; }
     table.quick-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
@@ -326,6 +326,8 @@
         <p>Example: 25 °C = 298.15 K.</p>
       </div>
 
+      <div class="mbw-ad-inart"><span class="mbw-ad-label">Advertisement</span>
+        <ins class="adsbygoogle" style="display:block; text-align:center;" data-ad-layout="in-article" data-ad-format="fluid" data-ad-client="ca-pub-1356293872894760" data-ad-slot="3250639318"></ins></div>
       <div class="glass content-card">
         <h2>Celsius to Kelvin chart</h2>
         <table class="quick-table"><tbody><tr><td>-273.15 °C</td><td>0 K</td></tr><tr><td>-40 °C</td><td>233.15 K</td></tr><tr><td>0 °C</td><td>273.15 K</td></tr><tr><td>20 °C</td><td>293.15 K</td></tr><tr><td>25 °C</td><td>298.15 K</td></tr><tr><td>37 °C</td><td>310.15 K</td></tr><tr><td>100 °C</td><td>373.15 K</td></tr><tr><td>1,000 °C</td><td>1,273.15 K</td></tr></tbody></table>

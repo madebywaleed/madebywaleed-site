@@ -2,8 +2,8 @@
    Black and white stay the base. Android green is the accent. */
 :root {
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --g: #3ddc84;      /* on black */
-  --g-ink: #0a7a3d;  /* on white, readable */
+  --g: #05C0A5;      /* on black */
+  --g-ink: #038A75;  /* on white, readable */
 }
 body { background-image: radial-gradient(rgba(10,10,10,0.07) 1px, transparent 1px); background-size: 22px 22px; background-attachment: fixed; }
 .wordmark, .nav a, .button, .menu summary, .menu nav a, .tag, .note-line, .site-footer, .foot-side, .skip-link { font-family: var(--font-mono); }
@@ -19,7 +19,7 @@ body { background-image: radial-gradient(rgba(10,10,10,0.07) 1px, transparent 1p
 .lead, .support p, .tile > p { font-family: var(--font-mono); font-size: 0.95rem; line-height: 1.6; font-weight: 400; }
 .hero .lead { font-size: clamp(0.95rem, 1.5vw, 1.15rem); }
 .tile { border: 1px solid rgba(10,10,10,0.08); transition: transform .2s, border-color .2s, box-shadow .2s; }
-a.tile:hover { transform: translateY(-3px); border-color: var(--g-ink); box-shadow: 0 0 0 3px rgba(61,220,132,0.25); }
+a.tile:hover { transform: translateY(-3px); border-color: var(--g-ink); box-shadow: 0 0 0 3px rgba(5,192,165,0.25); }
 .tag { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.7rem; }
 .tag::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--g-ink); }
 .site-footer nav { font-family: var(--font-display); }
@@ -47,9 +47,9 @@ a.tile:hover { transform: translateY(-3px); border-color: var(--g-ink); box-shad
 html, body { background-color: #ffffff; }
 body {
   background-image:
-    radial-gradient(60rem 36rem at 92% 6%, rgba(61,220,132,0.30), transparent 60%),
-    radial-gradient(48rem 34rem at 4% 38%, rgba(61,220,132,0.20), transparent 62%),
-    radial-gradient(54rem 36rem at 88% 72%, rgba(61,220,132,0.18), transparent 60%),
+    radial-gradient(60rem 36rem at 92% 6%, rgba(5,192,165,0.30), transparent 60%),
+    radial-gradient(48rem 34rem at 4% 38%, rgba(5,192,165,0.20), transparent 62%),
+    radial-gradient(54rem 36rem at 88% 72%, rgba(5,192,165,0.18), transparent 60%),
     radial-gradient(rgba(10,10,10,0.06) 1px, transparent 1px);
   background-size: auto, auto, auto, 24px 24px;
   background-attachment: fixed, fixed, fixed, fixed;
@@ -92,3 +92,15 @@ a.tile:hover { background: rgba(255,255,255,0.75); }
 .doc.dotted h2.nonum::before, .doc h2.nonum::before { content: none; }
 .doc h2.nonum { counter-increment: none; margin-top: 3rem; }
 .doc h3 { font-size: clamp(1.2rem, 2.4vw, 1.5rem); line-height: 1.15; letter-spacing: -0.03em; margin: 2.2rem 0 0; }
+
+/* ===== Theme: Blurple primary, Emerald accent, Blackish text ===== */
+:root { --blurple:#5A78F0; --blurple-deep:#4561D6; --blackish:#2A3547; --snorlax:#5A6A85; --smoke:#ADB0BB; --bean:#FA5F69; --beer:#F8AF19; --monster:#13DE94; --water:#26C6F9; }
+.term { background:#0a0a0a; }
+.button, .site-header .button { background:var(--blurple) !important; border-color:var(--blurple) !important; color:#fff !important; }
+.button:hover, .site-header .button:hover { background:var(--blurple-deep) !important; border-color:var(--blurple-deep) !important; color:#fff !important; }
+.button.ghost { background:transparent !important; color:var(--blurple-deep) !important; }
+.button.ghost:hover { background:var(--blurple) !important; color:#fff !important; }
+.button.light { background:#fff !important; color:var(--blurple-deep) !important; border-color:#fff !important; }
+.finale .button.light:hover { background:var(--g) !important; border-color:var(--g) !important; color:var(--blackish) !important; }
+:focus-visible { outline-color:var(--blurple); }
+.nav .dd-panel a:hover, .nav .dd-panel a:focus-visible { color:var(--blackish); }

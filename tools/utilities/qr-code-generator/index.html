@@ -9,7 +9,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>QR Code Generator – Free and Private | MadeByWaleed</title>
   <meta name="description" content="Make a QR code from a link or text, pick the size and colours, and download it as a PNG. Free, no sign-up, and nothing you type is uploaded.">
-  <meta name="theme-color" content="#fbfbfa">
+  <meta name="theme-color" content="#F7F8FD">
   <meta property="og:title" content="QR Code Generator – Free and Private | MadeByWaleed">
   <meta property="og:description" content="Make a QR code from a link or text and download it as a PNG. Free, and nothing you type is uploaded.">
   <meta property="og:type" content="website">
@@ -32,21 +32,21 @@
     .qr-wrap { display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 2rem; align-items:start; margin-top: 1.5rem; }
     @media (max-width: 46rem) { .qr-wrap { grid-template-columns: 1fr; } }
     .qr-panel { background:#fff; border:1px solid var(--line); border-radius:16px; padding:1.25rem; }
-    .qr-panel label { display:block; font-family: var(--mono, "JetBrains Mono", monospace); font-size:.8rem; color:var(--soft, #55554f); margin: 0 0 .4rem; letter-spacing:.02em; }
-    .qr-panel textarea, .qr-panel select, .qr-panel input[type=color] { width:100%; font: inherit; font-size:1rem; padding:.7rem .8rem; border:1px solid var(--line); border-radius:10px; background:#fff; color:var(--black, #0a0a0a); }
+    .qr-panel label { display:block; font-family: var(--mono, "JetBrains Mono", monospace); font-size:.8rem; color:var(--soft, #5A6A85); margin: 0 0 .4rem; letter-spacing:.02em; }
+    .qr-panel textarea, .qr-panel select, .qr-panel input[type=color] { width:100%; font: inherit; font-size:1rem; padding:.7rem .8rem; border:1px solid var(--line); border-radius:10px; background:#fff; color:var(--black, #2A3547); }
     .qr-panel textarea { min-height: 7rem; resize: vertical; }
     .qr-row { display:grid; grid-template-columns: 1fr 1fr; gap:1rem; margin-top:1rem; }
     .qr-row > div { min-width:0; }
     .qr-preview { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1rem; min-height:320px; }
     .qr-preview canvas { width:100%; max-width:320px; height:auto; image-rendering: pixelated; background:#fff; }
-    .qr-msg { font-size:.95rem; color: var(--soft, #55554f); text-align:center; }
+    .qr-msg { font-size:.95rem; color: var(--soft, #5A6A85); text-align:center; }
     .qr-actions { display:flex; gap:.6rem; flex-wrap:wrap; justify-content:center; }
-    .qr-btn { font: inherit; font-weight:600; font-size:1rem; padding:.7rem 1.2rem; border-radius:999px; border:1px solid var(--black, #0a0a0a); background: var(--black, #0a0a0a); color:#fff; cursor:pointer; }
-    .qr-btn.ghost { background:#fff; color: var(--black, #0a0a0a); }
+    .qr-btn { font: inherit; font-weight:600; font-size:1rem; padding:.7rem 1.2rem; border-radius:999px; border:1px solid var(--black, #2A3547); background: var(--black, #2A3547); color:#fff; cursor:pointer; }
+    .qr-btn.ghost { background:#fff; color: var(--black, #2A3547); }
     .qr-btn:disabled { opacity:.4; cursor:not-allowed; }
     .qr-tool-hero h1 { font-size: clamp(2.4rem, 6vw, 3.6rem); }
     .qr-panel input[type=color] { height: 2.9rem; padding: .3rem; cursor: pointer; }
-    .qr-note { font-size:.9rem; color: var(--soft, #55554f); margin-top:.8rem; }
+    .qr-note { font-size:.9rem; color: var(--soft, #5A6A85); margin-top:.8rem; }
   </style>
   <meta name="google-adsense-account" content="ca-pub-1356293872894760">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1356293872894760"
@@ -108,7 +108,7 @@
               </div>
               <div>
                 <label for="qr-fg">Dark colour</label>
-                <input id="qr-fg" type="color" value="#0a0a0a">
+                <input id="qr-fg" type="color" value="#2A3547">
               </div>
               <div>
                 <label for="qr-bg">Background colour</label>
@@ -227,7 +227,7 @@
   });
 
   reset.addEventListener('click', function () {
-    text.value = ''; size.value = '512'; ecl.value = 'M'; fg.value = '#0a0a0a'; bg.value = '#ffffff';
+    text.value = ''; size.value = '512'; ecl.value = 'M'; fg.value = '#2A3547'; bg.value = '#ffffff';
     clearCanvas(); msg.textContent = 'Type a link or text to make a QR code.';
   });
 

@@ -9,7 +9,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Email Checker – SPF, DKIM and DMARC Test | MadeByWaleed</title>
   <meta name="description" content="Free email checker. Test a domain's SPF, DKIM, DMARC and MX records in one go, with a plain-English result and fix for each. No sign-up.">
-  <meta name="theme-color" content="#fbfbfa">
+  <meta name="theme-color" content="#F7F8FD">
   <meta property="og:title" content="Email Checker – SPF, DKIM and DMARC Test | MadeByWaleed">
   <meta property="og:description" content="Check SPF, DKIM, DMARC and MX for any domain, with plain-English results and fixes. Free, no sign-up.">
   <meta property="og:type" content="website">
@@ -25,36 +25,36 @@
   <link rel="stylesheet" href="/dev.css">
   <link rel="stylesheet" href="/header.css"><style>.site-header{font-family:"Instrument Sans",system-ui,sans-serif;font-size:17px;line-height:1.5}.site-header .nav > a,.site-header .nav-dd-btn{font-size:.82rem}</style>
   <style>
-.faq details { border-top: 1px solid #dcdcd8; padding: .9rem 0; }
-.faq details:last-child { border-bottom: 1px solid #dcdcd8; }
+.faq details { border-top: 1px solid #E3E6EE; padding: .9rem 0; }
+.faq details:last-child { border-bottom: 1px solid #E3E6EE; }
 .faq summary { font-weight: 600; cursor: pointer; }
 .faq details p { margin: .5rem 0 0; line-height: 1.65; }
 .ec-wrap { max-width:1312px; }
 .ec-h1 { font-size: 1.9rem; line-height: 1.15; margin: .5rem 0 .3rem; letter-spacing: -.02em; }
 .ec-form { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: 1.2rem; }
-.ec-form input { flex: 1; min-width: 14rem; font: inherit; font-size: 1.05rem; padding: .8rem 1rem; border-radius: 12px; border: 1px solid #8a8a8a; background: transparent; color: inherit; }
+.ec-form input { flex: 1; min-width: 14rem; font: inherit; font-size: 1.05rem; padding: .8rem 1rem; border-radius: 12px; border: 1px solid #8A93A8; background: transparent; color: inherit; }
 .ec-form input.sel { flex: 0 1 14rem; min-width: 9rem; }
-.ec-btn { font: inherit; font-weight: 600; padding: .75rem 1.2rem; border-radius: 999px; border: 1px solid #0a0a0a; background: #0a0a0a; color: #fff; cursor: pointer; }
+.ec-btn { font: inherit; font-weight: 600; padding: .75rem 1.2rem; border-radius: 999px; border: 1px solid #2A3547; background: #2A3547; color: #fff; cursor: pointer; }
 .ec-btn:disabled { opacity: .5; cursor: wait; }
 .ec-note { font-size: .92rem; opacity: .85; line-height: 1.6; }
 .ec-err { color: #b42318; font-weight: 600; min-height: 1.4em; }
 .ec-summary { display: flex; gap: .6rem; flex-wrap: wrap; margin: 1.2rem 0 .4rem; }
-.ec-chip { font-family: var(--mono, "JetBrains Mono", monospace); font-size: .82rem; font-weight: 700; padding: .35rem .8rem; border-radius: 999px; border: 1px solid #dcdcd8; }
+.ec-chip { font-family: var(--mono, "JetBrains Mono", monospace); font-size: .82rem; font-weight: 700; padding: .35rem .8rem; border-radius: 999px; border: 1px solid #E3E6EE; }
 .ec-chip.pass { background: #e8f7ee; color: #0a6b33; border-color: #bfe6cf; }
 .ec-chip.warn { background: #fff6e0; color: #8a5a00; border-color: #f2d98f; }
 .ec-chip.fail { background: #fdecec; color: #b42318; border-color: #f4bcbc; }
-.ec-chip.info { background: #eef2f7; color: #334155; border-color: #cbd5e1; }
+.ec-chip.info { background: #eef2f7; color: #5A6A85; border-color: #D3D7E2; }
 .ec-verdict { display: inline-flex; align-items: center; gap: .6rem; font-family: var(--mono, "JetBrains Mono", monospace); font-size: 1.15rem; font-weight: 700; padding: .75rem 1.2rem; border-radius: 14px; color: #fff; }
 .ec-verdict.pass { background: #12a150; }
 .ec-verdict.warn { background: #e0a100; color: #1a1200; }
 .ec-verdict.fail { background: #d92d20; }
 .ec-verdict .ec-count { font-size: .85rem; font-weight: 600; opacity: .9; }
 .ec-list { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: .6rem; }
-.ec-item { border: 1px solid #dcdcd8; border-radius: 14px; padding: .9rem 1rem; background: #fff; color: #0a0a0a; }
+.ec-item { border: 1px solid #E3E6EE; border-radius: 14px; padding: .9rem 1rem; background: #fff; color: #2A3547; }
 .ec-item .t { font-weight: 700; display: flex; align-items: center; gap: .5rem; }
 .ec-item .d { font-size: .92rem; line-height: 1.6; margin-top: .3rem; opacity: .9; }
 .ec-dot { width: .6rem; height: .6rem; border-radius: 999px; flex-shrink: 0; }
-.ec-dot.pass { background: #12a150; } .ec-dot.warn { background: #e0a100; } .ec-dot.fail { background: #d92d20; } .ec-dot.info { background: #94a3b8; }
+.ec-dot.pass { background: #12a150; } .ec-dot.warn { background: #e0a100; } .ec-dot.fail { background: #d92d20; } .ec-dot.info { background: #ADB0BB; }
 .ec-raw { font-family: var(--mono, "JetBrains Mono", monospace); font-size: .8rem; word-break: break-all; background: #f4f4f1; border-radius: 10px; padding: .6rem .75rem; margin: .4rem 0 0; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ec-item { background: #1a1f28; border-color: #2c3441; color: #e6ebf3; } :root:not([data-theme="light"]) .ec-raw { background: #222833; } }
 .tbox h2 { font-size: 1.15rem; margin: 0 0 .5rem; }
@@ -101,7 +101,7 @@ main#main { padding-top: 5.5rem; }
     </section>
     <section class="section tight">
       <div class="wrap" style="max-width:1312px">
-        <div class="tbox" style="background:transparent;border:1px solid #dcdcd8;border-radius:14px;padding:1.2rem;line-height:1.7">
+        <div class="tbox" style="background:transparent;border:1px solid #E3E6EE;border-radius:14px;padding:1.2rem;line-height:1.7">
           <h2>What the checks mean</h2>
           <ul>
             <li><strong>SPF</strong> lists the servers allowed to send mail for your domain. Receivers check the sending server against it.</li>
@@ -117,7 +117,7 @@ main#main { padding-top: 5.5rem; }
       <div class="wrap" style="max-width:1312px">
       <div class="mbw-ad-inart"><span class="mbw-ad-label">Advertisement</span>
         <ins class="adsbygoogle" style="display:block; text-align:center;" data-ad-layout="in-article" data-ad-format="fluid" data-ad-client="ca-pub-1356293872894760" data-ad-slot="3250639318"></ins></div>
-        <div class="tbox" style="background:transparent;border:1px solid #dcdcd8;border-radius:14px;padding:1.2rem;line-height:1.7">
+        <div class="tbox" style="background:transparent;border:1px solid #E3E6EE;border-radius:14px;padding:1.2rem;line-height:1.7">
           <h2>How to fix the common problems</h2>
           <ol>
             <li><strong>No SPF record.</strong> Add a TXT record at the domain that starts with v=spf1, lists your sending services, and ends with -all or ~all.</li>
