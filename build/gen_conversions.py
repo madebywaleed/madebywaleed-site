@@ -120,7 +120,7 @@ def build(p):
     t = top0
     t = t.replace('<title>Unit Converter – Tola, Kg, Marla, Kanal and More | MadeByWaleed</title>', '<title>%s | MadeByWaleed</title>' % title)
     t = re.sub(r'<meta name="description" content="[^"]*">', lambda m: '<meta name="description" content="%s">' % desc, t, 1)
-    t = re.sub(r'<meta property="og:title" content="[^"]*">', '<meta property="og:title" content="%s">' % title, t, 1)
+    t = re.sub(r'<meta property="og:title" content="[^"]*">', '<meta property="og:title" content="%s">' % (title + ' | MadeByWaleed'), t, 1)
     t = re.sub(r'<meta property="og:description" content="[^"]*">', lambda m: '<meta property="og:description" content="%s">' % desc, t, 1)
     t = t.replace('<meta property="og:url" content="https://madebywaleed.com/tools/converters/universal-converter/">', '<meta property="og:url" content="%s">' % URL)
     t = t.replace('<link rel="canonical" href="https://madebywaleed.com/tools/converters/universal-converter/">', '<link rel="canonical" href="%s">' % URL)
