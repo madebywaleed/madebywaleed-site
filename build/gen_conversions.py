@@ -8,9 +8,9 @@ top0 = H[:H.index('</main>') + 7]
 ad = ''
 
 F = {  # factor to base unit
- 'Tola (Pakistan)': 0.0116638, 'Seer (South Asia)': 0.9331, 'Maund (South Asia)': 37.3242,
+ 'Tola': 0.0116638, 'Seer (South Asia)': 0.9331, 'Maund (South Asia)': 37.3242,
  'Gram (g)': 0.001, 'Kilogram (kg)': 1, 'Pound (lb)': 0.45359237,
- 'Marla (Pakistan)': 25.29285264, 'Kanal (Pakistan)': 505.8570528, 'Square foot': 0.09290304,
+ 'Marla': 25.29285264, 'Kanal': 505.8570528, 'Square foot': 0.09290304,
  'Mile (mi)': 1609.344, 'Kilometre (km)': 1000, 'Inch (in)': 0.0254, 'Centimetre (cm)': 0.01,
 }
 def conv(p, v):
@@ -28,7 +28,7 @@ def num(x):
     return ('-' if neg else '') + ip + ('.' + fp if fp else '')
 
 P = [
- dict(slug='tola-to-grams', title='Tola to Grams', cat='Weight and mass', **{'from':'Tola (Pakistan)'}, to='Gram (g)', fs='tola', ts='g', group='weight',
+ dict(slug='tola-to-grams', title='Tola to Grams', cat='Weight and mass', **{'from':'Tola'}, to='Gram (g)', fs='tola', ts='g', group='weight',
   rule='1 tola = 11.6638 grams', desc='1 tola = 11.66 grams',
   about='A tola is a traditional unit of weight used in Pakistan, India and Bangladesh, mostly for gold and silver. One tola is 11.6638 grams, usually rounded to 11.66 grams.',
   how='multiply the number of tola by 11.6638', back='divide the grams by 11.6638', ex=(5,),
@@ -60,19 +60,19 @@ P = [
   how='multiply the pounds by 0.4536', back='divide the kilograms by 0.4536', ex=(150,),
   samples=[1,5,10,25,50,100,150,200], rsamples=[1,5,10,50,70,100],
   faqs=[("How many kg is 1 pound?","1 pound is exactly 0.45359237 kilograms."),("How many pounds is 1 kg?","1 kilogram is about 2.2046 pounds."),("How do I convert lb to kg quickly?","Halve the pounds and subtract about 10 percent. For example 100 lb is roughly 50 - 5 = 45 kg (the exact answer is 45.36 kg).")]),
- dict(slug='marla-to-square-feet', title='Marla to Square Feet', cat='Area and land', **{'from':'Marla (Pakistan)'}, to='Square foot', fs='marla', ts='sq ft', group='land',
+ dict(slug='marla-to-square-feet', title='Marla to Square Feet', cat='Area and land', **{'from':'Marla'}, to='Square foot', fs='marla', ts='sq ft', group='land',
   rule='1 marla = 272.25 square feet', desc='1 marla is 272.25 square feet',
   about='The marla is a unit of land area used in Pakistan and parts of India. In Pakistan one marla is 272.25 square feet (about 25.29 square metres), and 20 marla make 1 kanal. Sizes can vary by region, so check the local definition before you buy or sell land.',
   how='multiply the number of marla by 272.25', back='divide the square feet by 272.25', ex=(5,),
   samples=[1,2,3,5,7,10,20,40], rsamples=[272.25,500,1000,1361.25,2722.5,5445],
   faqs=[("How many square feet are in 1 marla?","In Pakistan 1 marla is 272.25 square feet."),("How many marla make 1 kanal?","20 marla make 1 kanal, which is 5,445 square feet."),("Is a marla the same everywhere?","No. The marla differs between regions and between Pakistan and India, and some housing schemes use their own size. Always confirm the definition in your property documents.")]),
- dict(slug='kanal-to-marla', title='Kanal to Marla', cat='Area and land', **{'from':'Kanal (Pakistan)'}, to='Marla (Pakistan)', fs='kanal', ts='marla', group='land',
+ dict(slug='kanal-to-marla', title='Kanal to Marla', cat='Area and land', **{'from':'Kanal'}, to='Marla', fs='kanal', ts='marla', group='land',
   rule='1 kanal = 20 marla', desc='1 kanal is 20 marla',
   about='The kanal and the marla are units of land area used in Pakistan and parts of India. In Pakistan 1 kanal is 20 marla, or 5,445 square feet. Sizes can vary by region, so check the local definition before you buy or sell land.',
   how='multiply the number of kanal by 20', back='divide the marla by 20', ex=(2.5,),
   samples=[0.25,0.5,1,2,5,10,20,50], rsamples=[1,5,10,20,40,100],
   faqs=[("How many marla are in 1 kanal?","1 kanal is 20 marla."),("How many square feet are in 1 kanal?","1 kanal is 5,445 square feet."),("Is a kanal the same everywhere?","No. Sizes vary by region, and some areas use a different marla. Confirm the definition in your property papers.")]),
- dict(slug='kanal-to-square-feet', title='Kanal to Square Feet', cat='Area and land', **{'from':'Kanal (Pakistan)'}, to='Square foot', fs='kanal', ts='sq ft', group='land',
+ dict(slug='kanal-to-square-feet', title='Kanal to Square Feet', cat='Area and land', **{'from':'Kanal'}, to='Square foot', fs='kanal', ts='sq ft', group='land',
   rule='1 kanal = 5,445 square feet', desc='1 kanal is 5,445 square feet',
   about='The kanal is a unit of land area used in Pakistan and parts of India. In Pakistan 1 kanal is 5,445 square feet (about 505.86 square metres), which is 20 marla. Sizes can vary by region, so check the local definition before you buy or sell land.',
   how='multiply the number of kanal by 5,445', back='divide the square feet by 5,445', ex=(2,),

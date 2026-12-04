@@ -5,7 +5,7 @@ FACTORS = {
  'Ounce (oz)':0.028349523125,'Stone (st)':6.35029318,'Tonne (t)':1000,
  'Litre (l)':1,'UK gallon':4.54609,'UK pint':0.56826125,'Metric cup':0.25,'US gallon':3.785411784,'US cup':0.2365882365,'US tablespoon':0.01478676478,
  'Millilitre (ml)':0.001,'US fluid ounce':0.0295735296,
- 'Acre':4046.8564224,'Hectare':10000,'Square metre (m²)':1,'Gaz (Pakistan plot)':0.83612736,
+ 'Acre':4046.8564224,'Hectare':10000,'Square metre (m²)':1,'Gaz (plot)':0.83612736,
  'Mile per hour':0.44704,'Kilometre per hour':1/3.6,'Hour':3600,'Minute':60,
 }
 # key: (singular, plural, short, description)
@@ -22,7 +22,7 @@ U = {
  'Stone (st)':('stone','stone','st','The stone is a British unit of body weight equal to 14 pounds.'),
  'Kilogram (kg)':('kilogram','kilograms','kg','The kilogram is the base unit of weight in the metric system.'),
  'Tonne (t)':('ton (metric tonne)','tons','t','A metric ton (tonne) is 1,000 kilograms.'),
- 'Tola (Pakistan)':('tola','tola','tola','The tola is a traditional unit of weight in Pakistan and India, used mostly for gold and silver.'),
+ 'Tola':('tola','tola','tola','The tola is a traditional unit of weight in Pakistan, India and Bangladesh, used mostly for gold and silver.'),
  'Seer (South Asia)':('seer','seers','seer','The seer is a traditional South Asian unit of weight used for grain and groceries.'),
  'Maund (South Asia)':('maund','maunds','maund','The maund is a traditional South Asian unit of weight equal to 40 seers.'),
  'Litre (l)':('litre','litres','L','The litre is the metric unit of liquid volume.'),
@@ -38,9 +38,9 @@ U = {
  'Hectare':('hectare','hectares','ha','The hectare is a metric unit of land area equal to 10,000 square metres.'),
  'Square foot':('square foot','square feet','sq ft','The square foot is the most common unit of floor and plot area in Pakistan, India and the US.'),
  'Square metre (m²)':('square metre','square metres','m²','The square metre is the metric unit of area.'),
- 'Kanal (Pakistan)':('kanal','kanal','kanal','The kanal is a unit of land area used in Pakistan. One kanal is 20 marla, or 5,445 square feet.'),
- 'Marla (Pakistan)':('marla','marla','marla','The marla is a unit of land area used in Pakistan. One marla is 272.25 square feet.'),
- 'Gaz (Pakistan plot)':('gaz (square yard)','gaz','gaz','The gaz is a traditional unit used for plot sizes in Pakistan. As an area it is one square yard, which is 9 square feet.'),
+ 'Kanal':('kanal','kanal','kanal','The kanal is a unit of land area used in Pakistan and northern India. One kanal is 20 marla, or 5,445 square feet.'),
+ 'Marla':('marla','marla','marla','The marla is a unit of land area used in Pakistan and northern India. One marla is 272.25 square feet, though local usage can differ.'),
+ 'Gaz (plot)':('gaz (square yard)','gaz','gaz','The gaz is a traditional unit used for plot sizes in Pakistan, India and Bangladesh. As an area it is one square yard, which is 9 square feet.'),
  'Mile per hour':('mile per hour','miles per hour','mph','Miles per hour is the speed unit on roads in the US and the UK.'),
  'Kilometre per hour':('kilometre per hour','kilometres per hour','km/h','Kilometres per hour is the speed unit on roads in most countries.'),
  'Hour':('hour','hours','h','An hour is 60 minutes.'),
@@ -57,12 +57,12 @@ def sig(x):
 DEF = [1, 2, 5, 10, 20, 50, 100, 500]
 # (slug, title, category, from, to, group, samples, rsamples, ex, extra_faq)
 ROWS = [
- ('gaz-to-square-feet','Gaz to Square Feet','Area and land','Gaz (Pakistan plot)','Square foot','land',[1,2,5,10,50,100,200,500],[9,18,45,90,450,900],(100,),("Is a gaz the same as a square yard?","As a land area, yes. One gaz (square yard) is 9 square feet. Plot sizes in Pakistan are often quoted in square yards or gaz.")),
- ('acre-to-kanal','Acre to Kanal','Area and land','Acre','Kanal (Pakistan)','land',[0.25,0.5,1,2,5,10,20,50],[1,2,4,8,16,40],(2,),("How many marla are in an acre?","1 acre is about 160 marla (8 kanal), using the Pakistani kanal of 5,445 square feet.")),
+ ('gaz-to-square-feet','Gaz to Square Feet','Area and land','Gaz (plot)','Square foot','land',[1,2,5,10,50,100,200,500],[9,18,45,90,450,900],(100,),("Is a gaz the same as a square yard?","As a land area, yes. One gaz (square yard) is 9 square feet. Plot sizes in Pakistan are often quoted in square yards or gaz.")),
+ ('acre-to-kanal','Acre to Kanal','Area and land','Acre','Kanal','land',[0.25,0.5,1,2,5,10,20,50],[1,2,4,8,16,40],(2,),("How many marla are in an acre?","1 acre is about 160 marla (8 kanal), using the Pakistani kanal of 5,445 square feet.")),
  ('maund-to-seer','Maund to Seer','Weight and mass','Maund (South Asia)','Seer (South Asia)','weight',[0.5,1,2,5,10,20,50,100],[10,20,40,80,100,200,400],(5,),("How many kg is 1 maund?","1 maund is about 37.3242 kilograms, or 40 seers.")),
- ('tola-to-ounces','Tola to Ounces','Weight and mass','Tola (Pakistan)','Ounce (oz)','weight',[0.5,1,2,5,10,20,50,100],[0.5,1,2,5,10,20,50],(10,),("How many tola are in a troy ounce of gold?","1 troy ounce of gold is 31.1035 grams, which is about 2.67 tola. This page uses the common (avoirdupois) ounce of 28.35 grams.")),
+ ('tola-to-ounces','Tola to Ounces','Weight and mass','Tola','Ounce (oz)','weight',[0.5,1,2,5,10,20,50,100],[0.5,1,2,5,10,20,50],(10,),("How many tola are in a troy ounce of gold?","1 troy ounce of gold is 31.1035 grams, which is about 2.67 tola. This page uses the common (avoirdupois) ounce of 28.35 grams.")),
  ('acre-to-square-feet','Acre to Square Feet','Area and land','Acre','Square foot','land',[0.25,0.5,1,2,5,10,20,50],[1000,5445,10890,43560,100000,435600],(2,),("How many marla are in an acre?","1 acre is 43,560 square feet, which is about 160 marla (8 kanal) using the Pakistani marla of 272.25 square feet.")),
- ('marla-to-square-meters','Marla to Square Metres','Area and land','Marla (Pakistan)','Square metre (m²)','land',[1,2,3,5,7,10,20,40],[25,50,100,250,500,1000],(5,),None),
+ ('marla-to-square-meters','Marla to Square Metres','Area and land','Marla','Square metre (m²)','land',[1,2,3,5,7,10,20,40],[25,50,100,250,500,1000],(5,),None),
  ('feet-to-meters','Feet to Metres','Length','Foot (ft)','Metre (m)','length',[1,2,3,5,6,10,50,100],[1,2,5,10,50,100,500],(6,),("How many metres is 6 feet?","6 feet is 1.8288 metres.")),
  ('meters-to-feet','Metres to Feet','Length','Metre (m)','Foot (ft)','length',[1,1.5,1.8,2,5,10,50,100],[1,3,6,10,50,100,500],(1.8,),None),
  ('cm-to-inches','Centimetres to Inches','Length','Centimetre (cm)','Inch (in)','length',[1,2.54,5,10,30,50,100,180],[1,2,5,10,12,24,36],(170,),("How do I convert height in cm to feet and inches?","Divide the centimetres by 30.48 to get feet. For example 170 cm is 5.58 feet, which is 5 feet 7 inches.")),

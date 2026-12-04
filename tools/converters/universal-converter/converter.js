@@ -9,7 +9,7 @@
     'Weight and mass': { base: 'kg', units: {
       'Milligram (mg)': 0.000001, 'Gram (g)': 0.001, 'Kilogram (kg)': 1, 'Tonne (t)': 1000,
       'Ounce (oz)': 0.028349523125, 'Pound (lb)': 0.45359237, 'Stone (st)': 6.35029318,
-      'Tola (Pakistan)': 0.0116638, 'Seer (South Asia)': 0.9331, 'Maund (South Asia)': 37.3242 } },
+      'Tola': 0.0116638, 'Seer (South Asia)': 0.9331, 'Maund (South Asia)': 37.3242 } },
     'Volume and liquids': { base: 'l', units: {
       'Millilitre (ml)': 0.001, 'Litre (l)': 1, 'Cubic metre (m³)': 1000,
       'US gallon': 3.785411784, 'UK gallon': 4.54609, 'UK pint': 0.56826125, 'Metric cup': 0.25, 'US quart': 0.946352946, 'US pint': 0.473176473, 'US cup': 0.2365882365,
@@ -18,7 +18,7 @@
     'Area and land': { base: 'm2', units: {
       'Square millimetre': 0.000001, 'Square centimetre': 0.0001, 'Square metre (m²)': 1, 'Square kilometre': 1000000,
       'Hectare': 10000, 'Acre': 4046.8564224, 'Square foot': 0.09290304, 'Square yard': 0.83612736,
-      'Square mile': 2589988.110336, 'Gaz (Pakistan plot)': 0.83612736, 'Marla (Pakistan)': 25.29285264, 'Kanal (Pakistan)': 505.8570528 } },
+      'Square mile': 2589988.110336, 'Gaz (plot)': 0.83612736, 'Marla': 25.29285264, 'Kanal': 505.8570528 } },
     'Speed': { base: 'ms', units: {
       'Metre per second': 1, 'Kilometre per hour': 0.2777777778, 'Mile per hour': 0.44704,
       'Foot per second': 0.3048, 'Knot': 0.5144444444 } },
