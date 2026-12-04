@@ -107,6 +107,14 @@ import sys; sys.path.insert(0, 'build')
 import conv_extra
 F.update(conv_extra.FACTORS); conv_extra.FACTORS_ALL = F
 P += conv_extra.make_all(num, conv)
+import conv_pk
+for _p in P:
+    _k = conv_pk.PK.get(_p['slug'])
+    if not _k: continue
+    for _kk, _vv in _k.items():
+        if _kk == 'kw': _p['about'] = _p['about'] + ' ' + _vv
+        elif _kk == 'faqs_extra': _p['faqs'] = list(_vv) + list(_p['faqs'])
+        else: _p[_kk] = _vv
 PAGES = {p['slug']: p for p in P}
 GROUPS = {'length':'Length', 'weight':'Weight', 'land':'Land area', 'volume':'Volume', 'temp':'Temperature', 'speed':'Speed', 'time':'Time'}
 
@@ -118,9 +126,11 @@ def build(p):
     title = p['title'] + ' Converter'
     desc = 'Convert %s to %s instantly. %s. Free, no sign-up, works in your browser.' % (p['title'].split(' to ')[0].lower(), p['title'].split(' to ')[1].lower(), p['desc'])
     t = top0
-    t = t.replace('<title>Unit Converter – Tola, Kg, Marla, Kanal and More | MadeByWaleed</title>', '<title>%s | MadeByWaleed</title>' % title)
+    desc = p.get('metadesc', desc)
+    seo = p.get('seo') or title
+    t = t.replace('<title>Unit Converter – Tola, Kg, Marla, Kanal and More | MadeByWaleed</title>', '<title>%s | MadeByWaleed</title>' % seo)
     t = re.sub(r'<meta name="description" content="[^"]*">', lambda m: '<meta name="description" content="%s">' % desc, t, 1)
-    t = re.sub(r'<meta property="og:title" content="[^"]*">', '<meta property="og:title" content="%s">' % (title + ' | MadeByWaleed'), t, 1)
+    t = re.sub(r'<meta property="og:title" content="[^"]*">', '<meta property="og:title" content="%s">' % (seo + ' | MadeByWaleed'), t, 1)
     t = re.sub(r'<meta property="og:description" content="[^"]*">', lambda m: '<meta property="og:description" content="%s">' % desc, t, 1)
     t = t.replace('<meta property="og:url" content="https://madebywaleed.com/tools/converters/universal-converter/">', '<meta property="og:url" content="%s">' % URL)
     t = t.replace('<link rel="canonical" href="https://madebywaleed.com/tools/converters/universal-converter/">', '<link rel="canonical" href="%s">' % URL)
