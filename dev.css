@@ -104,3 +104,14 @@ a.tile:hover { background: rgba(255,255,255,0.75); }
 .finale .button.light:hover { background:var(--g) !important; border-color:var(--g) !important; color:var(--blackish) !important; }
 :focus-visible { outline-color:var(--blurple); }
 .nav .dd-panel a:hover, .nav .dd-panel a:focus-visible { color:var(--blackish); }
+
+/* app cards with a Google Play button */
+.tile-app { position: relative; }
+.tile-app .tile-link { color: inherit; text-decoration: none; }
+.tile-app .tile-link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.tile-app:hover { transform: translateY(-3px); border-color: var(--g-ink); box-shadow: 0 0 0 3px rgba(5,192,165,0.25); background: rgba(255,255,255,0.75); }
+.tile-app .tile-foot { margin-top: auto; display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.tile-app .tile-foot .tag { margin-top: 0; }
+.tile-app .play-badge { position: relative; z-index: 2; display: block; margin: 0 -7px -7px 0; line-height: 0; }
+.tile-app .play-badge img { display: block; height: 52px; width: auto; }
+@media (prefers-reduced-motion: reduce) { .tile-app:hover { transform: none; } }
