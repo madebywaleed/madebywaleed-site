@@ -7,10 +7,10 @@
 
     <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Feet to Metres Converter | MadeByWaleed</title>
+  <title>Feet to Metres – 1 Foot = 0.3048 m | MadeByWaleed</title>
   <meta name="description" content="Convert feet to metres instantly. 1 foot is 0.3048 metres. Free, no sign-up, works in your browser.">
   <meta name="theme-color" content="#0A0A0A">
-  <meta property="og:title" content="Feet to Metres Converter | MadeByWaleed">
+  <meta property="og:title" content="Feet to Metres – 1 Foot = 0.3048 m | MadeByWaleed">
   <meta property="og:description" content="Convert feet to metres instantly. 1 foot is 0.3048 metres. Free, no sign-up, works in your browser.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://madebywaleed.com/tools/converters/universal-converter/feet-to-meters/">
@@ -315,6 +315,14 @@
 
 
     <section class="content" aria-labelledby="guide-title">
+<div class="glass content-card compound" id="compound">
+<style>.compound .cmp-row{display:flex;gap:1rem;flex-wrap:wrap}.compound label{display:grid;gap:.3rem;font-size:.9rem}.compound input{padding:.6rem .8rem;border:1px solid #E3E6EE;border-radius:.6rem;font:inherit;width:9rem;background:#fff}.compound .cmp-out{font-size:1.5rem;font-weight:700;margin:.9rem 0 0}</style>
+<h2>Feet and inches to metres</h2>
+<div class="cmp-row"><label>Feet <input type="number" inputmode="decimal" min="0" step="any" value="6"></label><label>Inches <input type="number" inputmode="decimal" min="0" step="any" value="0"></label></div>
+<p class="cmp-out" aria-live="polite"></p>
+<script>(function(){var C={"kind": "sum", "fields": [["Feet", 30.48], ["Inches", 2.54]], "outs": [["m", 100, 3], ["cm", 1, 1]]};var r=document.getElementById("compound"),ins=r.querySelectorAll("input"),out=r.querySelector(".cmp-out");function fmt(x,d){return x.toLocaleString("en-US",{maximumFractionDigits:d})}function run(){var v=[].map.call(ins,function(i){return Math.max(0,parseFloat(i.value)||0)});if(C.kind==="sum"){var b=0;C.fields.forEach(function(f,k){b+=v[k]*f[1]});out.textContent=C.outs.map(function(o){return fmt(b/o[1],o[2])+" "+o[0]}).join("  =  ")}else{var b=v[0]*C.field[1],big=Math.floor(b/C.big[1]+1e-9),s=Math.round((b-big*C.big[1])/C.small[1]*10)/10;if(s>=C.ratio){big+=1;s=Math.round((s-C.ratio)*10)/10}out.textContent=fmt(big,0)+" "+C.big[0]+" "+fmt(s,1)+" "+C.small[0]}}[].forEach.call(ins,function(i){i.addEventListener("input",run)});run()})();</script>
+</div>
+
       <div class="glass content-card">
         <h2 id="guide-title">How to convert feet to metres</h2>
         <p>The foot is a unit of length used in the US and the UK for heights and short distances. The metre is the base unit of length in the metric system. One foot is 0.3048 metres.</p>
@@ -353,6 +361,7 @@
           <a class="tab" href="/tools/converters/universal-converter/km-to-miles/">Kilometres to Miles</a>
           <a class="tab" href="/tools/converters/universal-converter/feet-to-inches/">Feet to Inches</a>
           <a class="tab" href="/tools/converters/universal-converter/yards-to-meters/">Yards to Metres</a>
+          <a class="tab" href="/tools/converters/universal-converter/feet-inches-to-cm/">Feet and Inches to Cm</a>
           <a class="tab" href="/tools/converters/universal-converter/">All unit conversions</a>
           <a class="tab" href="/tools/converters/">All converters</a>
         </div>

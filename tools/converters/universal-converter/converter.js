@@ -12,7 +12,7 @@
       'Tola (Pakistan)': 0.0116638, 'Seer (South Asia)': 0.9331, 'Maund (South Asia)': 37.3242 } },
     'Volume and liquids': { base: 'l', units: {
       'Millilitre (ml)': 0.001, 'Litre (l)': 1, 'Cubic metre (m³)': 1000,
-      'US gallon': 3.785411784, 'US quart': 0.946352946, 'US pint': 0.473176473, 'US cup': 0.2365882365,
+      'US gallon': 3.785411784, 'UK gallon': 4.54609, 'UK pint': 0.56826125, 'Metric cup': 0.25, 'US quart': 0.946352946, 'US pint': 0.473176473, 'US cup': 0.2365882365,
       'US fluid ounce': 0.0295735296, 'US tablespoon': 0.01478676478, 'US teaspoon': 0.00492892159,
       'UK gallon': 4.54609, 'UK pint': 0.56826125, 'UK fluid ounce': 0.0284130625 } },
     'Area and land': { base: 'm2', units: {

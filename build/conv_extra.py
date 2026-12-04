@@ -3,7 +3,7 @@
 FACTORS = {
  'Foot (ft)':0.3048,'Metre (m)':1,'Yard (yd)':0.9144,
  'Ounce (oz)':0.028349523125,'Stone (st)':6.35029318,'Tonne (t)':1000,
- 'Litre (l)':1,'US gallon':3.785411784,'US cup':0.2365882365,'US tablespoon':0.01478676478,
+ 'Litre (l)':1,'UK gallon':4.54609,'UK pint':0.56826125,'Metric cup':0.25,'US gallon':3.785411784,'US cup':0.2365882365,'US tablespoon':0.01478676478,
  'Millilitre (ml)':0.001,'US fluid ounce':0.0295735296,
  'Acre':4046.8564224,'Hectare':10000,'Square metre (m²)':1,'Gaz (Pakistan plot)':0.83612736,
  'Mile per hour':0.44704,'Kilometre per hour':1/3.6,'Hour':3600,'Minute':60,
@@ -27,6 +27,9 @@ U = {
  'Maund (South Asia)':('maund','maunds','maund','The maund is a traditional South Asian unit of weight equal to 40 seers.'),
  'Litre (l)':('litre','litres','L','The litre is the metric unit of liquid volume.'),
  'US gallon':('gallon (US)','gallons','gal','The US gallon is the gallon used for fuel and liquids in the United States.'),
+ 'UK gallon':('gallon (UK)','gallons','UK gal','The UK (imperial) gallon is used in the UK and was long used in Canada and Australia. It is larger than the US gallon.'),
+ 'UK pint':('pint (UK)','pints','UK pint','The UK pint is 20 imperial fluid ounces and is used for milk and beer in the UK.'),
+ 'Metric cup':('metric cup','cups','cup','The metric cup is 250 millilitres and is used in the UK, Australia, New Zealand and Canada for cooking.'),
  'US cup':('cup (US)','cups','cup','The US cup is a cooking measure of about 236.6 millilitres.'),
  'US tablespoon':('tablespoon (US)','tablespoons','tbsp','The US tablespoon is a cooking measure of about 14.79 millilitres.'),
  'Millilitre (ml)':('millilitre','millilitres','ml','The millilitre is one thousandth of a litre.'),
@@ -82,6 +85,14 @@ ROWS = [
  ('mph-to-kmh','Mph to km/h','Speed','Mile per hour','Kilometre per hour','speed',[5,10,20,30,40,60,70,100],[10,30,50,60,80,100,120],(60,),None),
  ('kmh-to-mph','km/h to Mph','Speed','Kilometre per hour','Mile per hour','speed',[10,30,50,60,80,100,120,200],[5,10,20,30,40,60,70],(100,),None),
  ('hours-to-minutes','Hours to Minutes','Time','Hour','Minute','time',[0.25,0.5,1,1.5,2,5,8,24],[15,30,45,60,90,120,480],(1.5,),None),
+
+ ('kg-to-stone','Kg to Stone','Weight and mass','Kilogram (kg)','Stone (st)','weight',[1,5,10,50,60,70,80,100],[1,5,8,10,11,12,14],(70,),None),
+ ('feet-inches-to-cm','Feet and Inches to Cm','Length','Foot (ft)','Centimetre (cm)','length',[4,5,5.5,6,6.5,7],[150,160,170,175,180,190],(5.5,),None),
+ ('uk-gallons-to-litres','UK Gallons to Litres','Volume and liquids','UK gallon','Litre (l)','volume',[1,2,5,10,15,20,50,100],[5,10,20,50,100],(10,),("Is a UK gallon the same as a US gallon?","No. The UK (imperial) gallon is 4.54609 litres and the US gallon is 3.78541 litres, so the UK gallon is about 20 percent larger. Canada and Australia also used the imperial gallon before switching to litres.")),
+ ('litres-to-uk-gallons','Litres to UK Gallons','Volume and liquids','Litre (l)','UK gallon','volume',[1,5,10,20,50,100,200],[1,2,5,10,20],(50,),None),
+ ('us-gallons-to-uk-gallons','US Gallons to UK Gallons','Volume and liquids','US gallon','UK gallon','volume',[1,2,5,10,15,20,50,100],[1,2,5,10,20,50],(10,),None),
+ ('uk-pints-to-ml','UK Pints to ml','Volume and liquids','UK pint','Millilitre (ml)','volume',[0.5,1,2,4,6,8,10],[250,500,568,1000,2000],(1,),("How many ml is a US pint?","A US pint is 473.18 ml. The UK pint on this page is 568.26 ml.")),
+ ('metric-cups-to-ml','Metric Cups to ml','Volume and liquids','Metric cup','Millilitre (ml)','volume',[0.25,0.33,0.5,0.75,1,2,3,4],[125,250,500,750,1000],(1,),("Is a metric cup the same as a US cup?","No. A metric cup is 250 ml. A US cup is 236.59 ml. Recipes from the UK, Australia and New Zealand use the metric cup.")),
 ]
 GROUPS_NEW = {'volume':'Volume','speed':'Speed','time':'Time'}
 

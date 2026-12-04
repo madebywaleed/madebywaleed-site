@@ -118,6 +118,25 @@ for _p in P:
 PAGES = {p['slug']: p for p in P}
 GROUPS = {'length':'Length', 'weight':'Weight', 'land':'Land area', 'volume':'Volume', 'temp':'Temperature', 'speed':'Speed', 'time':'Time'}
 
+def widget(p):
+    c = p.get('compound')
+    if not c: return ''
+    if c['kind'] == 'sum':
+        inputs = ''.join('<label>%s <input type="number" inputmode="decimal" min="0" step="any" value="%s"></label>' % (lab, v) for lab, fac, v in c['fields'])
+        cfg = {'kind':'sum','fields':[[l,fc] for l,fc,v in c['fields']],'outs':[list(o) for o in c['outs']]}
+    else:
+        lab, fac, v = c['field']
+        inputs = '<label>%s <input type="number" inputmode="decimal" min="0" step="any" value="%s"></label>' % (lab, v)
+        cfg = {'kind':'split','field':[lab,fac],'big':list(c['big']),'small':list(c['small']),'ratio':c['ratio']}
+    return ('<div class="glass content-card compound" id="compound">\n<style>.compound .cmp-row{display:flex;gap:1rem;flex-wrap:wrap}.compound label{display:grid;gap:.3rem;font-size:.9rem}.compound input{padding:.6rem .8rem;border:1px solid #E3E6EE;border-radius:.6rem;font:inherit;width:9rem;background:#fff}.compound .cmp-out{font-size:1.5rem;font-weight:700;margin:.9rem 0 0}</style>\n'
+        '<h2>%s</h2>\n<div class="cmp-row">%s</div>\n<p class="cmp-out" aria-live="polite"></p>\n'
+        '<script>(function(){var C=%s;var r=document.getElementById("compound"),ins=r.querySelectorAll("input"),out=r.querySelector(".cmp-out");'
+        'function fmt(x,d){return x.toLocaleString("en-US",{maximumFractionDigits:d})}'
+        'function run(){var v=[].map.call(ins,function(i){return Math.max(0,parseFloat(i.value)||0)});'
+        'if(C.kind==="sum"){var b=0;C.fields.forEach(function(f,k){b+=v[k]*f[1]});out.textContent=C.outs.map(function(o){return fmt(b/o[1],o[2])+" "+o[0]}).join("  =  ")}'
+        'else{var b=v[0]*C.field[1],big=Math.floor(b/C.big[1]+1e-9),s=Math.round((b-big*C.big[1])/C.small[1]*10)/10;if(s>=C.ratio){big+=1;s=Math.round((s-C.ratio)*10)/10}out.textContent=fmt(big,0)+" "+C.big[0]+" "+fmt(s,1)+" "+C.small[0]}}'
+        '[].forEach.call(ins,function(i){i.addEventListener("input",run)});run()})();</script>\n</div>\n') % (c['title'], inputs, json.dumps(cfg))
+
 def row(p, a, b, ua, ub):
     return '<tr><td>%s %s</td><td>%s %s</td></tr>' % (num(a), ua, num(b), ub)
 
@@ -163,9 +182,11 @@ def build(p):
     faqhtml = ''.join('<details class="faq"><summary>%s</summary><p>%s</p></details>\n' % (qq, aa) for qq, aa in p['faqs'])
     sibs = [x for x in P if x['group'] == p['group'] and x['slug'] != slug]
     links = ''.join('<a class="tab" href="/%s%s/">%s</a>\n          ' % (D, x['slug'], x['title']) for x in sibs)
+    cmp = widget(p)
     body = f'''
 {ad}
     <section class="content" aria-labelledby="guide-title">
+{cmp}
       <div class="glass content-card">
         <h2 id="guide-title">How to convert {a.lower()} to {b.lower()}</h2>
         <p>{p['about']}</p>
