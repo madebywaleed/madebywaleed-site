@@ -403,6 +403,24 @@ dl.tight { grid-template-columns: max-content 1fr; }
         <li>On a phone or tablet, connect a physical keyboard first.</li>
       </ul>
 
+      <h2>Test a Mac or Apple keyboard</h2>
+      <p>Choose Mac in the operating system setting so Command, Option and Control are labelled the way they appear on your keyboard. Press each key once and check that it lights up. On a MacBook, the top row works as function keys only with the Fn key held, or the other way round if you changed that in System Settings, so test both ways. Fn itself is never sent to the computer, so it cannot be tested directly.</p>
+
+      <h2>Keyboard latency, delay and polling rate</h2>
+      <p>Polling rate is how many times a second the keyboard reports to the computer. A rate of 125 Hz means one report every 8 ms, 500 Hz every 2 ms and 1000 Hz every 1 ms. A higher rate can shave a little off the wait before a key press is seen, which matters mostly in fast games. The input delay test estimates the time from a key press to the next screen update, so it also includes your screen and browser, not just the keyboard. Run each test a few times and compare the results with another keyboard on the same computer.</p>
+
+      <h2>Key rollover, ghosting and WASD checks</h2>
+      <p>Rollover is how many keys the keyboard can report at the same time. A keyboard with N-key rollover (NKRO) reports every key you hold; cheaper ones may drop a key when too many are down, which is called ghosting. For gaming, hold W, A and S or D together with Shift, Space and Ctrl and check that every key stays lit. If a key goes out, try another USB port or cable, and note that some keyboards switch to a limited mode over Bluetooth.</p>
+
+      <h2>What to do if a key does not work</h2>
+      <ul class="tips">
+        <li>Press the key a few times and check the event log. If nothing appears, the keyboard is not sending it.</li>
+        <li>Clean around the key with compressed air, then test again. Dust and crumbs are a common cause.</li>
+        <li>Try a different USB port or another computer to rule out a software problem.</li>
+        <li>On a laptop, a key that fails by itself is often a hardware fault and may be covered by warranty.</li>
+        <li>If one key types twice, the double-press check can show whether the switch is wearing out.</li>
+      </ul>
+
       <h2>Frequently asked questions</h2>
       <details>
         <summary>Do I need to install anything?</summary>
@@ -423,6 +441,22 @@ dl.tight { grid-template-columns: max-content 1fr; }
       <details>
         <summary>Can it confirm a gaming keyboard's advertised polling rate?</summary>
         <p>Not exactly. The polling rate test is an estimate, and browsers cannot measure above about 2000 Hz. Use it to spot a problem, not to confirm a high-speed rating.</p>
+      </details>
+      <details>
+        <summary>How do I test my keyboard keys online?</summary>
+        <p>Open this page, click anywhere on it and press each key. A key that registers lights up, and a key that stays grey is not being detected.</p>
+      </details>
+      <details>
+        <summary>How do I check for key ghosting or rollover?</summary>
+        <p>Hold several keys together, such as W, A, S and Space, and watch whether all of them stay lit. If one drops out, the keyboard has reached its rollover limit.</p>
+      </details>
+      <details>
+        <summary>How do I test the polling rate of my keyboard?</summary>
+        <p>Use the polling rate test and move through it as the page asks. The result is an estimate and reads lower than the real rate on very fast keyboards.</p>
+      </details>
+      <details>
+        <summary>Why does my laptop keyboard not show the Fn key?</summary>
+        <p>Fn is handled inside the keyboard and never reaches the computer, so no website can detect it. Test it by pressing Fn with a function key and seeing whether the action happens.</p>
       </details>
     </section>
   </div>
