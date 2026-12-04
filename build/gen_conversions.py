@@ -10,7 +10,7 @@ ad = ''
 F = {  # factor to base unit
  'Tola (Pakistan)': 0.0116638, 'Seer (South Asia)': 0.9331, 'Maund (South Asia)': 37.3242,
  'Gram (g)': 0.001, 'Kilogram (kg)': 1, 'Pound (lb)': 0.45359237,
- 'Marla (Pakistan)': 25.2928526, 'Kanal (Pakistan)': 505.857052, 'Square foot': 0.09290304,
+ 'Marla (Pakistan)': 25.29285264, 'Kanal (Pakistan)': 505.8570528, 'Square foot': 0.09290304,
  'Mile (mi)': 1609.344, 'Kilometre (km)': 1000, 'Inch (in)': 0.0254, 'Centimetre (cm)': 0.01,
 }
 def conv(p, v):
