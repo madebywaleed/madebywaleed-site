@@ -115,3 +115,9 @@ a.tile:hover { background: rgba(255,255,255,0.75); }
 .tile-app .play-badge { position: relative; z-index: 2; display: block; margin: 0 -7px -7px 0; line-height: 0; }
 .tile-app .play-badge img { display: block; height: 52px; width: auto; }
 @media (prefers-reduced-motion: reduce) { .tile-app:hover { transform: none; } }
+
+/* MBW logo mark beside the wordmark; takes the text colour so it works on light and dark */
+.site-header .brand { display: inline-flex; align-items: center; gap: .55rem; pointer-events: auto; }
+.site-header .brand-mark { display: block; width: 2.9rem; height: 1.45rem; background: currentColor; -webkit-mask: url(/brand/mbw-mark-black.png) center / contain no-repeat; mask: url(/brand/mbw-mark-black.png) center / contain no-repeat; }
+.site-header .brand .wordmark { padding-left: 0; }
+@media (max-width: 420px) { .site-header .brand-mark { width: 2.4rem; height: 1.2rem; } }
