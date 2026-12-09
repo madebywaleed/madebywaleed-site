@@ -124,6 +124,7 @@ OVERRIDES = {
         extra_html=_gallons_extra(),
     ),
     'stone-to-kg': dict(
+        full=(1, 100),
         seo='Stone to Kg & Lbs Converter + Body Weight Chart',
         metadesc='Convert stone to kg and pounds instantly. 1 stone = 6.35 kg = 14 lb. Includes a body weight chart from 6 to 25 stone. Free.',
         extra_html=_stone_extra(),

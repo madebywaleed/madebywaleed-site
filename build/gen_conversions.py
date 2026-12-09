@@ -181,6 +181,18 @@ def build(p):
         rows2 = ''.join(row(p, v, conv(q, v), ub, ua) for v in p['rsamples'])
     else:
         rows2 = ''.join(row(p, v, conv(q, v), ub, ua) for v in p['rsamples'])
+    def mkfull(pp, vals, u1, u2):
+        cells = ''.join('<td>%s %s</td><td>%.2f %s</td>' % (num(v), u1, conv(pp, v), u2) for v in vals)
+        rows = ''
+        vals = list(vals)
+        for i in range(0, len(vals), 3):
+            rows += '<tr>' + ''.join('<td>%s %s</td><td>%.2f %s</td>' % (num(v), u1, conv(pp, v), u2) for v in vals[i:i+3]) + '</tr>'
+        return '<details class="faq fullchart"><summary>Show full chart (%s to %s %s)</summary><div style="max-height:360px;overflow:auto;font-size:.9rem"><table class="quick-table"><tbody>%s</tbody></table></div></details>' % (num(vals[0]), num(vals[-1]), u1, rows)
+    full1 = full2 = ''
+    if p.get('full'):
+        rng = range(p['full'][0], p['full'][1] + 1)
+        full1 = mkfull(p, rng, ua, ub)
+        full2 = mkfull(q, rng, ub, ua)
     ex = p['ex'][0]
     exs = '%s %s = %s %s' % (num(ex), ua, num(conv(p, ex)), ub)
     faqhtml = ''.join('<details class="faq"><summary>%s</summary><p>%s</p></details>\n' % (qq, aa) for qq, aa in p['faqs'])
@@ -201,11 +213,13 @@ def build(p):
       <div class="glass content-card">
         <h2>{p['title']} chart</h2>
         <table class="quick-table"><tbody>{rows1}</tbody></table>
+        {full1}
       </div>
 
       <div class="glass content-card">
         <h2>{b} to {a} chart</h2>
         <table class="quick-table"><tbody>{rows2}</tbody></table>
+        {full2}
       </div>
 
 {p.get('extra_html', '')}      <div class="glass content-card">
