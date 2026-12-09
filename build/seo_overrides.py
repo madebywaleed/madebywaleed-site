@@ -223,3 +223,12 @@ OVERRIDES = {
         extra_html=_cups_extra(),
     ),
 }
+
+
+# New South Asia pages: add "+ Chart" to the title tag.
+for _slug, _t in [('seer-to-pounds', 'Seer to Pounds'), ('maund-to-pounds', 'Maund to Pounds'), ('kg-to-seer', 'Kg to Seer'),
+                  ('kg-to-maund', 'Kg to Maund'), ('kg-to-tola', 'Kg to Tola'), ('grams-to-tola', 'Grams to Tola'),
+                  ('tola-to-kg', 'Tola to Kg'), ('seer-to-grams', 'Seer to Grams'), ('square-feet-to-marla', 'Square Feet to Marla'),
+                  ('marla-to-kanal', 'Marla to Kanal'), ('kanal-to-square-meters', 'Kanal to Square Metres'),
+                  ('square-feet-to-square-meters', 'Square Feet to Square Metres'), ('acre-to-marla', 'Acre to Marla')]:
+    OVERRIDES.setdefault(_slug, {})['seo'] = _t + ' Converter + Chart'

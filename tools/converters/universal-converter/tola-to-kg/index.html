@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-W3B9LHSJ');</script>
+<!-- End Google Tag Manager -->
+
+    <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tola to Kg Converter + Chart | MadeByWaleed</title>
+  <meta name="description" content="Convert tola to kg instantly. 1 tola is 0.0116638 kilograms. Free, no sign-up, works in your browser.">
+  <meta name="theme-color" content="#0A0A0A">
+  <meta property="og:title" content="Tola to Kg Converter + Chart | MadeByWaleed">
+  <meta property="og:description" content="Convert tola to kg instantly. 1 tola is 0.0116638 kilograms. Free, no sign-up, works in your browser.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://madebywaleed.com/tools/converters/universal-converter/tola-to-kg/">
+  <link rel="canonical" href="https://madebywaleed.com/tools/converters/universal-converter/tola-to-kg/">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/dev.css">
+  <style>
+    :root {
+      --base: #F7F8FD;
+      --glass: #ffffff;
+      --glass-line: #E3E6EE;
+      --text: #0A0A0A;
+      --muted: #5A6A85;
+      --violet: #0A0A0A;
+      --cyan: #0A0A0A;
+      --amber: #5A6A85;
+      --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+      --body: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--base);
+      color: var(--text);
+      font-family: var(--body);
+      font-size: 1rem;
+      line-height: 1.6;
+      position: relative;
+      overflow-x: hidden;
+    }
+    /* Site design: no coloured orbs */
+    .orb { display: none !important; }
+    /* Blurred colour orbs behind everything */
+    .orb { position: fixed; border-radius: 50%; filter: blur(90px); opacity: 0.55; z-index: 0; pointer-events: none; animation: drift 22s ease-in-out infinite alternate; }
+    .orb-1 { width: 42rem; height: 42rem; background: var(--violet); top: -12rem; left: -10rem; }
+    .orb-2 { width: 36rem; height: 36rem; background: var(--cyan); top: 30%; right: -12rem; animation-duration: 28s; }
+    .orb-3 { width: 30rem; height: 30rem; background: var(--amber); bottom: -10rem; left: 20%; opacity: 0.35; animation-duration: 24s; }
+    @keyframes drift { from { transform: translate(0,0) scale(1); } to { transform: translate(40px,-30px) scale(1.08); } }
+
+    .page { position: relative; z-index: 1; max-width: 46rem; margin: 0 auto; padding: 1.25rem 1.1rem 3rem; }
+
+    /* Frosted glass */
+    .glass {
+      background: var(--glass);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-line);
+      border-radius: 20px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    }
+
+    /* Top bar */
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.7rem 1rem; margin-bottom: 1.25rem; }
+    .topbar a { color: var(--text); text-decoration: none; font-family: var(--mono); font-size: 0.85rem; }
+    .topbar nav { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .topbar nav a:hover { color: var(--cyan); }
+    .brand { font-family: var(--display) !important; font-weight: 700; font-size: 0.95rem !important; }
+
+    /* Ad slots: spaced clear of buttons so nothing overlaps or invites accidental clicks */
+    .ad-slot { margin: 1.5rem 0; min-height: 100px; display: flex; align-items: center; justify-content: center; }
+    .ad-label { display: block; text-align: center; font-family: var(--mono); font-size: 0.7rem; color: var(--muted); margin-bottom: 0.4rem; letter-spacing: 0.04em; }
+    .ad-slot ins { display: block; width: 100%; }
+
+    /* Tool card */
+    .tool { padding: 1.6rem 1.4rem 1.7rem; }
+    h1 { font-family: var(--display); font-weight: 700; font-size: clamp(2.2rem, 7vw, 3.2rem); line-height: 0.98; letter-spacing: -0.045em; margin: 0 0 0.6rem; }
+    h1 .dot { color: var(--cyan); }
+    .intro { color: var(--muted); margin: 0 0 1.6rem; font-size: 1rem; }
+
+    label { display: block; font-family: var(--mono); font-size: 0.78rem; color: var(--muted); letter-spacing: 0.02em; margin-bottom: 0.45rem; }
+    .field { margin-bottom: 1.25rem; }
+    .row { display: flex; gap: 0.5rem; align-items: stretch; }
+    input[type="text"], input[type="number"], input[type="password"], select { background: #ffffff !important; color: var(--text) !important; border: 1px solid var(--glass-line) !important;
+      width: 100%;
+      background: rgba(15,23,42,0.6);
+      color: var(--text);
+      border: 1px solid var(--glass-line);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      font: inherit;
+      font-size: 1rem;
+    }
+    input:focus { outline: 2px solid var(--cyan); outline-offset: 2px; border-color: transparent; }
+    .toggle {
+      flex: 0 0 auto;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--glass-line);
+      border-radius: 12px;
+      padding: 0 0.9rem;
+      font: inherit;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .toggle:hover { color: var(--text); }
+    .hint { font-size: 0.82rem; color: var(--muted); margin: 0.45rem 0 0; }
+
+    /* Glowing accent button, with space around it */
+    .convert {
+      display: block;
+      width: 100%;
+      margin: 1.6rem 0 0;
+      padding: 1rem 1.2rem;
+      border: 0;
+      border-radius: 14px;
+      cursor: pointer;
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: #fff;
+      background: linear-gradient(135deg, var(--violet), var(--cyan));
+      box-shadow: 0 0 22px rgba(124,58,237,0.55), 0 0 40px rgba(6,182,212,0.25);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s;
+    }
+    .convert:hover { transform: translateY(-1px); box-shadow: 0 0 30px rgba(124,58,237,0.75), 0 0 52px rgba(6,182,212,0.35); }
+    .convert:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+    .convert:disabled { opacity: 0.6; cursor: wait; transform: none; }
+
+    /* Output panel */
+    .output { margin-top: 1.6rem; padding: 1.2rem 1.25rem; min-height: 4.5rem; }
+    .output .label { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); margin: 0 0 0.4rem; }
+    .output .answer { font-family: var(--display); font-size: clamp(1.25rem, 4vw, 1.6rem); font-weight: 600; line-height: 1.25; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .output .note { color: var(--muted); font-size: 0.92rem; margin: 0.7rem 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .output.error { border-color: rgba(248,113,113,0.6); }
+    .output.error .answer { color: #D13A47; font-size: 1.05rem; font-weight: 500; font-family: var(--body); }
+    .placeholder { color: var(--muted); font-size: 0.95rem; margin: 0; }
+
+    /* Content section */
+    .content { margin-top: 2.5rem; }
+    .glass.content-card { padding: 1.6rem 1.4rem; margin-bottom: 1.25rem; }
+    .content h2 { font-family: var(--display); font-size: clamp(1.5rem, 4vw, 1.9rem); letter-spacing: -0.03em; margin: 0 0 0.8rem; }
+    .content h3 { font-family: var(--display); font-size: 1.15rem; margin: 1.4rem 0 0.5rem; }
+    .content li::marker { color: var(--muted); }
+    .content p, .content li { color: #0A0A0A; font-size: 1.02rem; line-height: 1.65; }
+    .content ol, .content ul { padding-left: 1.25rem; margin: 0.4rem 0 0; display: grid; gap: 0.4rem; }
+    .content a { color: var(--text); text-decoration: underline; text-underline-offset: 2px; }
+    .content a.tab { text-decoration: none; }
+
+    /* FAQ accordion */
+    details.faq { border-top: 1px solid var(--glass-line); padding: 0.9rem 0; }
+    details.faq:last-child { border-bottom: 1px solid var(--glass-line); }
+    details.faq summary { cursor: pointer; font-family: var(--display); font-weight: 600; font-size: 1.05rem; list-style: none; display: flex; justify-content: space-between; gap: 1rem; align-items: center; }
+    details.faq summary::-webkit-details-marker { display: none; }
+    details.faq summary::after { content: "+"; font-family: var(--mono); color: var(--text); font-size: 1.2rem; }
+    details.faq[open] summary::after { content: "–"; }
+    details.faq p { margin: 0.6rem 0 0; }
+
+    footer.site { margin-top: 2rem; padding: 1.4rem 1.2rem; text-align: center; font-size: 0.9rem; color: var(--muted); }
+    footer.site nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.4rem 1.2rem; margin-bottom: 0.9rem; }
+    footer.site a { color: var(--text); text-decoration: none; font-family: var(--mono); font-size: 0.85rem; }
+    footer.site a:hover { color: var(--cyan); text-decoration: underline; }
+    footer.site p { margin: 0; }
+
+    @media (max-width: 480px) {
+      .row { flex-direction: column; }
+      .toggle { padding: 0.7rem; }
+      .tool { padding: 1.3rem 1.05rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { .orb { animation: none; } .convert { transition: none; } }
+  
+    /* Conversion type tabs: every type visible at once */
+    .flabel { display: block; font-family: var(--mono); font-size: 0.78rem; color: var(--muted); letter-spacing: 0.02em; margin-bottom: 0.6rem; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .tab {
+      font: inherit; font-size: 0.88rem; font-weight: 600;
+      color: var(--text); background: #fff;
+      border: 1px solid var(--glass-line); border-radius: 999px;
+      padding: 0.5rem 0.95rem; cursor: pointer; line-height: 1.2;
+      transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+    .tab:hover { border-color: #0A0A0A; background: #EEF1FA; }
+    .tab[aria-selected="true"] {
+      background: linear-gradient(135deg, var(--violet), var(--cyan));
+      border-color: transparent; color: #fff;
+      box-shadow: none;
+    }
+    .tab:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .chip {
+      font: inherit; font-size: 0.85rem; font-weight: 600; color: var(--text);
+      background: #fff; border: 1px solid var(--glass-line);
+      border-radius: 10px; padding: 0.45rem 0.7rem; cursor: pointer; line-height: 1.2;
+    }
+    .chip:hover { border-color: #0A0A0A; background: #EEF1FA; }
+    .chip[aria-pressed="true"] { background: linear-gradient(135deg, var(--violet), var(--cyan)); border-color: transparent; color: #fff; box-shadow: none; }
+    .chip:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+    .flabel + .chips, .flabel + .tabs { margin-top: 0; }
+    .toolLinks { margin-top: 0.8rem; }
+    .toolLinks a { text-decoration: none; }
+    .tabs-note { font-size: 0.82rem; color: var(--muted); margin: 0.6rem 0 0; }
+
+    /* Converter controls */
+    select { appearance: none; -webkit-appearance: none; cursor: pointer; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 18px) 55%, calc(100% - 13px) 55%; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; padding-right: 2.2rem; }
+    select option { background: #ffffff; color: var(--text); }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .swap { align-self: end; width: 3rem; height: 3rem; border-radius: 12px; border: 1px solid var(--glass-line); background: transparent; color: var(--text); font-size: 1.2rem; cursor: pointer; flex: 0 0 auto; }
+    .swap:hover { color: var(--cyan); }
+    .swaprow { display: flex; gap: 0.6rem; align-items: flex-end; }
+    .swaprow > div { flex: 1; min-width: 0; }
+    .result { margin-top: 1.4rem; padding: 1.2rem 1.25rem; }
+    .result .label { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); margin: 0 0 0.4rem; }
+    .result .answer { font-family: var(--display); font-size: clamp(1.5rem, 5vw, 2.1rem); font-weight: 700; line-height: 1.15; margin: 0; overflow-wrap: anywhere; }
+    .result .formula { color: var(--muted); font-size: 0.92rem; margin: 0.6rem 0 0; overflow-wrap: anywhere; }
+    .result.error .answer { color: #D13A47; font-size: 1.05rem; font-weight: 500; font-family: var(--body); }
+    .quick { margin-top: 1.1rem; }
+    .quick h2 { font-family: var(--mono); font-size: 0.75rem; font-weight: 500; color: var(--muted); letter-spacing: 0.02em; margin: 0 0 0.5rem; }
+    table.quick-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+    table.quick-table td { padding: 0.45rem 0.2rem; border-top: 1px solid var(--glass-line); overflow-wrap: anywhere; }
+    table.quick-table td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+    .hint { font-size: 0.82rem; color: var(--muted); margin: 0.45rem 0 0; }
+    @media (max-width: 480px) { .grid2 { grid-template-columns: 1fr; } }
+
+    /* Two-column tool: type list on the left, converter on the right */
+    @media (min-width: 860px) {
+      .page { max-width: calc(1232px + 2.2rem); }
+      .tool { display: grid; grid-template-columns: 15rem minmax(0, 1fr); grid-template-rows: repeat(7, auto) 1fr; column-gap: 1.75rem; align-content: start; }
+      .tool > h1, .tool > .intro { grid-column: 1 / -1; }
+      #converter { display: contents; }
+      #converter > .field:first-child { grid-column: 1; grid-row: 3 / span 6; align-self: start; padding-right: 1.5rem; border-right: 1px solid var(--glass-line); }
+      #converter > :not(:first-child), .tool > .result, .tool > .quick { grid-column: 2; }
+      #tabs { flex-direction: column; flex-wrap: nowrap; gap: 0.35rem; }
+      #tabs .tab { width: 100%; text-align: left; border-radius: 10px; }
+    }
+</style>
+<link rel="stylesheet" href="/header.css"><style>.site-header{font-family:"Instrument Sans",system-ui,sans-serif;font-size:17px;line-height:1.5}.site-header .nav > a,.site-header .nav-dd-btn{font-size:.82rem}</style>
+  <meta name="google-adsense-account" content="ca-pub-1356293872894760">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1356293872894760"
+     crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="/ads.css">
+  <script defer src="/ads.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Tola to Kg Converter", "url": "https://madebywaleed.com/tools/converters/universal-converter/tola-to-kg/", "description": "Convert tola to kg instantly. 1 tola is 0.0116638 kilograms. Free, no sign-up, works in your browser.", "isPartOf": {"@type": "WebSite", "name": "MadeByWaleed", "url": "https://madebywaleed.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Converters", "item": "https://madebywaleed.com/tools/converters/"}, {"@type": "ListItem", "position": 2, "name": "Universal Converter", "item": "https://madebywaleed.com/tools/converters/universal-converter/"}, {"@type": "ListItem", "position": 3, "name": "Tola to Kg", "item": "https://madebywaleed.com/tools/converters/universal-converter/tola-to-kg/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many kilograms are in 1 tola?", "acceptedAnswer": {"@type": "Answer", "text": "1 tola is 0.0116638 kilograms."}}, {"@type": "Question", "name": "How many tola are in 1 kilogram?", "acceptedAnswer": {"@type": "Answer", "text": "1 kilogram is 85.7354 tola."}}, {"@type": "Question", "name": "How do I convert tola to kilograms?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply the tola by 0.0116638. For example 10 tola = 0.1166 kg."}}, {"@type": "Question", "name": "How many kg is 100 tola?", "acceptedAnswer": {"@type": "Answer", "text": "100 tola is about 1.1664 kilograms."}}]}]}</script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W3B9LHSJ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+
+  <header class="site-header"><div class="wrap"><span class="brand"><a class="brand-mark" href="/" tabindex="-1" aria-hidden="true"></a><a class="wordmark" href="/">MadeByWaleed</a></span><nav class="nav" aria-label="Main"><div class="nav-dd"><a class="nav-dd-btn" href="/apps/">Apps</a><div class="dd"><div class="dd-panel"><a class="dd-all" href="/apps/">All apps</a><a href="/apps/istiqamah/">Istiqamah</a><a href="/apps/status-saver/">Status Saver</a><a href="/apps/waraq-scanner/">Waraq Scanner</a><a href="/apps/devicescanpro/">DeviceScan Pro</a><a href="/apps/yadawana/">Yadawana</a><a href="/apps/myrides/">MyRides</a><a href="/apps/lmarsys/">LmarSys</a></div></div></div><div class="nav-dd"><a class="nav-dd-btn" href="/tools/" aria-current="page">Tools</a><div class="dd"><div class="dd-panel"><a class="dd-all" href="/tools/">All tools</a><a href="/tools/device-testers/">Device testers</a><a href="/tools/converters/">Converters</a><a href="/tools/calculators/">Calculators</a><a href="/tools/utilities/">Utilities</a></div></div></div><a href="/guides/">Guides</a><a href="/about/">About</a><a href="https://waleedkhan.agency/">Agency ↗</a></nav><a class="button" href="/support/">Support</a><details class="menu"><summary>Menu</summary><nav aria-label="Mobile"><details class="nav-dd-m"><summary>Apps</summary><div class="dd-panel-m"><a class="dd-all" href="/apps/">All apps</a><a href="/apps/istiqamah/">Istiqamah</a><a href="/apps/status-saver/">Status Saver</a><a href="/apps/waraq-scanner/">Waraq Scanner</a><a href="/apps/devicescanpro/">DeviceScan Pro</a><a href="/apps/yadawana/">Yadawana</a><a href="/apps/myrides/">MyRides</a><a href="/apps/lmarsys/">LmarSys</a></div></details><details class="nav-dd-m"><summary>Tools</summary><div class="dd-panel-m"><a class="dd-all" href="/tools/">All tools</a><a href="/tools/device-testers/">Device testers</a><a href="/tools/converters/">Converters</a><a href="/tools/calculators/">Calculators</a><a href="/tools/utilities/">Utilities</a></div></details><a href="/guides/">Guides.</a><a href="/about/">About.</a><a href="/support/">Support.</a><a href="https://waleedkhan.agency/">Agency ↗</a></nav></details></div></header>
+  <div class="orb orb-1" aria-hidden="true"></div>
+  <div class="orb orb-2" aria-hidden="true"></div>
+  <div class="orb orb-3" aria-hidden="true"></div>
+
+  <div class="page"><div aria-hidden="true" style="height:5.5rem"></div>
+
+
+    <main>
+      <section class="tool glass" aria-labelledby="tool-title">
+        <h1 id="tool-title">Tola to Kg Converter<span class="dot">.</span></h1>
+        <p class="intro">Convert tola to kg. 1 tola = 0.0116638 kilograms. Type an amount and the answer updates as you type. Use the swap button to go the other way, or pick any other unit.</p>
+
+        <form id="converter" novalidate data-category="Weight and mass" data-from="Tola" data-to="Kilogram (kg)" data-amount="1">
+          <div class="field">
+            <span class="flabel" id="cat-label">Choose a type of conversion</span>
+            <div class="tabs" role="tablist" aria-labelledby="cat-label" id="tabs"></div>
+            <input type="hidden" id="category" value="Length">
+          </div>
+
+          <div class="field">
+            <label for="amount">Amount</label>
+            <input type="number" id="amount" inputmode="decimal" step="any" value="1" aria-describedby="amount-hint">
+            <p class="hint" id="amount-hint">Type any amount. Decimals work too.</p>
+          </div>
+
+          <div class="swaprow swapgrid">
+            <div class="field">
+              <span class="flabel">From</span>
+              <div class="chips" id="fromChips" role="group" aria-label="From unit"></div>
+            </div>
+            <button type="button" class="swap" id="swap" aria-label="Swap from and to units">&#8646;</button>
+            <div class="field">
+              <span class="flabel">To</span>
+              <div class="chips" id="toChips" role="group" aria-label="To unit"></div>
+            </div>
+          </div>
+
+          <div class="field" id="extra" hidden></div>
+          <input type="hidden" id="from"><input type="hidden" id="to">
+        </form>
+
+        <div class="result glass" id="result" role="status" aria-live="polite">
+          <p class="label">Result</p>
+          <p class="answer" id="answer"></p>
+          <p class="formula" id="formula"></p>
+        </div>
+
+        <div class="quick glass" style="padding:1rem 1.1rem">
+          <h2 id="quick-title">Common values</h2>
+          <table class="quick-table" aria-labelledby="quick-title"><tbody id="quick"></tbody></table>
+        </div>
+      </section>
+    </main>
+
+
+    <section class="content" aria-labelledby="guide-title">
+
+      <div class="glass content-card">
+        <h2 id="guide-title">How to convert tola to kg</h2>
+        <p>The tola is a traditional unit of weight in Pakistan, India and Bangladesh, used mostly for gold and silver. The kilogram is the base unit of weight in the metric system. One tola is 0.0116638 kilograms.</p>
+        <p>To convert tola to kg, multiply the tola by 0.0116638. To go the other way, divide the kilograms by 0.0116638.</p>
+        <p>Example: 10 tola = 0.1166 kg.</p>
+      </div>
+
+      <div class="mbw-ad-inart"><span class="mbw-ad-label">Advertisement</span>
+        <ins class="adsbygoogle" style="display:block; text-align:center;" data-ad-layout="in-article" data-ad-format="fluid" data-ad-client="ca-pub-1356293872894760" data-ad-slot="3250639318"></ins></div>
+      <div class="glass content-card">
+        <h2>Tola to Kg chart</h2>
+        <table class="quick-table"><tbody><tr><td>1 tola</td><td>0.0117 kg</td></tr><tr><td>2 tola</td><td>0.0233 kg</td></tr><tr><td>5 tola</td><td>0.0583 kg</td></tr><tr><td>10 tola</td><td>0.1166 kg</td></tr><tr><td>20 tola</td><td>0.2333 kg</td></tr><tr><td>50 tola</td><td>0.5832 kg</td></tr><tr><td>100 tola</td><td>1.1664 kg</td></tr><tr><td>500 tola</td><td>5.8319 kg</td></tr></tbody></table>
+        <details class="faq fullchart"><summary>Show full chart (1 to 100 tola)</summary><div style="max-height:360px;overflow:auto;font-size:.9rem"><table class="quick-table"><tbody><tr><td>1 tola</td><td>0.012 kg</td><td>2 tola</td><td>0.023 kg</td><td>3 tola</td><td>0.035 kg</td></tr><tr><td>4 tola</td><td>0.047 kg</td><td>5 tola</td><td>0.058 kg</td><td>6 tola</td><td>0.070 kg</td></tr><tr><td>7 tola</td><td>0.082 kg</td><td>8 tola</td><td>0.093 kg</td><td>9 tola</td><td>0.105 kg</td></tr><tr><td>10 tola</td><td>0.117 kg</td><td>11 tola</td><td>0.128 kg</td><td>12 tola</td><td>0.140 kg</td></tr><tr><td>13 tola</td><td>0.152 kg</td><td>14 tola</td><td>0.163 kg</td><td>15 tola</td><td>0.175 kg</td></tr><tr><td>16 tola</td><td>0.187 kg</td><td>17 tola</td><td>0.198 kg</td><td>18 tola</td><td>0.210 kg</td></tr><tr><td>19 tola</td><td>0.222 kg</td><td>20 tola</td><td>0.233 kg</td><td>21 tola</td><td>0.245 kg</td></tr><tr><td>22 tola</td><td>0.257 kg</td><td>23 tola</td><td>0.268 kg</td><td>24 tola</td><td>0.280 kg</td></tr><tr><td>25 tola</td><td>0.292 kg</td><td>26 tola</td><td>0.303 kg</td><td>27 tola</td><td>0.315 kg</td></tr><tr><td>28 tola</td><td>0.327 kg</td><td>29 tola</td><td>0.338 kg</td><td>30 tola</td><td>0.350 kg</td></tr><tr><td>31 tola</td><td>0.362 kg</td><td>32 tola</td><td>0.373 kg</td><td>33 tola</td><td>0.385 kg</td></tr><tr><td>34 tola</td><td>0.397 kg</td><td>35 tola</td><td>0.408 kg</td><td>36 tola</td><td>0.420 kg</td></tr><tr><td>37 tola</td><td>0.432 kg</td><td>38 tola</td><td>0.443 kg</td><td>39 tola</td><td>0.455 kg</td></tr><tr><td>40 tola</td><td>0.467 kg</td><td>41 tola</td><td>0.478 kg</td><td>42 tola</td><td>0.490 kg</td></tr><tr><td>43 tola</td><td>0.502 kg</td><td>44 tola</td><td>0.513 kg</td><td>45 tola</td><td>0.525 kg</td></tr><tr><td>46 tola</td><td>0.537 kg</td><td>47 tola</td><td>0.548 kg</td><td>48 tola</td><td>0.560 kg</td></tr><tr><td>49 tola</td><td>0.572 kg</td><td>50 tola</td><td>0.583 kg</td><td>51 tola</td><td>0.595 kg</td></tr><tr><td>52 tola</td><td>0.607 kg</td><td>53 tola</td><td>0.618 kg</td><td>54 tola</td><td>0.630 kg</td></tr><tr><td>55 tola</td><td>0.642 kg</td><td>56 tola</td><td>0.653 kg</td><td>57 tola</td><td>0.665 kg</td></tr><tr><td>58 tola</td><td>0.677 kg</td><td>59 tola</td><td>0.688 kg</td><td>60 tola</td><td>0.700 kg</td></tr><tr><td>61 tola</td><td>0.711 kg</td><td>62 tola</td><td>0.723 kg</td><td>63 tola</td><td>0.735 kg</td></tr><tr><td>64 tola</td><td>0.746 kg</td><td>65 tola</td><td>0.758 kg</td><td>66 tola</td><td>0.770 kg</td></tr><tr><td>67 tola</td><td>0.781 kg</td><td>68 tola</td><td>0.793 kg</td><td>69 tola</td><td>0.805 kg</td></tr><tr><td>70 tola</td><td>0.816 kg</td><td>71 tola</td><td>0.828 kg</td><td>72 tola</td><td>0.840 kg</td></tr><tr><td>73 tola</td><td>0.851 kg</td><td>74 tola</td><td>0.863 kg</td><td>75 tola</td><td>0.875 kg</td></tr><tr><td>76 tola</td><td>0.886 kg</td><td>77 tola</td><td>0.898 kg</td><td>78 tola</td><td>0.910 kg</td></tr><tr><td>79 tola</td><td>0.921 kg</td><td>80 tola</td><td>0.933 kg</td><td>81 tola</td><td>0.945 kg</td></tr><tr><td>82 tola</td><td>0.956 kg</td><td>83 tola</td><td>0.968 kg</td><td>84 tola</td><td>0.980 kg</td></tr><tr><td>85 tola</td><td>0.991 kg</td><td>86 tola</td><td>1.00 kg</td><td>87 tola</td><td>1.01 kg</td></tr><tr><td>88 tola</td><td>1.03 kg</td><td>89 tola</td><td>1.04 kg</td><td>90 tola</td><td>1.05 kg</td></tr><tr><td>91 tola</td><td>1.06 kg</td><td>92 tola</td><td>1.07 kg</td><td>93 tola</td><td>1.08 kg</td></tr><tr><td>94 tola</td><td>1.10 kg</td><td>95 tola</td><td>1.11 kg</td><td>96 tola</td><td>1.12 kg</td></tr><tr><td>97 tola</td><td>1.13 kg</td><td>98 tola</td><td>1.14 kg</td><td>99 tola</td><td>1.15 kg</td></tr><tr><td>100 tola</td><td>1.17 kg</td></tr></tbody></table></div></details>
+      </div>
+
+      <div class="glass content-card">
+        <h2>Kg to Tola chart</h2>
+        <table class="quick-table"><tbody><tr><td>0.1 kg</td><td>8.5735 tola</td></tr><tr><td>0.25 kg</td><td>21.4338 tola</td></tr><tr><td>0.5 kg</td><td>42.8677 tola</td></tr><tr><td>1 kg</td><td>85.7354 tola</td></tr><tr><td>2 kg</td><td>171.4707 tola</td></tr><tr><td>5 kg</td><td>428.6768 tola</td></tr></tbody></table>
+        <details class="faq fullchart"><summary>Show full chart (1 to 100 kg)</summary><div style="max-height:360px;overflow:auto;font-size:.9rem"><table class="quick-table"><tbody><tr><td>1 kg</td><td>85.74 tola</td><td>2 kg</td><td>171.47 tola</td><td>3 kg</td><td>257.21 tola</td></tr><tr><td>4 kg</td><td>342.94 tola</td><td>5 kg</td><td>428.68 tola</td><td>6 kg</td><td>514.41 tola</td></tr><tr><td>7 kg</td><td>600.15 tola</td><td>8 kg</td><td>685.88 tola</td><td>9 kg</td><td>771.62 tola</td></tr><tr><td>10 kg</td><td>857.35 tola</td><td>11 kg</td><td>943.09 tola</td><td>12 kg</td><td>1028.82 tola</td></tr><tr><td>13 kg</td><td>1114.56 tola</td><td>14 kg</td><td>1200.29 tola</td><td>15 kg</td><td>1286.03 tola</td></tr><tr><td>16 kg</td><td>1371.77 tola</td><td>17 kg</td><td>1457.50 tola</td><td>18 kg</td><td>1543.24 tola</td></tr><tr><td>19 kg</td><td>1628.97 tola</td><td>20 kg</td><td>1714.71 tola</td><td>21 kg</td><td>1800.44 tola</td></tr><tr><td>22 kg</td><td>1886.18 tola</td><td>23 kg</td><td>1971.91 tola</td><td>24 kg</td><td>2057.65 tola</td></tr><tr><td>25 kg</td><td>2143.38 tola</td><td>26 kg</td><td>2229.12 tola</td><td>27 kg</td><td>2314.85 tola</td></tr><tr><td>28 kg</td><td>2400.59 tola</td><td>29 kg</td><td>2486.33 tola</td><td>30 kg</td><td>2572.06 tola</td></tr><tr><td>31 kg</td><td>2657.80 tola</td><td>32 kg</td><td>2743.53 tola</td><td>33 kg</td><td>2829.27 tola</td></tr><tr><td>34 kg</td><td>2915.00 tola</td><td>35 kg</td><td>3000.74 tola</td><td>36 kg</td><td>3086.47 tola</td></tr><tr><td>37 kg</td><td>3172.21 tola</td><td>38 kg</td><td>3257.94 tola</td><td>39 kg</td><td>3343.68 tola</td></tr><tr><td>40 kg</td><td>3429.41 tola</td><td>41 kg</td><td>3515.15 tola</td><td>42 kg</td><td>3600.88 tola</td></tr><tr><td>43 kg</td><td>3686.62 tola</td><td>44 kg</td><td>3772.36 tola</td><td>45 kg</td><td>3858.09 tola</td></tr><tr><td>46 kg</td><td>3943.83 tola</td><td>47 kg</td><td>4029.56 tola</td><td>48 kg</td><td>4115.30 tola</td></tr><tr><td>49 kg</td><td>4201.03 tola</td><td>50 kg</td><td>4286.77 tola</td><td>51 kg</td><td>4372.50 tola</td></tr><tr><td>52 kg</td><td>4458.24 tola</td><td>53 kg</td><td>4543.97 tola</td><td>54 kg</td><td>4629.71 tola</td></tr><tr><td>55 kg</td><td>4715.44 tola</td><td>56 kg</td><td>4801.18 tola</td><td>57 kg</td><td>4886.92 tola</td></tr><tr><td>58 kg</td><td>4972.65 tola</td><td>59 kg</td><td>5058.39 tola</td><td>60 kg</td><td>5144.12 tola</td></tr><tr><td>61 kg</td><td>5229.86 tola</td><td>62 kg</td><td>5315.59 tola</td><td>63 kg</td><td>5401.33 tola</td></tr><tr><td>64 kg</td><td>5487.06 tola</td><td>65 kg</td><td>5572.80 tola</td><td>66 kg</td><td>5658.53 tola</td></tr><tr><td>67 kg</td><td>5744.27 tola</td><td>68 kg</td><td>5830.00 tola</td><td>69 kg</td><td>5915.74 tola</td></tr><tr><td>70 kg</td><td>6001.47 tola</td><td>71 kg</td><td>6087.21 tola</td><td>72 kg</td><td>6172.95 tola</td></tr><tr><td>73 kg</td><td>6258.68 tola</td><td>74 kg</td><td>6344.42 tola</td><td>75 kg</td><td>6430.15 tola</td></tr><tr><td>76 kg</td><td>6515.89 tola</td><td>77 kg</td><td>6601.62 tola</td><td>78 kg</td><td>6687.36 tola</td></tr><tr><td>79 kg</td><td>6773.09 tola</td><td>80 kg</td><td>6858.83 tola</td><td>81 kg</td><td>6944.56 tola</td></tr><tr><td>82 kg</td><td>7030.30 tola</td><td>83 kg</td><td>7116.03 tola</td><td>84 kg</td><td>7201.77 tola</td></tr><tr><td>85 kg</td><td>7287.50 tola</td><td>86 kg</td><td>7373.24 tola</td><td>87 kg</td><td>7458.98 tola</td></tr><tr><td>88 kg</td><td>7544.71 tola</td><td>89 kg</td><td>7630.45 tola</td><td>90 kg</td><td>7716.18 tola</td></tr><tr><td>91 kg</td><td>7801.92 tola</td><td>92 kg</td><td>7887.65 tola</td><td>93 kg</td><td>7973.39 tola</td></tr><tr><td>94 kg</td><td>8059.12 tola</td><td>95 kg</td><td>8144.86 tola</td><td>96 kg</td><td>8230.59 tola</td></tr><tr><td>97 kg</td><td>8316.33 tola</td><td>98 kg</td><td>8402.06 tola</td><td>99 kg</td><td>8487.80 tola</td></tr><tr><td>100 kg</td><td>8573.54 tola</td></tr></tbody></table></div></details>
+      </div>
+
+      <div class="glass content-card">
+        <h2>Common questions</h2>
+        <details class="faq"><summary>How many kilograms are in 1 tola?</summary><p>1 tola is 0.0116638 kilograms.</p></details>
+<details class="faq"><summary>How many tola are in 1 kilogram?</summary><p>1 kilogram is 85.7354 tola.</p></details>
+<details class="faq"><summary>How do I convert tola to kilograms?</summary><p>Multiply the tola by 0.0116638. For example 10 tola = 0.1166 kg.</p></details>
+<details class="faq"><summary>How many kg is 100 tola?</summary><p>100 tola is about 1.1664 kilograms.</p></details>
+
+      </div>
+
+      <div class="glass content-card">
+        <h2>More conversions</h2>
+        <div class="tabs toolLinks">
+          <a class="tab" href="/tools/converters/universal-converter/tola-to-grams/">Tola to Grams</a>
+          <a class="tab" href="/tools/converters/universal-converter/seer-to-kg/">Seer to Kg</a>
+          <a class="tab" href="/tools/converters/universal-converter/maund-to-kg/">Maund to Kg</a>
+          <a class="tab" href="/tools/converters/universal-converter/kg-to-pounds/">Kg to Pounds</a>
+          <a class="tab" href="/tools/converters/universal-converter/pounds-to-kg/">Pounds to Kg</a>
+          <a class="tab" href="/tools/converters/universal-converter/maund-to-seer/">Maund to Seer</a>
+          <a class="tab" href="/tools/converters/universal-converter/tola-to-ounces/">Tola to Ounces</a>
+          <a class="tab" href="/tools/converters/universal-converter/ounces-to-grams/">Ounces to Grams</a>
+          <a class="tab" href="/tools/converters/universal-converter/grams-to-ounces/">Grams to Ounces</a>
+          <a class="tab" href="/tools/converters/universal-converter/stone-to-kg/">Stone to Kg</a>
+          <a class="tab" href="/tools/converters/universal-converter/tons-to-kg/">Tons to Kg</a>
+          <a class="tab" href="/tools/converters/universal-converter/kg-to-stone/">Kg to Stone</a>
+          <a class="tab" href="/tools/converters/universal-converter/seer-to-pounds/">Seer to Pounds</a>
+          <a class="tab" href="/tools/converters/universal-converter/maund-to-pounds/">Maund to Pounds</a>
+          <a class="tab" href="/tools/converters/universal-converter/kg-to-seer/">Kg to Seer</a>
+          <a class="tab" href="/tools/converters/universal-converter/kg-to-maund/">Kg to Maund</a>
+          <a class="tab" href="/tools/converters/universal-converter/kg-to-tola/">Kg to Tola</a>
+          <a class="tab" href="/tools/converters/universal-converter/grams-to-tola/">Grams to Tola</a>
+          <a class="tab" href="/tools/converters/universal-converter/seer-to-grams/">Seer to Grams</a>
+          <a class="tab" href="/tools/converters/universal-converter/">All unit conversions</a>
+          <a class="tab" href="/tools/converters/">All converters</a>
+        </div>
+      </div>
+    </section>
+
+  <div class="mbw-ad-bottom" aria-label="Advertisement"><span class="mbw-ad-label">Advertisement</span>
+    <ins class="adsbygoogle" style="display:block" data-ad-format="autorelaxed" data-ad-client="ca-pub-1356293872894760" data-ad-slot="5587147711"></ins></div>
+    <footer class="site glass">
+      <nav aria-label="Footer">
+        <a href="/privacy-policy/">Privacy Policy</a>
+        <a href="/about/">About Us</a>
+        <a href="/support/">Support</a>
+        <a href="mailto:support@madebywaleed.com">Contact</a>
+      </nav>
+      <p>&copy; 2026 MadeByWaleed, a brand of MBW Technologies (SMC-Private) Limited (CUIN 0366589). Free tool by MadeByWaleed.</p>
+    </footer>
+  </div>
+  <script src="/tools/converters/universal-converter/converter.js"></script>
+<script src="/script.js"></script>
+</body>
+</html>

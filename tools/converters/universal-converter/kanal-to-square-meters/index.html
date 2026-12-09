@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-W3B9LHSJ');</script>
+<!-- End Google Tag Manager -->
+
+    <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kanal to Square Metres Converter + Chart | MadeByWaleed</title>
+  <meta name="description" content="Convert kanal to square metres instantly. 1 kanal is 505.857 square metres. Free, no sign-up, works in your browser.">
+  <meta name="theme-color" content="#0A0A0A">
+  <meta property="og:title" content="Kanal to Square Metres Converter + Chart | MadeByWaleed">
+  <meta property="og:description" content="Convert kanal to square metres instantly. 1 kanal is 505.857 square metres. Free, no sign-up, works in your browser.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://madebywaleed.com/tools/converters/universal-converter/kanal-to-square-meters/">
+  <link rel="canonical" href="https://madebywaleed.com/tools/converters/universal-converter/kanal-to-square-meters/">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/dev.css">
+  <style>
+    :root {
+      --base: #F7F8FD;
+      --glass: #ffffff;
+      --glass-line: #E3E6EE;
+      --text: #0A0A0A;
+      --muted: #5A6A85;
+      --violet: #0A0A0A;
+      --cyan: #0A0A0A;
+      --amber: #5A6A85;
+      --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+      --body: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--base);
+      color: var(--text);
+      font-family: var(--body);
+      font-size: 1rem;
+      line-height: 1.6;
+      position: relative;
+      overflow-x: hidden;
+    }
+    /* Site design: no coloured orbs */
+    .orb { display: none !important; }
+    /* Blurred colour orbs behind everything */
+    .orb { position: fixed; border-radius: 50%; filter: blur(90px); opacity: 0.55; z-index: 0; pointer-events: none; animation: drift 22s ease-in-out infinite alternate; }
+    .orb-1 { width: 42rem; height: 42rem; background: var(--violet); top: -12rem; left: -10rem; }
+    .orb-2 { width: 36rem; height: 36rem; background: var(--cyan); top: 30%; right: -12rem; animation-duration: 28s; }
+    .orb-3 { width: 30rem; height: 30rem; background: var(--amber); bottom: -10rem; left: 20%; opacity: 0.35; animation-duration: 24s; }
+    @keyframes drift { from { transform: translate(0,0) scale(1); } to { transform: translate(40px,-30px) scale(1.08); } }
+
+    .page { position: relative; z-index: 1; max-width: 46rem; margin: 0 auto; padding: 1.25rem 1.1rem 3rem; }
+
+    /* Frosted glass */
+    .glass {
+      background: var(--glass);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-line);
+      border-radius: 20px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    }
+
+    /* Top bar */
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.7rem 1rem; margin-bottom: 1.25rem; }
+    .topbar a { color: var(--text); text-decoration: none; font-family: var(--mono); font-size: 0.85rem; }
+    .topbar nav { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .topbar nav a:hover { color: var(--cyan); }
+    .brand { font-family: var(--display) !important; font-weight: 700; font-size: 0.95rem !important; }
+
+    /* Ad slots: spaced clear of buttons so nothing overlaps or invites accidental clicks */
+    .ad-slot { margin: 1.5rem 0; min-height: 100px; display: flex; align-items: center; justify-content: center; }
+    .ad-label { display: block; text-align: center; font-family: var(--mono); font-size: 0.7rem; color: var(--muted); margin-bottom: 0.4rem; letter-spacing: 0.04em; }
+    .ad-slot ins { display: block; width: 100%; }
+
+    /* Tool card */
+    .tool { padding: 1.6rem 1.4rem 1.7rem; }
+    h1 { font-family: var(--display); font-weight: 700; font-size: clamp(2.2rem, 7vw, 3.2rem); line-height: 0.98; letter-spacing: -0.045em; margin: 0 0 0.6rem; }
+    h1 .dot { color: var(--cyan); }
+    .intro { color: var(--muted); margin: 0 0 1.6rem; font-size: 1rem; }
+
+    label { display: block; font-family: var(--mono); font-size: 0.78rem; color: var(--muted); letter-spacing: 0.02em; margin-bottom: 0.45rem; }
+    .field { margin-bottom: 1.25rem; }
+    .row { display: flex; gap: 0.5rem; align-items: stretch; }
+    input[type="text"], input[type="number"], input[type="password"], select { background: #ffffff !important; color: var(--text) !important; border: 1px solid var(--glass-line) !important;
+      width: 100%;
+      background: rgba(15,23,42,0.6);
+      color: var(--text);
+      border: 1px solid var(--glass-line);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      font: inherit;
+      font-size: 1rem;
+    }
+    input:focus { outline: 2px solid var(--cyan); outline-offset: 2px; border-color: transparent; }
+    .toggle {
+      flex: 0 0 auto;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--glass-line);
+      border-radius: 12px;
+      padding: 0 0.9rem;
+      font: inherit;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .toggle:hover { color: var(--text); }
+    .hint { font-size: 0.82rem; color: var(--muted); margin: 0.45rem 0 0; }
+
+    /* Glowing accent button, with space around it */
+    .convert {
+      display: block;
+      width: 100%;
+      margin: 1.6rem 0 0;
+      padding: 1rem 1.2rem;
+      border: 0;
+      border-radius: 14px;
+      cursor: pointer;
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: #fff;
+      background: linear-gradient(135deg, var(--violet), var(--cyan));
+      box-shadow: 0 0 22px rgba(124,58,237,0.55), 0 0 40px rgba(6,182,212,0.25);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s;
+    }
+    .convert:hover { transform: translateY(-1px); box-shadow: 0 0 30px rgba(124,58,237,0.75), 0 0 52px rgba(6,182,212,0.35); }
+    .convert:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+    .convert:disabled { opacity: 0.6; cursor: wait; transform: none; }
+
+    /* Output panel */
+    .output { margin-top: 1.6rem; padding: 1.2rem 1.25rem; min-height: 4.5rem; }
+    .output .label { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); margin: 0 0 0.4rem; }
+    .output .answer { font-family: var(--display); font-size: clamp(1.25rem, 4vw, 1.6rem); font-weight: 600; line-height: 1.25; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .output .note { color: var(--muted); font-size: 0.92rem; margin: 0.7rem 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .output.error { border-color: rgba(248,113,113,0.6); }
+    .output.error .answer { color: #D13A47; font-size: 1.05rem; font-weight: 500; font-family: var(--body); }
+    .placeholder { color: var(--muted); font-size: 0.95rem; margin: 0; }
+
+    /* Content section */
+    .content { margin-top: 2.5rem; }
+    .glass.content-card { padding: 1.6rem 1.4rem; margin-bottom: 1.25rem; }
+    .content h2 { font-family: var(--display); font-size: clamp(1.5rem, 4vw, 1.9rem); letter-spacing: -0.03em; margin: 0 0 0.8rem; }
+    .content h3 { font-family: var(--display); font-size: 1.15rem; margin: 1.4rem 0 0.5rem; }
+    .content li::marker { color: var(--muted); }
+    .content p, .content li { color: #0A0A0A; font-size: 1.02rem; line-height: 1.65; }
+    .content ol, .content ul { padding-left: 1.25rem; margin: 0.4rem 0 0; display: grid; gap: 0.4rem; }
+    .content a { color: var(--text); text-decoration: underline; text-underline-offset: 2px; }
+    .content a.tab { text-decoration: none; }
+
+    /* FAQ accordion */
+    details.faq { border-top: 1px solid var(--glass-line); padding: 0.9rem 0; }
+    details.faq:last-child { border-bottom: 1px solid var(--glass-line); }
+    details.faq summary { cursor: pointer; font-family: var(--display); font-weight: 600; font-size: 1.05rem; list-style: none; display: flex; justify-content: space-between; gap: 1rem; align-items: center; }
+    details.faq summary::-webkit-details-marker { display: none; }
+    details.faq summary::after { content: "+"; font-family: var(--mono); color: var(--text); font-size: 1.2rem; }
+    details.faq[open] summary::after { content: "–"; }
+    details.faq p { margin: 0.6rem 0 0; }
+
+    footer.site { margin-top: 2rem; padding: 1.4rem 1.2rem; text-align: center; font-size: 0.9rem; color: var(--muted); }
+    footer.site nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.4rem 1.2rem; margin-bottom: 0.9rem; }
+    footer.site a { color: var(--text); text-decoration: none; font-family: var(--mono); font-size: 0.85rem; }
+    footer.site a:hover { color: var(--cyan); text-decoration: underline; }
+    footer.site p { margin: 0; }
+
+    @media (max-width: 480px) {
+      .row { flex-direction: column; }
+      .toggle { padding: 0.7rem; }
+      .tool { padding: 1.3rem 1.05rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { .orb { animation: none; } .convert { transition: none; } }
+  
+    /* Conversion type tabs: every type visible at once */
+    .flabel { display: block; font-family: var(--mono); font-size: 0.78rem; color: var(--muted); letter-spacing: 0.02em; margin-bottom: 0.6rem; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .tab {
+      font: inherit; font-size: 0.88rem; font-weight: 600;
+      color: var(--text); background: #fff;
+      border: 1px solid var(--glass-line); border-radius: 999px;
+      padding: 0.5rem 0.95rem; cursor: pointer; line-height: 1.2;
+      transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+    .tab:hover { border-color: #0A0A0A; background: #EEF1FA; }
+    .tab[aria-selected="true"] {
+      background: linear-gradient(135deg, var(--violet), var(--cyan));
+      border-color: transparent; color: #fff;
+      box-shadow: none;
+    }
+    .tab:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .chip {
+      font: inherit; font-size: 0.85rem; font-weight: 600; color: var(--text);
+      background: #fff; border: 1px solid var(--glass-line);
+      border-radius: 10px; padding: 0.45rem 0.7rem; cursor: pointer; line-height: 1.2;
+    }
+    .chip:hover { border-color: #0A0A0A; background: #EEF1FA; }
+    .chip[aria-pressed="true"] { background: linear-gradient(135deg, var(--violet), var(--cyan)); border-color: transparent; color: #fff; box-shadow: none; }
+    .chip:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+    .flabel + .chips, .flabel + .tabs { margin-top: 0; }
+    .toolLinks { margin-top: 0.8rem; }
+    .toolLinks a { text-decoration: none; }
+    .tabs-note { font-size: 0.82rem; color: var(--muted); margin: 0.6rem 0 0; }
+
+    /* Converter controls */
+    select { appearance: none; -webkit-appearance: none; cursor: pointer; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 18px) 55%, calc(100% - 13px) 55%; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; padding-right: 2.2rem; }
+    select option { background: #ffffff; color: var(--text); }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .swap { align-self: end; width: 3rem; height: 3rem; border-radius: 12px; border: 1px solid var(--glass-line); background: transparent; color: var(--text); font-size: 1.2rem; cursor: pointer; flex: 0 0 auto; }
+    .swap:hover { color: var(--cyan); }
+    .swaprow { display: flex; gap: 0.6rem; align-items: flex-end; }
+    .swaprow > div { flex: 1; min-width: 0; }
+    .result { margin-top: 1.4rem; padding: 1.2rem 1.25rem; }
+    .result .label { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); margin: 0 0 0.4rem; }
+    .result .answer { font-family: var(--display); font-size: clamp(1.5rem, 5vw, 2.1rem); font-weight: 700; line-height: 1.15; margin: 0; overflow-wrap: anywhere; }
+    .result .formula { color: var(--muted); font-size: 0.92rem; margin: 0.6rem 0 0; overflow-wrap: anywhere; }
+    .result.error .answer { color: #D13A47; font-size: 1.05rem; font-weight: 500; font-family: var(--body); }
+    .quick { margin-top: 1.1rem; }
+    .quick h2 { font-family: var(--mono); font-size: 0.75rem; font-weight: 500; color: var(--muted); letter-spacing: 0.02em; margin: 0 0 0.5rem; }
+    table.quick-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+    table.quick-table td { padding: 0.45rem 0.2rem; border-top: 1px solid var(--glass-line); overflow-wrap: anywhere; }
+    table.quick-table td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+    .hint { font-size: 0.82rem; color: var(--muted); margin: 0.45rem 0 0; }
+    @media (max-width: 480px) { .grid2 { grid-template-columns: 1fr; } }
+
+    /* Two-column tool: type list on the left, converter on the right */
+    @media (min-width: 860px) {
+      .page { max-width: calc(1232px + 2.2rem); }
+      .tool { display: grid; grid-template-columns: 15rem minmax(0, 1fr); grid-template-rows: repeat(7, auto) 1fr; column-gap: 1.75rem; align-content: start; }
+      .tool > h1, .tool > .intro { grid-column: 1 / -1; }
+      #converter { display: contents; }
+      #converter > .field:first-child { grid-column: 1; grid-row: 3 / span 6; align-self: start; padding-right: 1.5rem; border-right: 1px solid var(--glass-line); }
+      #converter > :not(:first-child), .tool > .result, .tool > .quick { grid-column: 2; }
+      #tabs { flex-direction: column; flex-wrap: nowrap; gap: 0.35rem; }
+      #tabs .tab { width: 100%; text-align: left; border-radius: 10px; }
+    }
+</style>
+<link rel="stylesheet" href="/header.css"><style>.site-header{font-family:"Instrument Sans",system-ui,sans-serif;font-size:17px;line-height:1.5}.site-header .nav > a,.site-header .nav-dd-btn{font-size:.82rem}</style>
+  <meta name="google-adsense-account" content="ca-pub-1356293872894760">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1356293872894760"
+     crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="/ads.css">
+  <script defer src="/ads.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Kanal to Square Metres Converter", "url": "https://madebywaleed.com/tools/converters/universal-converter/kanal-to-square-meters/", "description": "Convert kanal to square metres instantly. 1 kanal is 505.857 square metres. Free, no sign-up, works in your browser.", "isPartOf": {"@type": "WebSite", "name": "MadeByWaleed", "url": "https://madebywaleed.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Converters", "item": "https://madebywaleed.com/tools/converters/"}, {"@type": "ListItem", "position": 2, "name": "Universal Converter", "item": "https://madebywaleed.com/tools/converters/universal-converter/"}, {"@type": "ListItem", "position": 3, "name": "Kanal to Square Metres", "item": "https://madebywaleed.com/tools/converters/universal-converter/kanal-to-square-meters/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many square metres are in 1 kanal?", "acceptedAnswer": {"@type": "Answer", "text": "1 kanal is 505.857 square metres."}}, {"@type": "Question", "name": "How many kanal are in 1 square metre?", "acceptedAnswer": {"@type": "Answer", "text": "1 square metre is 0.00197684 kanal."}}, {"@type": "Question", "name": "How do I convert kanal to square metres?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply the kanal by 505.857. For example 1 kanal = 505.8571 m²."}}, {"@type": "Question", "name": "How many square metres is 1 kanal?", "acceptedAnswer": {"@type": "Answer", "text": "1 kanal is about 505.86 square metres (5,445 square feet)."}}]}]}</script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W3B9LHSJ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+
+  <header class="site-header"><div class="wrap"><span class="brand"><a class="brand-mark" href="/" tabindex="-1" aria-hidden="true"></a><a class="wordmark" href="/">MadeByWaleed</a></span><nav class="nav" aria-label="Main"><div class="nav-dd"><a class="nav-dd-btn" href="/apps/">Apps</a><div class="dd"><div class="dd-panel"><a class="dd-all" href="/apps/">All apps</a><a href="/apps/istiqamah/">Istiqamah</a><a href="/apps/status-saver/">Status Saver</a><a href="/apps/waraq-scanner/">Waraq Scanner</a><a href="/apps/devicescanpro/">DeviceScan Pro</a><a href="/apps/yadawana/">Yadawana</a><a href="/apps/myrides/">MyRides</a><a href="/apps/lmarsys/">LmarSys</a></div></div></div><div class="nav-dd"><a class="nav-dd-btn" href="/tools/" aria-current="page">Tools</a><div class="dd"><div class="dd-panel"><a class="dd-all" href="/tools/">All tools</a><a href="/tools/device-testers/">Device testers</a><a href="/tools/converters/">Converters</a><a href="/tools/calculators/">Calculators</a><a href="/tools/utilities/">Utilities</a></div></div></div><a href="/guides/">Guides</a><a href="/about/">About</a><a href="https://waleedkhan.agency/">Agency ↗</a></nav><a class="button" href="/support/">Support</a><details class="menu"><summary>Menu</summary><nav aria-label="Mobile"><details class="nav-dd-m"><summary>Apps</summary><div class="dd-panel-m"><a class="dd-all" href="/apps/">All apps</a><a href="/apps/istiqamah/">Istiqamah</a><a href="/apps/status-saver/">Status Saver</a><a href="/apps/waraq-scanner/">Waraq Scanner</a><a href="/apps/devicescanpro/">DeviceScan Pro</a><a href="/apps/yadawana/">Yadawana</a><a href="/apps/myrides/">MyRides</a><a href="/apps/lmarsys/">LmarSys</a></div></details><details class="nav-dd-m"><summary>Tools</summary><div class="dd-panel-m"><a class="dd-all" href="/tools/">All tools</a><a href="/tools/device-testers/">Device testers</a><a href="/tools/converters/">Converters</a><a href="/tools/calculators/">Calculators</a><a href="/tools/utilities/">Utilities</a></div></details><a href="/guides/">Guides.</a><a href="/about/">About.</a><a href="/support/">Support.</a><a href="https://waleedkhan.agency/">Agency ↗</a></nav></details></div></header>
+  <div class="orb orb-1" aria-hidden="true"></div>
+  <div class="orb orb-2" aria-hidden="true"></div>
+  <div class="orb orb-3" aria-hidden="true"></div>
+
+  <div class="page"><div aria-hidden="true" style="height:5.5rem"></div>
+
+
+    <main>
+      <section class="tool glass" aria-labelledby="tool-title">
+        <h1 id="tool-title">Kanal to Square Metres Converter<span class="dot">.</span></h1>
+        <p class="intro">Convert kanal to square metres. 1 kanal = 505.857 square metres. Type an amount and the answer updates as you type. Use the swap button to go the other way, or pick any other unit.</p>
+
+        <form id="converter" novalidate data-category="Area and land" data-from="Kanal" data-to="Square metre (m²)" data-amount="1">
+          <div class="field">
+            <span class="flabel" id="cat-label">Choose a type of conversion</span>
+            <div class="tabs" role="tablist" aria-labelledby="cat-label" id="tabs"></div>
+            <input type="hidden" id="category" value="Length">
+          </div>
+
+          <div class="field">
+            <label for="amount">Amount</label>
+            <input type="number" id="amount" inputmode="decimal" step="any" value="1" aria-describedby="amount-hint">
+            <p class="hint" id="amount-hint">Type any amount. Decimals work too.</p>
+          </div>
+
+          <div class="swaprow swapgrid">
+            <div class="field">
+              <span class="flabel">From</span>
+              <div class="chips" id="fromChips" role="group" aria-label="From unit"></div>
+            </div>
+            <button type="button" class="swap" id="swap" aria-label="Swap from and to units">&#8646;</button>
+            <div class="field">
+              <span class="flabel">To</span>
+              <div class="chips" id="toChips" role="group" aria-label="To unit"></div>
+            </div>
+          </div>
+
+          <div class="field" id="extra" hidden></div>
+          <input type="hidden" id="from"><input type="hidden" id="to">
+        </form>
+
+        <div class="result glass" id="result" role="status" aria-live="polite">
+          <p class="label">Result</p>
+          <p class="answer" id="answer"></p>
+          <p class="formula" id="formula"></p>
+        </div>
+
+        <div class="quick glass" style="padding:1rem 1.1rem">
+          <h2 id="quick-title">Common values</h2>
+          <table class="quick-table" aria-labelledby="quick-title"><tbody id="quick"></tbody></table>
+        </div>
+      </section>
+    </main>
+
+
+    <section class="content" aria-labelledby="guide-title">
+
+      <div class="glass content-card">
+        <h2 id="guide-title">How to convert kanal to square metres</h2>
+        <p>The kanal is a unit of land area used in Pakistan and northern India. One kanal is 20 marla, or 5,445 square feet. The square metre is the metric unit of area. One kanal is 505.857 square metres.</p>
+        <p>To convert kanal to square metres, multiply the kanal by 505.857. To go the other way, divide the square metres by 505.857.</p>
+        <p>Example: 1 kanal = 505.8571 m².</p>
+      </div>
+
+      <div class="mbw-ad-inart"><span class="mbw-ad-label">Advertisement</span>
+        <ins class="adsbygoogle" style="display:block; text-align:center;" data-ad-layout="in-article" data-ad-format="fluid" data-ad-client="ca-pub-1356293872894760" data-ad-slot="3250639318"></ins></div>
+      <div class="glass content-card">
+        <h2>Kanal to Square Metres chart</h2>
+        <table class="quick-table"><tbody><tr><td>0.5 kanal</td><td>252.9285 m²</td></tr><tr><td>1 kanal</td><td>505.8571 m²</td></tr><tr><td>2 kanal</td><td>1,011.7141 m²</td></tr><tr><td>4 kanal</td><td>2,023.4282 m²</td></tr><tr><td>5 kanal</td><td>2,529.2853 m²</td></tr><tr><td>8 kanal</td><td>4,046.8564 m²</td></tr><tr><td>10 kanal</td><td>5,058.5705 m²</td></tr><tr><td>20 kanal</td><td>10,117.1411 m²</td></tr></tbody></table>
+        <details class="faq fullchart"><summary>Show full chart (1 to 100 kanal)</summary><div style="max-height:360px;overflow:auto;font-size:.9rem"><table class="quick-table"><tbody><tr><td>1 kanal</td><td>505.86 m²</td><td>2 kanal</td><td>1011.71 m²</td><td>3 kanal</td><td>1517.57 m²</td></tr><tr><td>4 kanal</td><td>2023.43 m²</td><td>5 kanal</td><td>2529.29 m²</td><td>6 kanal</td><td>3035.14 m²</td></tr><tr><td>7 kanal</td><td>3541.00 m²</td><td>8 kanal</td><td>4046.86 m²</td><td>9 kanal</td><td>4552.71 m²</td></tr><tr><td>10 kanal</td><td>5058.57 m²</td><td>11 kanal</td><td>5564.43 m²</td><td>12 kanal</td><td>6070.28 m²</td></tr><tr><td>13 kanal</td><td>6576.14 m²</td><td>14 kanal</td><td>7082.00 m²</td><td>15 kanal</td><td>7587.86 m²</td></tr><tr><td>16 kanal</td><td>8093.71 m²</td><td>17 kanal</td><td>8599.57 m²</td><td>18 kanal</td><td>9105.43 m²</td></tr><tr><td>19 kanal</td><td>9611.28 m²</td><td>20 kanal</td><td>10117.14 m²</td><td>21 kanal</td><td>10623.00 m²</td></tr><tr><td>22 kanal</td><td>11128.86 m²</td><td>23 kanal</td><td>11634.71 m²</td><td>24 kanal</td><td>12140.57 m²</td></tr><tr><td>25 kanal</td><td>12646.43 m²</td><td>26 kanal</td><td>13152.28 m²</td><td>27 kanal</td><td>13658.14 m²</td></tr><tr><td>28 kanal</td><td>14164.00 m²</td><td>29 kanal</td><td>14669.85 m²</td><td>30 kanal</td><td>15175.71 m²</td></tr><tr><td>31 kanal</td><td>15681.57 m²</td><td>32 kanal</td><td>16187.43 m²</td><td>33 kanal</td><td>16693.28 m²</td></tr><tr><td>34 kanal</td><td>17199.14 m²</td><td>35 kanal</td><td>17705.00 m²</td><td>36 kanal</td><td>18210.85 m²</td></tr><tr><td>37 kanal</td><td>18716.71 m²</td><td>38 kanal</td><td>19222.57 m²</td><td>39 kanal</td><td>19728.43 m²</td></tr><tr><td>40 kanal</td><td>20234.28 m²</td><td>41 kanal</td><td>20740.14 m²</td><td>42 kanal</td><td>21246.00 m²</td></tr><tr><td>43 kanal</td><td>21751.85 m²</td><td>44 kanal</td><td>22257.71 m²</td><td>45 kanal</td><td>22763.57 m²</td></tr><tr><td>46 kanal</td><td>23269.42 m²</td><td>47 kanal</td><td>23775.28 m²</td><td>48 kanal</td><td>24281.14 m²</td></tr><tr><td>49 kanal</td><td>24787.00 m²</td><td>50 kanal</td><td>25292.85 m²</td><td>51 kanal</td><td>25798.71 m²</td></tr><tr><td>52 kanal</td><td>26304.57 m²</td><td>53 kanal</td><td>26810.42 m²</td><td>54 kanal</td><td>27316.28 m²</td></tr><tr><td>55 kanal</td><td>27822.14 m²</td><td>56 kanal</td><td>28327.99 m²</td><td>57 kanal</td><td>28833.85 m²</td></tr><tr><td>58 kanal</td><td>29339.71 m²</td><td>59 kanal</td><td>29845.57 m²</td><td>60 kanal</td><td>30351.42 m²</td></tr><tr><td>61 kanal</td><td>30857.28 m²</td><td>62 kanal</td><td>31363.14 m²</td><td>63 kanal</td><td>31868.99 m²</td></tr><tr><td>64 kanal</td><td>32374.85 m²</td><td>65 kanal</td><td>32880.71 m²</td><td>66 kanal</td><td>33386.57 m²</td></tr><tr><td>67 kanal</td><td>33892.42 m²</td><td>68 kanal</td><td>34398.28 m²</td><td>69 kanal</td><td>34904.14 m²</td></tr><tr><td>70 kanal</td><td>35409.99 m²</td><td>71 kanal</td><td>35915.85 m²</td><td>72 kanal</td><td>36421.71 m²</td></tr><tr><td>73 kanal</td><td>36927.56 m²</td><td>74 kanal</td><td>37433.42 m²</td><td>75 kanal</td><td>37939.28 m²</td></tr><tr><td>76 kanal</td><td>38445.14 m²</td><td>77 kanal</td><td>38950.99 m²</td><td>78 kanal</td><td>39456.85 m²</td></tr><tr><td>79 kanal</td><td>39962.71 m²</td><td>80 kanal</td><td>40468.56 m²</td><td>81 kanal</td><td>40974.42 m²</td></tr><tr><td>82 kanal</td><td>41480.28 m²</td><td>83 kanal</td><td>41986.14 m²</td><td>84 kanal</td><td>42491.99 m²</td></tr><tr><td>85 kanal</td><td>42997.85 m²</td><td>86 kanal</td><td>43503.71 m²</td><td>87 kanal</td><td>44009.56 m²</td></tr><tr><td>88 kanal</td><td>44515.42 m²</td><td>89 kanal</td><td>45021.28 m²</td><td>90 kanal</td><td>45527.13 m²</td></tr><tr><td>91 kanal</td><td>46032.99 m²</td><td>92 kanal</td><td>46538.85 m²</td><td>93 kanal</td><td>47044.71 m²</td></tr><tr><td>94 kanal</td><td>47550.56 m²</td><td>95 kanal</td><td>48056.42 m²</td><td>96 kanal</td><td>48562.28 m²</td></tr><tr><td>97 kanal</td><td>49068.13 m²</td><td>98 kanal</td><td>49573.99 m²</td><td>99 kanal</td><td>50079.85 m²</td></tr><tr><td>100 kanal</td><td>50585.71 m²</td></tr></tbody></table></div></details>
+      </div>
+
+      <div class="glass content-card">
+        <h2>Square Metres to Kanal chart</h2>
+        <table class="quick-table"><tbody><tr><td>500 m²</td><td>0.9884 kanal</td></tr><tr><td>1,000 m²</td><td>1.9768 kanal</td></tr><tr><td>2,000 m²</td><td>3.9537 kanal</td></tr><tr><td>5,000 m²</td><td>9.8842 kanal</td></tr><tr><td>10,000 m²</td><td>19.7684 kanal</td></tr></tbody></table>
+        <details class="faq fullchart"><summary>Show full chart (1 to 100 m²)</summary><div style="max-height:360px;overflow:auto;font-size:.9rem"><table class="quick-table"><tbody><tr><td>1 m²</td><td>0.002 kanal</td><td>2 m²</td><td>0.004 kanal</td><td>3 m²</td><td>0.006 kanal</td></tr><tr><td>4 m²</td><td>0.008 kanal</td><td>5 m²</td><td>0.010 kanal</td><td>6 m²</td><td>0.012 kanal</td></tr><tr><td>7 m²</td><td>0.014 kanal</td><td>8 m²</td><td>0.016 kanal</td><td>9 m²</td><td>0.018 kanal</td></tr><tr><td>10 m²</td><td>0.020 kanal</td><td>11 m²</td><td>0.022 kanal</td><td>12 m²</td><td>0.024 kanal</td></tr><tr><td>13 m²</td><td>0.026 kanal</td><td>14 m²</td><td>0.028 kanal</td><td>15 m²</td><td>0.030 kanal</td></tr><tr><td>16 m²</td><td>0.032 kanal</td><td>17 m²</td><td>0.034 kanal</td><td>18 m²</td><td>0.036 kanal</td></tr><tr><td>19 m²</td><td>0.038 kanal</td><td>20 m²</td><td>0.040 kanal</td><td>21 m²</td><td>0.042 kanal</td></tr><tr><td>22 m²</td><td>0.043 kanal</td><td>23 m²</td><td>0.045 kanal</td><td>24 m²</td><td>0.047 kanal</td></tr><tr><td>25 m²</td><td>0.049 kanal</td><td>26 m²</td><td>0.051 kanal</td><td>27 m²</td><td>0.053 kanal</td></tr><tr><td>28 m²</td><td>0.055 kanal</td><td>29 m²</td><td>0.057 kanal</td><td>30 m²</td><td>0.059 kanal</td></tr><tr><td>31 m²</td><td>0.061 kanal</td><td>32 m²</td><td>0.063 kanal</td><td>33 m²</td><td>0.065 kanal</td></tr><tr><td>34 m²</td><td>0.067 kanal</td><td>35 m²</td><td>0.069 kanal</td><td>36 m²</td><td>0.071 kanal</td></tr><tr><td>37 m²</td><td>0.073 kanal</td><td>38 m²</td><td>0.075 kanal</td><td>39 m²</td><td>0.077 kanal</td></tr><tr><td>40 m²</td><td>0.079 kanal</td><td>41 m²</td><td>0.081 kanal</td><td>42 m²</td><td>0.083 kanal</td></tr><tr><td>43 m²</td><td>0.085 kanal</td><td>44 m²</td><td>0.087 kanal</td><td>45 m²</td><td>0.089 kanal</td></tr><tr><td>46 m²</td><td>0.091 kanal</td><td>47 m²</td><td>0.093 kanal</td><td>48 m²</td><td>0.095 kanal</td></tr><tr><td>49 m²</td><td>0.097 kanal</td><td>50 m²</td><td>0.099 kanal</td><td>51 m²</td><td>0.101 kanal</td></tr><tr><td>52 m²</td><td>0.103 kanal</td><td>53 m²</td><td>0.105 kanal</td><td>54 m²</td><td>0.107 kanal</td></tr><tr><td>55 m²</td><td>0.109 kanal</td><td>56 m²</td><td>0.111 kanal</td><td>57 m²</td><td>0.113 kanal</td></tr><tr><td>58 m²</td><td>0.115 kanal</td><td>59 m²</td><td>0.117 kanal</td><td>60 m²</td><td>0.119 kanal</td></tr><tr><td>61 m²</td><td>0.121 kanal</td><td>62 m²</td><td>0.123 kanal</td><td>63 m²</td><td>0.125 kanal</td></tr><tr><td>64 m²</td><td>0.127 kanal</td><td>65 m²</td><td>0.128 kanal</td><td>66 m²</td><td>0.130 kanal</td></tr><tr><td>67 m²</td><td>0.132 kanal</td><td>68 m²</td><td>0.134 kanal</td><td>69 m²</td><td>0.136 kanal</td></tr><tr><td>70 m²</td><td>0.138 kanal</td><td>71 m²</td><td>0.140 kanal</td><td>72 m²</td><td>0.142 kanal</td></tr><tr><td>73 m²</td><td>0.144 kanal</td><td>74 m²</td><td>0.146 kanal</td><td>75 m²</td><td>0.148 kanal</td></tr><tr><td>76 m²</td><td>0.150 kanal</td><td>77 m²</td><td>0.152 kanal</td><td>78 m²</td><td>0.154 kanal</td></tr><tr><td>79 m²</td><td>0.156 kanal</td><td>80 m²</td><td>0.158 kanal</td><td>81 m²</td><td>0.160 kanal</td></tr><tr><td>82 m²</td><td>0.162 kanal</td><td>83 m²</td><td>0.164 kanal</td><td>84 m²</td><td>0.166 kanal</td></tr><tr><td>85 m²</td><td>0.168 kanal</td><td>86 m²</td><td>0.170 kanal</td><td>87 m²</td><td>0.172 kanal</td></tr><tr><td>88 m²</td><td>0.174 kanal</td><td>89 m²</td><td>0.176 kanal</td><td>90 m²</td><td>0.178 kanal</td></tr><tr><td>91 m²</td><td>0.180 kanal</td><td>92 m²</td><td>0.182 kanal</td><td>93 m²</td><td>0.184 kanal</td></tr><tr><td>94 m²</td><td>0.186 kanal</td><td>95 m²</td><td>0.188 kanal</td><td>96 m²</td><td>0.190 kanal</td></tr><tr><td>97 m²</td><td>0.192 kanal</td><td>98 m²</td><td>0.194 kanal</td><td>99 m²</td><td>0.196 kanal</td></tr><tr><td>100 m²</td><td>0.198 kanal</td></tr></tbody></table></div></details>
+      </div>
+
+      <div class="glass content-card">
+        <h2>Common questions</h2>
+        <details class="faq"><summary>How many square metres are in 1 kanal?</summary><p>1 kanal is 505.857 square metres.</p></details>
+<details class="faq"><summary>How many kanal are in 1 square metre?</summary><p>1 square metre is 0.00197684 kanal.</p></details>
+<details class="faq"><summary>How do I convert kanal to square metres?</summary><p>Multiply the kanal by 505.857. For example 1 kanal = 505.8571 m².</p></details>
+<details class="faq"><summary>How many square metres is 1 kanal?</summary><p>1 kanal is about 505.86 square metres (5,445 square feet).</p></details>
+
+      </div>
+
+      <div class="glass content-card">
+        <h2>More conversions</h2>
+        <div class="tabs toolLinks">
+          <a class="tab" href="/tools/converters/universal-converter/marla-to-square-feet/">Marla to Square Feet</a>
+          <a class="tab" href="/tools/converters/universal-converter/kanal-to-marla/">Kanal to Marla</a>
+          <a class="tab" href="/tools/converters/universal-converter/kanal-to-square-feet/">Kanal to Square Feet</a>
+          <a class="tab" href="/tools/converters/universal-converter/gaz-to-square-feet/">Gaz to Square Feet</a>
+          <a class="tab" href="/tools/converters/universal-converter/acre-to-kanal/">Acre to Kanal</a>
+          <a class="tab" href="/tools/converters/universal-converter/acre-to-square-feet/">Acre to Square Feet</a>
+          <a class="tab" href="/tools/converters/universal-converter/marla-to-square-meters/">Marla to Square Metres</a>
+          <a class="tab" href="/tools/converters/universal-converter/acres-to-hectares/">Acres to Hectares</a>
+          <a class="tab" href="/tools/converters/universal-converter/square-meters-to-square-feet/">Square Metres to Square Feet</a>
+          <a class="tab" href="/tools/converters/universal-converter/square-feet-to-marla/">Square Feet to Marla</a>
+          <a class="tab" href="/tools/converters/universal-converter/marla-to-kanal/">Marla to Kanal</a>
+          <a class="tab" href="/tools/converters/universal-converter/square-feet-to-square-meters/">Square Feet to Square Metres</a>
+          <a class="tab" href="/tools/converters/universal-converter/acre-to-marla/">Acre to Marla</a>
+          <a class="tab" href="/tools/converters/universal-converter/">All unit conversions</a>
+          <a class="tab" href="/tools/converters/">All converters</a>
+        </div>
+      </div>
+    </section>
+
+  <div class="mbw-ad-bottom" aria-label="Advertisement"><span class="mbw-ad-label">Advertisement</span>
+    <ins class="adsbygoogle" style="display:block" data-ad-format="autorelaxed" data-ad-client="ca-pub-1356293872894760" data-ad-slot="5587147711"></ins></div>
+    <footer class="site glass">
+      <nav aria-label="Footer">
+        <a href="/privacy-policy/">Privacy Policy</a>
+        <a href="/about/">About Us</a>
+        <a href="/support/">Support</a>
+        <a href="mailto:support@madebywaleed.com">Contact</a>
+      </nav>
+      <p>&copy; 2026 MadeByWaleed, a brand of MBW Technologies (SMC-Private) Limited (CUIN 0366589). Free tool by MadeByWaleed.</p>
+    </footer>
+  </div>
+  <script src="/tools/converters/universal-converter/converter.js"></script>
+<script src="/script.js"></script>
+</body>
+</html>

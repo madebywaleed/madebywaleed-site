@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-W3B9LHSJ');</script>
+<!-- End Google Tag Manager -->
+
+    <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Square Feet to Square Metres Converter + Chart | MadeByWaleed</title>
+  <meta name="description" content="Convert square feet to square metres instantly. 1 square foot is 0.092903 square metres. Free, no sign-up, works in your browser.">
+  <meta name="theme-color" content="#0A0A0A">
+  <meta property="og:title" content="Square Feet to Square Metres Converter + Chart | MadeByWaleed">
+  <meta property="og:description" content="Convert square feet to square metres instantly. 1 square foot is 0.092903 square metres. Free, no sign-up, works in your browser.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://madebywaleed.com/tools/converters/universal-converter/square-feet-to-square-meters/">
+  <link rel="canonical" href="https://madebywaleed.com/tools/converters/universal-converter/square-feet-to-square-meters/">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/dev.css">
+  <style>
+    :root {
+      --base: #F7F8FD;
+      --glass: #ffffff;
+      --glass-line: #E3E6EE;
+      --text: #0A0A0A;
+      --muted: #5A6A85;
+      --violet: #0A0A0A;
+      --cyan: #0A0A0A;
+      --amber: #5A6A85;
+      --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+      --body: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--base);
+      color: var(--text);
+      font-family: var(--body);
+      font-size: 1rem;
+      line-height: 1.6;
+      position: relative;
+      overflow-x: hidden;
+    }
+    /* Site design: no coloured orbs */
+    .orb { display: none !important; }
+    /* Blurred colour orbs behind everything */
+    .orb { position: fixed; border-radius: 50%; filter: blur(90px); opacity: 0.55; z-index: 0; pointer-events: none; animation: drift 22s ease-in-out infinite alternate; }
+    .orb-1 { width: 42rem; height: 42rem; background: var(--violet); top: -12rem; left: -10rem; }
+    .orb-2 { width: 36rem; height: 36rem; background: var(--cyan); top: 30%; right: -12rem; animation-duration: 28s; }
+    .orb-3 { width: 30rem; height: 30rem; background: var(--amber); bottom: -10rem; left: 20%; opacity: 0.35; animation-duration: 24s; }
+    @keyframes drift { from { transform: translate(0,0) scale(1); } to { transform: translate(40px,-30px) scale(1.08); } }
+
+    .page { position: relative; z-index: 1; max-width: 46rem; margin: 0 auto; padding: 1.25rem 1.1rem 3rem; }
+
+    /* Frosted glass */
+    .glass {
+      background: var(--glass);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-line);
+      border-radius: 20px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    }
+
+    /* Top bar */
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.7rem 1rem; margin-bottom: 1.25rem; }
+    .topbar a { color: var(--text); text-decoration: none; font-family: var(--mono); font-size: 0.85rem; }
+    .topbar nav { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .topbar nav a:hover { color: var(--cyan); }
+    .brand { font-family: var(--display) !important; font-weight: 700; font-size: 0.95rem !important; }
+
+    /* Ad slots: spaced clear of buttons so nothing overlaps or invites accidental clicks */
+    .ad-slot { margin: 1.5rem 0; min-height: 100px; display: flex; align-items: center; justify-content: center; }
+    .ad-label { display: block; text-align: center; font-family: var(--mono); font-size: 0.7rem; color: var(--muted); margin-bottom: 0.4rem; letter-spacing: 0.04em; }
+    .ad-slot ins { display: block; width: 100%; }
+
+    /* Tool card */
+    .tool { padding: 1.6rem 1.4rem 1.7rem; }
+    h1 { font-family: var(--display); font-weight: 700; font-size: clamp(2.2rem, 7vw, 3.2rem); line-height: 0.98; letter-spacing: -0.045em; margin: 0 0 0.6rem; }
+    h1 .dot { color: var(--cyan); }
+    .intro { color: var(--muted); margin: 0 0 1.6rem; font-size: 1rem; }
+
+    label { display: block; font-family: var(--mono); font-size: 0.78rem; color: var(--muted); letter-spacing: 0.02em; margin-bottom: 0.45rem; }
+    .field { margin-bottom: 1.25rem; }
+    .row { display: flex; gap: 0.5rem; align-items: stretch; }
+    input[type="text"], input[type="number"], input[type="password"], select { background: #ffffff !important; color: var(--text) !important; border: 1px solid var(--glass-line) !important;
+      width: 100%;
+      background: rgba(15,23,42,0.6);
+      color: var(--text);
+      border: 1px solid var(--glass-line);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      font: inherit;
+      font-size: 1rem;
+    }
+    input:focus { outline: 2px solid var(--cyan); outline-offset: 2px; border-color: transparent; }
+    .toggle {
+      flex: 0 0 auto;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--glass-line);
+      border-radius: 12px;
+      padding: 0 0.9rem;
+      font: inherit;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .toggle:hover { color: var(--text); }
+    .hint { font-size: 0.82rem; color: var(--muted); margin: 0.45rem 0 0; }
+
+    /* Glowing accent button, with space around it */
+    .convert {
+      display: block;
+      width: 100%;
+      margin: 1.6rem 0 0;
+      padding: 1rem 1.2rem;
+      border: 0;
+      border-radius: 14px;
+      cursor: pointer;
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: #fff;
+      background: linear-gradient(135deg, var(--violet), var(--cyan));
+      box-shadow: 0 0 22px rgba(124,58,237,0.55), 0 0 40px rgba(6,182,212,0.25);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s;
+    }
+    .convert:hover { transform: translateY(-1px); box-shadow: 0 0 30px rgba(124,58,237,0.75), 0 0 52px rgba(6,182,212,0.35); }
+    .convert:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+    .convert:disabled { opacity: 0.6; cursor: wait; transform: none; }
+
+    /* Output panel */
+    .output { margin-top: 1.6rem; padding: 1.2rem 1.25rem; min-height: 4.5rem; }
+    .output .label { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); margin: 0 0 0.4rem; }
+    .output .answer { font-family: var(--display); font-size: clamp(1.25rem, 4vw, 1.6rem); font-weight: 600; line-height: 1.25; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .output .note { color: var(--muted); font-size: 0.92rem; margin: 0.7rem 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .output.error { border-color: rgba(248,113,113,0.6); }
+    .output.error .answer { color: #D13A47; font-size: 1.05rem; font-weight: 500; font-family: var(--body); }
+    .placeholder { color: var(--muted); font-size: 0.95rem; margin: 0; }
+
+    /* Content section */
+    .content { margin-top: 2.5rem; }
+    .glass.content-card { padding: 1.6rem 1.4rem; margin-bottom: 1.25rem; }
+    .content h2 { font-family: var(--display); font-size: clamp(1.5rem, 4vw, 1.9rem); letter-spacing: -0.03em; margin: 0 0 0.8rem; }
+    .content h3 { font-family: var(--display); font-size: 1.15rem; margin: 1.4rem 0 0.5rem; }
+    .content li::marker { color: var(--muted); }
+    .content p, .content li { color: #0A0A0A; font-size: 1.02rem; line-height: 1.65; }
+    .content ol, .content ul { padding-left: 1.25rem; margin: 0.4rem 0 0; display: grid; gap: 0.4rem; }
+    .content a { color: var(--text); text-decoration: underline; text-underline-offset: 2px; }
+    .content a.tab { text-decoration: none; }
+
+    /* FAQ accordion */
+    details.faq { border-top: 1px solid var(--glass-line); padding: 0.9rem 0; }
+    details.faq:last-child { border-bottom: 1px solid var(--glass-line); }
+    details.faq summary { cursor: pointer; font-family: var(--display); font-weight: 600; font-size: 1.05rem; list-style: none; display: flex; justify-content: space-between; gap: 1rem; align-items: center; }
+    details.faq summary::-webkit-details-marker { display: none; }
+    details.faq summary::after { content: "+"; font-family: var(--mono); color: var(--text); font-size: 1.2rem; }
+    details.faq[open] summary::after { content: "–"; }
+    details.faq p { margin: 0.6rem 0 0; }
+
+    footer.site { margin-top: 2rem; padding: 1.4rem 1.2rem; text-align: center; font-size: 0.9rem; color: var(--muted); }
+    footer.site nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.4rem 1.2rem; margin-bottom: 0.9rem; }
+    footer.site a { color: var(--text); text-decoration: none; font-family: var(--mono); font-size: 0.85rem; }
+    footer.site a:hover { color: var(--cyan); text-decoration: underline; }
+    footer.site p { margin: 0; }
+
+    @media (max-width: 480px) {
+      .row { flex-direction: column; }
+      .toggle { padding: 0.7rem; }
+      .tool { padding: 1.3rem 1.05rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { .orb { animation: none; } .convert { transition: none; } }
+  
+    /* Conversion type tabs: every type visible at once */
+    .flabel { display: block; font-family: var(--mono); font-size: 0.78rem; color: var(--muted); letter-spacing: 0.02em; margin-bottom: 0.6rem; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .tab {
+      font: inherit; font-size: 0.88rem; font-weight: 600;
+      color: var(--text); background: #fff;
+      border: 1px solid var(--glass-line); border-radius: 999px;
+      padding: 0.5rem 0.95rem; cursor: pointer; line-height: 1.2;
+      transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+    .tab:hover { border-color: #0A0A0A; background: #EEF1FA; }
+    .tab[aria-selected="true"] {
+      background: linear-gradient(135deg, var(--violet), var(--cyan));
+      border-color: transparent; color: #fff;
+      box-shadow: none;
+    }
+    .tab:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .chip {
+      font: inherit; font-size: 0.85rem; font-weight: 600; color: var(--text);
+      background: #fff; border: 1px solid var(--glass-line);
+      border-radius: 10px; padding: 0.45rem 0.7rem; cursor: pointer; line-height: 1.2;
+    }
+    .chip:hover { border-color: #0A0A0A; background: #EEF1FA; }
+    .chip[aria-pressed="true"] { background: linear-gradient(135deg, var(--violet), var(--cyan)); border-color: transparent; color: #fff; box-shadow: none; }
+    .chip:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+    .flabel + .chips, .flabel + .tabs { margin-top: 0; }
+    .toolLinks { margin-top: 0.8rem; }
+    .toolLinks a { text-decoration: none; }
+    .tabs-note { font-size: 0.82rem; color: var(--muted); margin: 0.6rem 0 0; }
+
+    /* Converter controls */
+    select { appearance: none; -webkit-appearance: none; cursor: pointer; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 18px) 55%, calc(100% - 13px) 55%; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; padding-right: 2.2rem; }
+    select option { background: #ffffff; color: var(--text); }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .swap { align-self: end; width: 3rem; height: 3rem; border-radius: 12px; border: 1px solid var(--glass-line); background: transparent; color: var(--text); font-size: 1.2rem; cursor: pointer; flex: 0 0 auto; }
+    .swap:hover { color: var(--cyan); }
+    .swaprow { display: flex; gap: 0.6rem; align-items: flex-end; }
+    .swaprow > div { flex: 1; min-width: 0; }
+    .result { margin-top: 1.4rem; padding: 1.2rem 1.25rem; }
+    .result .label { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); margin: 0 0 0.4rem; }
+    .result .answer { font-family: var(--display); font-size: clamp(1.5rem, 5vw, 2.1rem); font-weight: 700; line-height: 1.15; margin: 0; overflow-wrap: anywhere; }
+    .result .formula { color: var(--muted); font-size: 0.92rem; margin: 0.6rem 0 0; overflow-wrap: anywhere; }
+    .result.error .answer { color: #D13A47; font-size: 1.05rem; font-weight: 500; font-family: var(--body); }
+    .quick { margin-top: 1.1rem; }
+    .quick h2 { font-family: var(--mono); font-size: 0.75rem; font-weight: 500; color: var(--muted); letter-spacing: 0.02em; margin: 0 0 0.5rem; }
+    table.quick-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+    table.quick-table td { padding: 0.45rem 0.2rem; border-top: 1px solid var(--glass-line); overflow-wrap: anywhere; }
+    table.quick-table td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+    .hint { font-size: 0.82rem; color: var(--muted); margin: 0.45rem 0 0; }
+    @media (max-width: 480px) { .grid2 { grid-template-columns: 1fr; } }
+
+    /* Two-column tool: type list on the left, converter on the right */
+    @media (min-width: 860px) {
+      .page { max-width: calc(1232px + 2.2rem); }
+      .tool { display: grid; grid-template-columns: 15rem minmax(0, 1fr); grid-template-rows: repeat(7, auto) 1fr; column-gap: 1.75rem; align-content: start; }
+      .tool > h1, .tool > .intro { grid-column: 1 / -1; }
+      #converter { display: contents; }
+      #converter > .field:first-child { grid-column: 1; grid-row: 3 / span 6; align-self: start; padding-right: 1.5rem; border-right: 1px solid var(--glass-line); }
+      #converter > :not(:first-child), .tool > .result, .tool > .quick { grid-column: 2; }
+      #tabs { flex-direction: column; flex-wrap: nowrap; gap: 0.35rem; }
+      #tabs .tab { width: 100%; text-align: left; border-radius: 10px; }
+    }
+</style>
+<link rel="stylesheet" href="/header.css"><style>.site-header{font-family:"Instrument Sans",system-ui,sans-serif;font-size:17px;line-height:1.5}.site-header .nav > a,.site-header .nav-dd-btn{font-size:.82rem}</style>
+  <meta name="google-adsense-account" content="ca-pub-1356293872894760">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1356293872894760"
+     crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="/ads.css">
+  <script defer src="/ads.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Square Feet to Square Metres Converter", "url": "https://madebywaleed.com/tools/converters/universal-converter/square-feet-to-square-meters/", "description": "Convert square feet to square metres instantly. 1 square foot is 0.092903 square metres. Free, no sign-up, works in your browser.", "isPartOf": {"@type": "WebSite", "name": "MadeByWaleed", "url": "https://madebywaleed.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Converters", "item": "https://madebywaleed.com/tools/converters/"}, {"@type": "ListItem", "position": 2, "name": "Universal Converter", "item": "https://madebywaleed.com/tools/converters/universal-converter/"}, {"@type": "ListItem", "position": 3, "name": "Square Feet to Square Metres", "item": "https://madebywaleed.com/tools/converters/universal-converter/square-feet-to-square-meters/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many square metres are in 1 square foot?", "acceptedAnswer": {"@type": "Answer", "text": "1 square foot is 0.092903 square metres."}}, {"@type": "Question", "name": "How many square feet are in 1 square metre?", "acceptedAnswer": {"@type": "Answer", "text": "1 square metre is 10.7639 square feet."}}, {"@type": "Question", "name": "How do I convert square feet to square metres?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply the square feet by 0.092903. For example 1,000 sq ft = 92.903 m²."}}]}]}</script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W3B9LHSJ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+
+  <header class="site-header"><div class="wrap"><span class="brand"><a class="brand-mark" href="/" tabindex="-1" aria-hidden="true"></a><a class="wordmark" href="/">MadeByWaleed</a></span><nav class="nav" aria-label="Main"><div class="nav-dd"><a class="nav-dd-btn" href="/apps/">Apps</a><div class="dd"><div class="dd-panel"><a class="dd-all" href="/apps/">All apps</a><a href="/apps/istiqamah/">Istiqamah</a><a href="/apps/status-saver/">Status Saver</a><a href="/apps/waraq-scanner/">Waraq Scanner</a><a href="/apps/devicescanpro/">DeviceScan Pro</a><a href="/apps/yadawana/">Yadawana</a><a href="/apps/myrides/">MyRides</a><a href="/apps/lmarsys/">LmarSys</a></div></div></div><div class="nav-dd"><a class="nav-dd-btn" href="/tools/" aria-current="page">Tools</a><div class="dd"><div class="dd-panel"><a class="dd-all" href="/tools/">All tools</a><a href="/tools/device-testers/">Device testers</a><a href="/tools/converters/">Converters</a><a href="/tools/calculators/">Calculators</a><a href="/tools/utilities/">Utilities</a></div></div></div><a href="/guides/">Guides</a><a href="/about/">About</a><a href="https://waleedkhan.agency/">Agency ↗</a></nav><a class="button" href="/support/">Support</a><details class="menu"><summary>Menu</summary><nav aria-label="Mobile"><details class="nav-dd-m"><summary>Apps</summary><div class="dd-panel-m"><a class="dd-all" href="/apps/">All apps</a><a href="/apps/istiqamah/">Istiqamah</a><a href="/apps/status-saver/">Status Saver</a><a href="/apps/waraq-scanner/">Waraq Scanner</a><a href="/apps/devicescanpro/">DeviceScan Pro</a><a href="/apps/yadawana/">Yadawana</a><a href="/apps/myrides/">MyRides</a><a href="/apps/lmarsys/">LmarSys</a></div></details><details class="nav-dd-m"><summary>Tools</summary><div class="dd-panel-m"><a class="dd-all" href="/tools/">All tools</a><a href="/tools/device-testers/">Device testers</a><a href="/tools/converters/">Converters</a><a href="/tools/calculators/">Calculators</a><a href="/tools/utilities/">Utilities</a></div></details><a href="/guides/">Guides.</a><a href="/about/">About.</a><a href="/support/">Support.</a><a href="https://waleedkhan.agency/">Agency ↗</a></nav></details></div></header>
+  <div class="orb orb-1" aria-hidden="true"></div>
+  <div class="orb orb-2" aria-hidden="true"></div>
+  <div class="orb orb-3" aria-hidden="true"></div>
+
+  <div class="page"><div aria-hidden="true" style="height:5.5rem"></div>
+
+
+    <main>
+      <section class="tool glass" aria-labelledby="tool-title">
+        <h1 id="tool-title">Square Feet to Square Metres Converter<span class="dot">.</span></h1>
+        <p class="intro">Convert square feet to square metres. 1 square foot = 0.092903 square metres. Type an amount and the answer updates as you type. Use the swap button to go the other way, or pick any other unit.</p>
+
+        <form id="converter" novalidate data-category="Area and land" data-from="Square foot" data-to="Square metre (m²)" data-amount="1">
+          <div class="field">
+            <span class="flabel" id="cat-label">Choose a type of conversion</span>
+            <div class="tabs" role="tablist" aria-labelledby="cat-label" id="tabs"></div>
+            <input type="hidden" id="category" value="Length">
+          </div>
+
+          <div class="field">
+            <label for="amount">Amount</label>
+            <input type="number" id="amount" inputmode="decimal" step="any" value="1" aria-describedby="amount-hint">
+            <p class="hint" id="amount-hint">Type any amount. Decimals work too.</p>
+          </div>
+
+          <div class="swaprow swapgrid">
+            <div class="field">
+              <span class="flabel">From</span>
+              <div class="chips" id="fromChips" role="group" aria-label="From unit"></div>
+            </div>
+            <button type="button" class="swap" id="swap" aria-label="Swap from and to units">&#8646;</button>
+            <div class="field">
+              <span class="flabel">To</span>
+              <div class="chips" id="toChips" role="group" aria-label="To unit"></div>
+            </div>
+          </div>
+
+          <div class="field" id="extra" hidden></div>
+          <input type="hidden" id="from"><input type="hidden" id="to">
+        </form>
+
+        <div class="result glass" id="result" role="status" aria-live="polite">
+          <p class="label">Result</p>
+          <p class="answer" id="answer"></p>
+          <p class="formula" id="formula"></p>
+        </div>
+
+        <div class="quick glass" style="padding:1rem 1.1rem">
+          <h2 id="quick-title">Common values</h2>
+          <table class="quick-table" aria-labelledby="quick-title"><tbody id="quick"></tbody></table>
+        </div>
+      </section>
+    </main>
+
+
+    <section class="content" aria-labelledby="guide-title">
+
+      <div class="glass content-card">
+        <h2 id="guide-title">How to convert square feet to square metres</h2>
+        <p>The square foot is the most common unit of floor and plot area in Pakistan, India and the US. The square metre is the metric unit of area. One square foot is 0.092903 square metres.</p>
+        <p>To convert square feet to square metres, multiply the square feet by 0.092903. To go the other way, divide the square metres by 0.092903.</p>
+        <p>Example: 1,000 sq ft = 92.903 m².</p>
+      </div>
+
+      <div class="mbw-ad-inart"><span class="mbw-ad-label">Advertisement</span>
+        <ins class="adsbygoogle" style="display:block; text-align:center;" data-ad-layout="in-article" data-ad-format="fluid" data-ad-client="ca-pub-1356293872894760" data-ad-slot="3250639318"></ins></div>
+      <div class="glass content-card">
+        <h2>Square Feet to Square Metres chart</h2>
+        <table class="quick-table"><tbody><tr><td>1 sq ft</td><td>0.0929 m²</td></tr><tr><td>10 sq ft</td><td>0.929 m²</td></tr><tr><td>50 sq ft</td><td>4.6452 m²</td></tr><tr><td>100 sq ft</td><td>9.2903 m²</td></tr><tr><td>250 sq ft</td><td>23.2258 m²</td></tr><tr><td>500 sq ft</td><td>46.4515 m²</td></tr><tr><td>1,000 sq ft</td><td>92.903 m²</td></tr><tr><td>5,000 sq ft</td><td>464.5152 m²</td></tr></tbody></table>
+        <details class="faq fullchart"><summary>Show full chart (1 to 100 sq ft)</summary><div style="max-height:360px;overflow:auto;font-size:.9rem"><table class="quick-table"><tbody><tr><td>1 sq ft</td><td>0.093 m²</td><td>2 sq ft</td><td>0.186 m²</td><td>3 sq ft</td><td>0.279 m²</td></tr><tr><td>4 sq ft</td><td>0.372 m²</td><td>5 sq ft</td><td>0.465 m²</td><td>6 sq ft</td><td>0.557 m²</td></tr><tr><td>7 sq ft</td><td>0.650 m²</td><td>8 sq ft</td><td>0.743 m²</td><td>9 sq ft</td><td>0.836 m²</td></tr><tr><td>10 sq ft</td><td>0.929 m²</td><td>11 sq ft</td><td>1.02 m²</td><td>12 sq ft</td><td>1.11 m²</td></tr><tr><td>13 sq ft</td><td>1.21 m²</td><td>14 sq ft</td><td>1.30 m²</td><td>15 sq ft</td><td>1.39 m²</td></tr><tr><td>16 sq ft</td><td>1.49 m²</td><td>17 sq ft</td><td>1.58 m²</td><td>18 sq ft</td><td>1.67 m²</td></tr><tr><td>19 sq ft</td><td>1.77 m²</td><td>20 sq ft</td><td>1.86 m²</td><td>21 sq ft</td><td>1.95 m²</td></tr><tr><td>22 sq ft</td><td>2.04 m²</td><td>23 sq ft</td><td>2.14 m²</td><td>24 sq ft</td><td>2.23 m²</td></tr><tr><td>25 sq ft</td><td>2.32 m²</td><td>26 sq ft</td><td>2.42 m²</td><td>27 sq ft</td><td>2.51 m²</td></tr><tr><td>28 sq ft</td><td>2.60 m²</td><td>29 sq ft</td><td>2.69 m²</td><td>30 sq ft</td><td>2.79 m²</td></tr><tr><td>31 sq ft</td><td>2.88 m²</td><td>32 sq ft</td><td>2.97 m²</td><td>33 sq ft</td><td>3.07 m²</td></tr><tr><td>34 sq ft</td><td>3.16 m²</td><td>35 sq ft</td><td>3.25 m²</td><td>36 sq ft</td><td>3.34 m²</td></tr><tr><td>37 sq ft</td><td>3.44 m²</td><td>38 sq ft</td><td>3.53 m²</td><td>39 sq ft</td><td>3.62 m²</td></tr><tr><td>40 sq ft</td><td>3.72 m²</td><td>41 sq ft</td><td>3.81 m²</td><td>42 sq ft</td><td>3.90 m²</td></tr><tr><td>43 sq ft</td><td>3.99 m²</td><td>44 sq ft</td><td>4.09 m²</td><td>45 sq ft</td><td>4.18 m²</td></tr><tr><td>46 sq ft</td><td>4.27 m²</td><td>47 sq ft</td><td>4.37 m²</td><td>48 sq ft</td><td>4.46 m²</td></tr><tr><td>49 sq ft</td><td>4.55 m²</td><td>50 sq ft</td><td>4.65 m²</td><td>51 sq ft</td><td>4.74 m²</td></tr><tr><td>52 sq ft</td><td>4.83 m²</td><td>53 sq ft</td><td>4.92 m²</td><td>54 sq ft</td><td>5.02 m²</td></tr><tr><td>55 sq ft</td><td>5.11 m²</td><td>56 sq ft</td><td>5.20 m²</td><td>57 sq ft</td><td>5.30 m²</td></tr><tr><td>58 sq ft</td><td>5.39 m²</td><td>59 sq ft</td><td>5.48 m²</td><td>60 sq ft</td><td>5.57 m²</td></tr><tr><td>61 sq ft</td><td>5.67 m²</td><td>62 sq ft</td><td>5.76 m²</td><td>63 sq ft</td><td>5.85 m²</td></tr><tr><td>64 sq ft</td><td>5.95 m²</td><td>65 sq ft</td><td>6.04 m²</td><td>66 sq ft</td><td>6.13 m²</td></tr><tr><td>67 sq ft</td><td>6.22 m²</td><td>68 sq ft</td><td>6.32 m²</td><td>69 sq ft</td><td>6.41 m²</td></tr><tr><td>70 sq ft</td><td>6.50 m²</td><td>71 sq ft</td><td>6.60 m²</td><td>72 sq ft</td><td>6.69 m²</td></tr><tr><td>73 sq ft</td><td>6.78 m²</td><td>74 sq ft</td><td>6.87 m²</td><td>75 sq ft</td><td>6.97 m²</td></tr><tr><td>76 sq ft</td><td>7.06 m²</td><td>77 sq ft</td><td>7.15 m²</td><td>78 sq ft</td><td>7.25 m²</td></tr><tr><td>79 sq ft</td><td>7.34 m²</td><td>80 sq ft</td><td>7.43 m²</td><td>81 sq ft</td><td>7.53 m²</td></tr><tr><td>82 sq ft</td><td>7.62 m²</td><td>83 sq ft</td><td>7.71 m²</td><td>84 sq ft</td><td>7.80 m²</td></tr><tr><td>85 sq ft</td><td>7.90 m²</td><td>86 sq ft</td><td>7.99 m²</td><td>87 sq ft</td><td>8.08 m²</td></tr><tr><td>88 sq ft</td><td>8.18 m²</td><td>89 sq ft</td><td>8.27 m²</td><td>90 sq ft</td><td>8.36 m²</td></tr><tr><td>91 sq ft</td><td>8.45 m²</td><td>92 sq ft</td><td>8.55 m²</td><td>93 sq ft</td><td>8.64 m²</td></tr><tr><td>94 sq ft</td><td>8.73 m²</td><td>95 sq ft</td><td>8.83 m²</td><td>96 sq ft</td><td>8.92 m²</td></tr><tr><td>97 sq ft</td><td>9.01 m²</td><td>98 sq ft</td><td>9.10 m²</td><td>99 sq ft</td><td>9.20 m²</td></tr><tr><td>100 sq ft</td><td>9.29 m²</td></tr></tbody></table></div></details>
+      </div>
+
+      <div class="glass content-card">
+        <h2>Square Metres to Square Feet chart</h2>
+        <table class="quick-table"><tbody><tr><td>1 m²</td><td>10.7639 sq ft</td></tr><tr><td>10 m²</td><td>107.6391 sq ft</td></tr><tr><td>50 m²</td><td>538.1955 sq ft</td></tr><tr><td>100 m²</td><td>1,076.391 sq ft</td></tr><tr><td>500 m²</td><td>5,381.9552 sq ft</td></tr><tr><td>1,000 m²</td><td>10,763.9104 sq ft</td></tr></tbody></table>
+        <details class="faq fullchart"><summary>Show full chart (1 to 100 m²)</summary><div style="max-height:360px;overflow:auto;font-size:.9rem"><table class="quick-table"><tbody><tr><td>1 m²</td><td>10.76 sq ft</td><td>2 m²</td><td>21.53 sq ft</td><td>3 m²</td><td>32.29 sq ft</td></tr><tr><td>4 m²</td><td>43.06 sq ft</td><td>5 m²</td><td>53.82 sq ft</td><td>6 m²</td><td>64.58 sq ft</td></tr><tr><td>7 m²</td><td>75.35 sq ft</td><td>8 m²</td><td>86.11 sq ft</td><td>9 m²</td><td>96.88 sq ft</td></tr><tr><td>10 m²</td><td>107.64 sq ft</td><td>11 m²</td><td>118.40 sq ft</td><td>12 m²</td><td>129.17 sq ft</td></tr><tr><td>13 m²</td><td>139.93 sq ft</td><td>14 m²</td><td>150.69 sq ft</td><td>15 m²</td><td>161.46 sq ft</td></tr><tr><td>16 m²</td><td>172.22 sq ft</td><td>17 m²</td><td>182.99 sq ft</td><td>18 m²</td><td>193.75 sq ft</td></tr><tr><td>19 m²</td><td>204.51 sq ft</td><td>20 m²</td><td>215.28 sq ft</td><td>21 m²</td><td>226.04 sq ft</td></tr><tr><td>22 m²</td><td>236.81 sq ft</td><td>23 m²</td><td>247.57 sq ft</td><td>24 m²</td><td>258.33 sq ft</td></tr><tr><td>25 m²</td><td>269.10 sq ft</td><td>26 m²</td><td>279.86 sq ft</td><td>27 m²</td><td>290.63 sq ft</td></tr><tr><td>28 m²</td><td>301.39 sq ft</td><td>29 m²</td><td>312.15 sq ft</td><td>30 m²</td><td>322.92 sq ft</td></tr><tr><td>31 m²</td><td>333.68 sq ft</td><td>32 m²</td><td>344.45 sq ft</td><td>33 m²</td><td>355.21 sq ft</td></tr><tr><td>34 m²</td><td>365.97 sq ft</td><td>35 m²</td><td>376.74 sq ft</td><td>36 m²</td><td>387.50 sq ft</td></tr><tr><td>37 m²</td><td>398.26 sq ft</td><td>38 m²</td><td>409.03 sq ft</td><td>39 m²</td><td>419.79 sq ft</td></tr><tr><td>40 m²</td><td>430.56 sq ft</td><td>41 m²</td><td>441.32 sq ft</td><td>42 m²</td><td>452.08 sq ft</td></tr><tr><td>43 m²</td><td>462.85 sq ft</td><td>44 m²</td><td>473.61 sq ft</td><td>45 m²</td><td>484.38 sq ft</td></tr><tr><td>46 m²</td><td>495.14 sq ft</td><td>47 m²</td><td>505.90 sq ft</td><td>48 m²</td><td>516.67 sq ft</td></tr><tr><td>49 m²</td><td>527.43 sq ft</td><td>50 m²</td><td>538.20 sq ft</td><td>51 m²</td><td>548.96 sq ft</td></tr><tr><td>52 m²</td><td>559.72 sq ft</td><td>53 m²</td><td>570.49 sq ft</td><td>54 m²</td><td>581.25 sq ft</td></tr><tr><td>55 m²</td><td>592.02 sq ft</td><td>56 m²</td><td>602.78 sq ft</td><td>57 m²</td><td>613.54 sq ft</td></tr><tr><td>58 m²</td><td>624.31 sq ft</td><td>59 m²</td><td>635.07 sq ft</td><td>60 m²</td><td>645.83 sq ft</td></tr><tr><td>61 m²</td><td>656.60 sq ft</td><td>62 m²</td><td>667.36 sq ft</td><td>63 m²</td><td>678.13 sq ft</td></tr><tr><td>64 m²</td><td>688.89 sq ft</td><td>65 m²</td><td>699.65 sq ft</td><td>66 m²</td><td>710.42 sq ft</td></tr><tr><td>67 m²</td><td>721.18 sq ft</td><td>68 m²</td><td>731.95 sq ft</td><td>69 m²</td><td>742.71 sq ft</td></tr><tr><td>70 m²</td><td>753.47 sq ft</td><td>71 m²</td><td>764.24 sq ft</td><td>72 m²</td><td>775.00 sq ft</td></tr><tr><td>73 m²</td><td>785.77 sq ft</td><td>74 m²</td><td>796.53 sq ft</td><td>75 m²</td><td>807.29 sq ft</td></tr><tr><td>76 m²</td><td>818.06 sq ft</td><td>77 m²</td><td>828.82 sq ft</td><td>78 m²</td><td>839.59 sq ft</td></tr><tr><td>79 m²</td><td>850.35 sq ft</td><td>80 m²</td><td>861.11 sq ft</td><td>81 m²</td><td>871.88 sq ft</td></tr><tr><td>82 m²</td><td>882.64 sq ft</td><td>83 m²</td><td>893.40 sq ft</td><td>84 m²</td><td>904.17 sq ft</td></tr><tr><td>85 m²</td><td>914.93 sq ft</td><td>86 m²</td><td>925.70 sq ft</td><td>87 m²</td><td>936.46 sq ft</td></tr><tr><td>88 m²</td><td>947.22 sq ft</td><td>89 m²</td><td>957.99 sq ft</td><td>90 m²</td><td>968.75 sq ft</td></tr><tr><td>91 m²</td><td>979.52 sq ft</td><td>92 m²</td><td>990.28 sq ft</td><td>93 m²</td><td>1001.04 sq ft</td></tr><tr><td>94 m²</td><td>1011.81 sq ft</td><td>95 m²</td><td>1022.57 sq ft</td><td>96 m²</td><td>1033.34 sq ft</td></tr><tr><td>97 m²</td><td>1044.10 sq ft</td><td>98 m²</td><td>1054.86 sq ft</td><td>99 m²</td><td>1065.63 sq ft</td></tr><tr><td>100 m²</td><td>1076.39 sq ft</td></tr></tbody></table></div></details>
+      </div>
+
+      <div class="glass content-card">
+        <h2>Common questions</h2>
+        <details class="faq"><summary>How many square metres are in 1 square foot?</summary><p>1 square foot is 0.092903 square metres.</p></details>
+<details class="faq"><summary>How many square feet are in 1 square metre?</summary><p>1 square metre is 10.7639 square feet.</p></details>
+<details class="faq"><summary>How do I convert square feet to square metres?</summary><p>Multiply the square feet by 0.092903. For example 1,000 sq ft = 92.903 m².</p></details>
+
+      </div>
+
+      <div class="glass content-card">
+        <h2>More conversions</h2>
+        <div class="tabs toolLinks">
+          <a class="tab" href="/tools/converters/universal-converter/marla-to-square-feet/">Marla to Square Feet</a>
+          <a class="tab" href="/tools/converters/universal-converter/kanal-to-marla/">Kanal to Marla</a>
+          <a class="tab" href="/tools/converters/universal-converter/kanal-to-square-feet/">Kanal to Square Feet</a>
+          <a class="tab" href="/tools/converters/universal-converter/gaz-to-square-feet/">Gaz to Square Feet</a>
+          <a class="tab" href="/tools/converters/universal-converter/acre-to-kanal/">Acre to Kanal</a>
+          <a class="tab" href="/tools/converters/universal-converter/acre-to-square-feet/">Acre to Square Feet</a>
+          <a class="tab" href="/tools/converters/universal-converter/marla-to-square-meters/">Marla to Square Metres</a>
+          <a class="tab" href="/tools/converters/universal-converter/acres-to-hectares/">Acres to Hectares</a>
+          <a class="tab" href="/tools/converters/universal-converter/square-meters-to-square-feet/">Square Metres to Square Feet</a>
+          <a class="tab" href="/tools/converters/universal-converter/square-feet-to-marla/">Square Feet to Marla</a>
+          <a class="tab" href="/tools/converters/universal-converter/marla-to-kanal/">Marla to Kanal</a>
+          <a class="tab" href="/tools/converters/universal-converter/kanal-to-square-meters/">Kanal to Square Metres</a>
+          <a class="tab" href="/tools/converters/universal-converter/acre-to-marla/">Acre to Marla</a>
+          <a class="tab" href="/tools/converters/universal-converter/">All unit conversions</a>
+          <a class="tab" href="/tools/converters/">All converters</a>
+        </div>
+      </div>
+    </section>
+
+  <div class="mbw-ad-bottom" aria-label="Advertisement"><span class="mbw-ad-label">Advertisement</span>
+    <ins class="adsbygoogle" style="display:block" data-ad-format="autorelaxed" data-ad-client="ca-pub-1356293872894760" data-ad-slot="5587147711"></ins></div>
+    <footer class="site glass">
+      <nav aria-label="Footer">
+        <a href="/privacy-policy/">Privacy Policy</a>
+        <a href="/about/">About Us</a>
+        <a href="/support/">Support</a>
+        <a href="mailto:support@madebywaleed.com">Contact</a>
+      </nav>
+      <p>&copy; 2026 MadeByWaleed, a brand of MBW Technologies (SMC-Private) Limited (CUIN 0366589). Free tool by MadeByWaleed.</p>
+    </footer>
+  </div>
+  <script src="/tools/converters/universal-converter/converter.js"></script>
+<script src="/script.js"></script>
+</body>
+</html>

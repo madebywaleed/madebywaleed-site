@@ -20,6 +20,7 @@ U = {
  'Ounce (oz)':('ounce','ounces','oz','The ounce is a unit of weight used in the US and the UK for small amounts, such as food and jewellery.'),
  'Gram (g)':('gram','grams','g','The gram is a metric unit of weight, one thousandth of a kilogram.'),
  'Stone (st)':('stone','stone','st','The stone is a British unit of body weight equal to 14 pounds.'),
+ 'Pound (lb)':('pound','pounds','lb','The pound is a unit of weight used in the US and the UK. One pound is 0.4536 kilograms.'),
  'Kilogram (kg)':('kilogram','kilograms','kg','The kilogram is the base unit of weight in the metric system.'),
  'Tonne (t)':('ton (metric tonne)','tons','t','A metric ton (tonne) is 1,000 kilograms.'),
  'Tola':('tola','tola','tola','The tola is a traditional unit of weight in Pakistan, India and Bangladesh, used mostly for gold and silver.'),
@@ -93,6 +94,19 @@ ROWS = [
  ('us-gallons-to-uk-gallons','US Gallons to UK Gallons','Volume and liquids','US gallon','UK gallon','volume',[1,2,5,10,15,20,50,100],[1,2,5,10,20,50],(10,),None),
  ('uk-pints-to-ml','UK Pints to ml','Volume and liquids','UK pint','Millilitre (ml)','volume',[0.5,1,2,4,6,8,10],[250,500,568,1000,2000],(1,),("How many ml is a US pint?","A US pint is 473.18 ml. The UK pint on this page is 568.26 ml.")),
  ('metric-cups-to-ml','Metric Cups to ml','Volume and liquids','Metric cup','Millilitre (ml)','volume',[0.25,0.33,0.5,0.75,1,2,3,4],[125,250,500,750,1000],(1,),("Is a metric cup the same as a US cup?","No. A metric cup is 250 ml. A US cup is 236.59 ml. Recipes from the UK, Australia and New Zealand use the metric cup.")),
+ ('seer-to-pounds','Seer to Pounds','Weight and mass','Seer (South Asia)','Pound (lb)','weight',[0.5,1,2,5,10,20,40,100],[1,2,5,10,20,50,100],(5,),("How many pounds is a maund?","1 maund is 40 seers, which is about 82.29 pounds (37.32 kg).")),
+ ('maund-to-pounds','Maund to Pounds','Weight and mass','Maund (South Asia)','Pound (lb)','weight',[0.5,1,2,5,10,20,50,100],[50,100,200,500,1000],(5,),("How many pounds is half a maund?","Half a maund is 20 seers, which is about 41.15 pounds (18.66 kg).")),
+ ('kg-to-seer','Kg to Seer','Weight and mass','Kilogram (kg)','Seer (South Asia)','weight',[1,2,5,10,20,50,100,500],[1,2,5,10,20,40],(10,),None),
+ ('kg-to-maund','Kg to Maund','Weight and mass','Kilogram (kg)','Maund (South Asia)','weight',[10,25,50,100,250,500,1000],[1,2,5,10,25,50],(100,),("How many maunds are in a tonne?","1 tonne is 1,000 kilograms, which is about 26.79 maunds.")),
+ ('kg-to-tola','Kg to Tola','Weight and mass','Kilogram (kg)','Tola','weight',[0.1,0.25,0.5,1,2,5,10],[1,5,10,20,50,100],(1,),("How many tola is 100 grams?","100 grams is about 8.57 tola.")),
+ ('grams-to-tola','Grams to Tola','Weight and mass','Gram (g)','Tola','weight',[5,10,20,50,100,250,500,1000],[0.5,1,2,5,10,20,50],(100,),None),
+ ('tola-to-kg','Tola to Kg','Weight and mass','Tola','Kilogram (kg)','weight',[1,2,5,10,20,50,100,500],[0.1,0.25,0.5,1,2,5],(10,),("How many kg is 100 tola?","100 tola is about 1.1664 kilograms.")),
+ ('seer-to-grams','Seer to Grams','Weight and mass','Seer (South Asia)','Gram (g)','weight',[0.25,0.5,1,2,5,10,20,40],[100,250,500,1000,2000,5000],(2,),("How many grams is half a seer?","Half a seer is about 466.5 grams.")),
+ ('square-feet-to-marla','Square Feet to Marla','Area and land','Square foot','Marla','land',[100,250,500,1000,1361,2723,5445,10890],[1,3,5,7,10,20],(2723,),("How many square feet is 1 marla?","On this page 1 marla is 272.25 square feet, the Pakistani standard where 20 marla make a kanal. Local marla sizes can differ, so confirm with your dealer or land office.")),
+ ('marla-to-kanal','Marla to Kanal','Area and land','Marla','Kanal','land',[1,2,5,10,20,40,60,100],[1,2,3,4,5],(10,),("How many marla make a kanal?","20 marla make 1 kanal.")),
+ ('kanal-to-square-meters','Kanal to Square Metres','Area and land','Kanal','Square metre (m²)','land',[0.5,1,2,4,5,8,10,20],[500,1000,2000,5000,10000],(1,),("How many square metres is 1 kanal?","1 kanal is about 505.86 square metres (5,445 square feet).")),
+ ('square-feet-to-square-meters','Square Feet to Square Metres','Area and land','Square foot','Square metre (m²)','land',[1,10,50,100,250,500,1000,5000],[1,10,50,100,500,1000],(1000,),None),
+ ('acre-to-marla','Acre to Marla','Area and land','Acre','Marla','land',[0.25,0.5,1,2,4,5,10,50],[8,16,40,80,160,320],(1,),("How many kanal is an acre?","1 acre is 8 kanal, which is 160 marla, using 272.25 square feet per marla.")),
 ]
 GROUPS_NEW = {'volume':'Volume','speed':'Speed','time':'Time'}
 

@@ -1,0 +1,23 @@
+# MadeByWaleed
+
+> MadeByWaleed is a brand of MBW Technologies (SMC-Private) Limited, Pakistan. It publishes free browser tools (unit converters, calculators, device testers, utilities) and Android apps. Tools run in the browser, need no sign-up, and the converters use exact published conversion factors.
+
+## Unit converters
+- [Universal converter](https://madebywaleed.com/tools/converters/universal-converter/): weight, length, volume, area, temperature, speed and time, plus Pakistan and India units (tola, seer, maund, marla, kanal, gaz). Each pair has its own page with a chart, formula and FAQ.
+- [Tola to grams](https://madebywaleed.com/tools/converters/universal-converter/tola-to-grams/): 1 tola = 11.6638 g
+- [Seer to kg](https://madebywaleed.com/tools/converters/universal-converter/seer-to-kg/): 1 seer = 0.9331 kg, 1 maund = 40 seers = 37.3242 kg
+- [Marla to square feet](https://madebywaleed.com/tools/converters/universal-converter/marla-to-square-feet/): 1 marla = 272.25 sq ft, 1 kanal = 20 marla
+- [Gallons to liters](https://madebywaleed.com/tools/converters/universal-converter/gallons-to-liters/): US gallon = 3.7854 L, UK gallon = 4.5461 L
+- [Stone to kg](https://madebywaleed.com/tools/converters/universal-converter/stone-to-kg/): 1 stone = 14 lb = 6.3503 kg
+- [Cups to ml](https://madebywaleed.com/tools/converters/universal-converter/cups-to-ml/): US cup 236.6 ml, metric cup 250 ml, UK cup 284.1 ml
+- [Document converter](https://madebywaleed.com/tools/converters/document-converter/)
+
+## Other tools
+- [Tools hub](https://madebywaleed.com/tools/)
+- [Apps](https://madebywaleed.com/apps/)
+- [Guides](https://madebywaleed.com/guides/)
+
+## About
+- [About](https://madebywaleed.com/about/)
+- [Support](https://madebywaleed.com/support/): support@madebywaleed.com
+- [Privacy policy](https://madebywaleed.com/privacy-policy/)

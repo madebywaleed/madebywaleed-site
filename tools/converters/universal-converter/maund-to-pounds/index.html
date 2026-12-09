@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-W3B9LHSJ');</script>
+<!-- End Google Tag Manager -->
+
+    <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maund to Pounds Converter + Chart | MadeByWaleed</title>
+  <meta name="description" content="Convert maund to pounds instantly. 1 maund is 82.2858 pounds. Free, no sign-up, works in your browser.">
+  <meta name="theme-color" content="#0A0A0A">
+  <meta property="og:title" content="Maund to Pounds Converter + Chart | MadeByWaleed">
+  <meta property="og:description" content="Convert maund to pounds instantly. 1 maund is 82.2858 pounds. Free, no sign-up, works in your browser.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://madebywaleed.com/tools/converters/universal-converter/maund-to-pounds/">
+  <link rel="canonical" href="https://madebywaleed.com/tools/converters/universal-converter/maund-to-pounds/">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/dev.css">
+  <style>
+    :root {
+      --base: #F7F8FD;
+      --glass: #ffffff;
+      --glass-line: #E3E6EE;
+      --text: #0A0A0A;
+      --muted: #5A6A85;
+      --violet: #0A0A0A;
+      --cyan: #0A0A0A;
+      --amber: #5A6A85;
+      --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+      --body: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--base);
+      color: var(--text);
+      font-family: var(--body);
+      font-size: 1rem;
+      line-height: 1.6;
+      position: relative;
+      overflow-x: hidden;
+    }
+    /* Site design: no coloured orbs */
+    .orb { display: none !important; }
+    /* Blurred colour orbs behind everything */
+    .orb { position: fixed; border-radius: 50%; filter: blur(90px); opacity: 0.55; z-index: 0; pointer-events: none; animation: drift 22s ease-in-out infinite alternate; }
+    .orb-1 { width: 42rem; height: 42rem; background: var(--violet); top: -12rem; left: -10rem; }
+    .orb-2 { width: 36rem; height: 36rem; background: var(--cyan); top: 30%; right: -12rem; animation-duration: 28s; }
+    .orb-3 { width: 30rem; height: 30rem; background: var(--amber); bottom: -10rem; left: 20%; opacity: 0.35; animation-duration: 24s; }
+    @keyframes drift { from { transform: translate(0,0) scale(1); } to { transform: translate(40px,-30px) scale(1.08); } }
+
+    .page { position: relative; z-index: 1; max-width: 46rem; margin: 0 auto; padding: 1.25rem 1.1rem 3rem; }
+
+    /* Frosted glass */
+    .glass {
+      background: var(--glass);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-line);
+      border-radius: 20px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    }
+
+    /* Top bar */
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.7rem 1rem; margin-bottom: 1.25rem; }
+    .topbar a { color: var(--text); text-decoration: none; font-family: var(--mono); font-size: 0.85rem; }
+    .topbar nav { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .topbar nav a:hover { color: var(--cyan); }
+    .brand { font-family: var(--display) !important; font-weight: 700; font-size: 0.95rem !important; }
+
+    /* Ad slots: spaced clear of buttons so nothing overlaps or invites accidental clicks */
+    .ad-slot { margin: 1.5rem 0; min-height: 100px; display: flex; align-items: center; justify-content: center; }
+    .ad-label { display: block; text-align: center; font-family: var(--mono); font-size: 0.7rem; color: var(--muted); margin-bottom: 0.4rem; letter-spacing: 0.04em; }
+    .ad-slot ins { display: block; width: 100%; }
+
+    /* Tool card */
+    .tool { padding: 1.6rem 1.4rem 1.7rem; }
+    h1 { font-family: var(--display); font-weight: 700; font-size: clamp(2.2rem, 7vw, 3.2rem); line-height: 0.98; letter-spacing: -0.045em; margin: 0 0 0.6rem; }
+    h1 .dot { color: var(--cyan); }
+    .intro { color: var(--muted); margin: 0 0 1.6rem; font-size: 1rem; }
+
+    label { display: block; font-family: var(--mono); font-size: 0.78rem; color: var(--muted); letter-spacing: 0.02em; margin-bottom: 0.45rem; }
+    .field { margin-bottom: 1.25rem; }
+    .row { display: flex; gap: 0.5rem; align-items: stretch; }
+    input[type="text"], input[type="number"], input[type="password"], select { background: #ffffff !important; color: var(--text) !important; border: 1px solid var(--glass-line) !important;
+      width: 100%;
+      background: rgba(15,23,42,0.6);
+      color: var(--text);
+      border: 1px solid var(--glass-line);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      font: inherit;
+      font-size: 1rem;
+    }
+    input:focus { outline: 2px solid var(--cyan); outline-offset: 2px; border-color: transparent; }
+    .toggle {
+      flex: 0 0 auto;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--glass-line);
+      border-radius: 12px;
+      padding: 0 0.9rem;
+      font: inherit;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .toggle:hover { color: var(--text); }
+    .hint { font-size: 0.82rem; color: var(--muted); margin: 0.45rem 0 0; }
+
+    /* Glowing accent button, with space around it */
+    .convert {
+      display: block;
+      width: 100%;
+      margin: 1.6rem 0 0;
+      padding: 1rem 1.2rem;
+      border: 0;
+      border-radius: 14px;
+      cursor: pointer;
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: #fff;
+      background: linear-gradient(135deg, var(--violet), var(--cyan));
+      box-shadow: 0 0 22px rgba(124,58,237,0.55), 0 0 40px rgba(6,182,212,0.25);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s;
+    }
+    .convert:hover { transform: translateY(-1px); box-shadow: 0 0 30px rgba(124,58,237,0.75), 0 0 52px rgba(6,182,212,0.35); }
+    .convert:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+    .convert:disabled { opacity: 0.6; cursor: wait; transform: none; }
+
+    /* Output panel */
+    .output { margin-top: 1.6rem; padding: 1.2rem 1.25rem; min-height: 4.5rem; }
+    .output .label { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); margin: 0 0 0.4rem; }
+    .output .answer { font-family: var(--display); font-size: clamp(1.25rem, 4vw, 1.6rem); font-weight: 600; line-height: 1.25; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .output .note { color: var(--muted); font-size: 0.92rem; margin: 0.7rem 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .output.error { border-color: rgba(248,113,113,0.6); }
+    .output.error .answer { color: #D13A47; font-size: 1.05rem; font-weight: 500; font-family: var(--body); }
+    .placeholder { color: var(--muted); font-size: 0.95rem; margin: 0; }
+
+    /* Content section */
+    .content { margin-top: 2.5rem; }
+    .glass.content-card { padding: 1.6rem 1.4rem; margin-bottom: 1.25rem; }
+    .content h2 { font-family: var(--display); font-size: clamp(1.5rem, 4vw, 1.9rem); letter-spacing: -0.03em; margin: 0 0 0.8rem; }
+    .content h3 { font-family: var(--display); font-size: 1.15rem; margin: 1.4rem 0 0.5rem; }
+    .content li::marker { color: var(--muted); }
+    .content p, .content li { color: #0A0A0A; font-size: 1.02rem; line-height: 1.65; }
+    .content ol, .content ul { padding-left: 1.25rem; margin: 0.4rem 0 0; display: grid; gap: 0.4rem; }
+    .content a { color: var(--text); text-decoration: underline; text-underline-offset: 2px; }
+    .content a.tab { text-decoration: none; }
+
+    /* FAQ accordion */
+    details.faq { border-top: 1px solid var(--glass-line); padding: 0.9rem 0; }
+    details.faq:last-child { border-bottom: 1px solid var(--glass-line); }
+    details.faq summary { cursor: pointer; font-family: var(--display); font-weight: 600; font-size: 1.05rem; list-style: none; display: flex; justify-content: space-between; gap: 1rem; align-items: center; }
+    details.faq summary::-webkit-details-marker { display: none; }
+    details.faq summary::after { content: "+"; font-family: var(--mono); color: var(--text); font-size: 1.2rem; }
+    details.faq[open] summary::after { content: "–"; }
+    details.faq p { margin: 0.6rem 0 0; }
+
+    footer.site { margin-top: 2rem; padding: 1.4rem 1.2rem; text-align: center; font-size: 0.9rem; color: var(--muted); }
+    footer.site nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.4rem 1.2rem; margin-bottom: 0.9rem; }
+    footer.site a { color: var(--text); text-decoration: none; font-family: var(--mono); font-size: 0.85rem; }
+    footer.site a:hover { color: var(--cyan); text-decoration: underline; }
+    footer.site p { margin: 0; }
+
+    @media (max-width: 480px) {
+      .row { flex-direction: column; }
+      .toggle { padding: 0.7rem; }
+      .tool { padding: 1.3rem 1.05rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { .orb { animation: none; } .convert { transition: none; } }
+  
+    /* Conversion type tabs: every type visible at once */
+    .flabel { display: block; font-family: var(--mono); font-size: 0.78rem; color: var(--muted); letter-spacing: 0.02em; margin-bottom: 0.6rem; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .tab {
+      font: inherit; font-size: 0.88rem; font-weight: 600;
+      color: var(--text); background: #fff;
+      border: 1px solid var(--glass-line); border-radius: 999px;
+      padding: 0.5rem 0.95rem; cursor: pointer; line-height: 1.2;
+      transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+    .tab:hover { border-color: #0A0A0A; background: #EEF1FA; }
+    .tab[aria-selected="true"] {
+      background: linear-gradient(135deg, var(--violet), var(--cyan));
+      border-color: transparent; color: #fff;
+      box-shadow: none;
+    }
+    .tab:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .chip {
+      font: inherit; font-size: 0.85rem; font-weight: 600; color: var(--text);
+      background: #fff; border: 1px solid var(--glass-line);
+      border-radius: 10px; padding: 0.45rem 0.7rem; cursor: pointer; line-height: 1.2;
+    }
+    .chip:hover { border-color: #0A0A0A; background: #EEF1FA; }
+    .chip[aria-pressed="true"] { background: linear-gradient(135deg, var(--violet), var(--cyan)); border-color: transparent; color: #fff; box-shadow: none; }
+    .chip:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+    .flabel + .chips, .flabel + .tabs { margin-top: 0; }
+    .toolLinks { margin-top: 0.8rem; }
+    .toolLinks a { text-decoration: none; }
+    .tabs-note { font-size: 0.82rem; color: var(--muted); margin: 0.6rem 0 0; }
+
+    /* Converter controls */
+    select { appearance: none; -webkit-appearance: none; cursor: pointer; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 18px) 55%, calc(100% - 13px) 55%; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; padding-right: 2.2rem; }
+    select option { background: #ffffff; color: var(--text); }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .swap { align-self: end; width: 3rem; height: 3rem; border-radius: 12px; border: 1px solid var(--glass-line); background: transparent; color: var(--text); font-size: 1.2rem; cursor: pointer; flex: 0 0 auto; }
+    .swap:hover { color: var(--cyan); }
+    .swaprow { display: flex; gap: 0.6rem; align-items: flex-end; }
+    .swaprow > div { flex: 1; min-width: 0; }
+    .result { margin-top: 1.4rem; padding: 1.2rem 1.25rem; }
+    .result .label { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); margin: 0 0 0.4rem; }
+    .result .answer { font-family: var(--display); font-size: clamp(1.5rem, 5vw, 2.1rem); font-weight: 700; line-height: 1.15; margin: 0; overflow-wrap: anywhere; }
+    .result .formula { color: var(--muted); font-size: 0.92rem; margin: 0.6rem 0 0; overflow-wrap: anywhere; }
+    .result.error .answer { color: #D13A47; font-size: 1.05rem; font-weight: 500; font-family: var(--body); }
+    .quick { margin-top: 1.1rem; }
+    .quick h2 { font-family: var(--mono); font-size: 0.75rem; font-weight: 500; color: var(--muted); letter-spacing: 0.02em; margin: 0 0 0.5rem; }
+    table.quick-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+    table.quick-table td { padding: 0.45rem 0.2rem; border-top: 1px solid var(--glass-line); overflow-wrap: anywhere; }
+    table.quick-table td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+    .hint { font-size: 0.82rem; color: var(--muted); margin: 0.45rem 0 0; }
+    @media (max-width: 480px) { .grid2 { grid-template-columns: 1fr; } }
+
+    /* Two-column tool: type list on the left, converter on the right */
+    @media (min-width: 860px) {
+      .page { max-width: calc(1232px + 2.2rem); }
+      .tool { display: grid; grid-template-columns: 15rem minmax(0, 1fr); grid-template-rows: repeat(7, auto) 1fr; column-gap: 1.75rem; align-content: start; }
+      .tool > h1, .tool > .intro { grid-column: 1 / -1; }
+      #converter { display: contents; }
+      #converter > .field:first-child { grid-column: 1; grid-row: 3 / span 6; align-self: start; padding-right: 1.5rem; border-right: 1px solid var(--glass-line); }
+      #converter > :not(:first-child), .tool > .result, .tool > .quick { grid-column: 2; }
+      #tabs { flex-direction: column; flex-wrap: nowrap; gap: 0.35rem; }
+      #tabs .tab { width: 100%; text-align: left; border-radius: 10px; }
+    }
+</style>
+<link rel="stylesheet" href="/header.css"><style>.site-header{font-family:"Instrument Sans",system-ui,sans-serif;font-size:17px;line-height:1.5}.site-header .nav > a,.site-header .nav-dd-btn{font-size:.82rem}</style>
+  <meta name="google-adsense-account" content="ca-pub-1356293872894760">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1356293872894760"
+     crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="/ads.css">
+  <script defer src="/ads.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Maund to Pounds Converter", "url": "https://madebywaleed.com/tools/converters/universal-converter/maund-to-pounds/", "description": "Convert maund to pounds instantly. 1 maund is 82.2858 pounds. Free, no sign-up, works in your browser.", "isPartOf": {"@type": "WebSite", "name": "MadeByWaleed", "url": "https://madebywaleed.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Converters", "item": "https://madebywaleed.com/tools/converters/"}, {"@type": "ListItem", "position": 2, "name": "Universal Converter", "item": "https://madebywaleed.com/tools/converters/universal-converter/"}, {"@type": "ListItem", "position": 3, "name": "Maund to Pounds", "item": "https://madebywaleed.com/tools/converters/universal-converter/maund-to-pounds/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many pounds are in 1 maund?", "acceptedAnswer": {"@type": "Answer", "text": "1 maund is 82.2858 pounds."}}, {"@type": "Question", "name": "How many maunds are in 1 pound?", "acceptedAnswer": {"@type": "Answer", "text": "1 pound is 0.0121528 maunds."}}, {"@type": "Question", "name": "How do I convert maunds to pounds?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply the maunds by 82.2858. For example 5 maund = 411.4289 lb."}}, {"@type": "Question", "name": "How many pounds is half a maund?", "acceptedAnswer": {"@type": "Answer", "text": "Half a maund is 20 seers, which is about 41.15 pounds (18.66 kg)."}}]}]}</script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W3B9LHSJ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+
+  <header class="site-header"><div class="wrap"><span class="brand"><a class="brand-mark" href="/" tabindex="-1" aria-hidden="true"></a><a class="wordmark" href="/">MadeByWaleed</a></span><nav class="nav" aria-label="Main"><div class="nav-dd"><a class="nav-dd-btn" href="/apps/">Apps</a><div class="dd"><div class="dd-panel"><a class="dd-all" href="/apps/">All apps</a><a href="/apps/istiqamah/">Istiqamah</a><a href="/apps/status-saver/">Status Saver</a><a href="/apps/waraq-scanner/">Waraq Scanner</a><a href="/apps/devicescanpro/">DeviceScan Pro</a><a href="/apps/yadawana/">Yadawana</a><a href="/apps/myrides/">MyRides</a><a href="/apps/lmarsys/">LmarSys</a></div></div></div><div class="nav-dd"><a class="nav-dd-btn" href="/tools/" aria-current="page">Tools</a><div class="dd"><div class="dd-panel"><a class="dd-all" href="/tools/">All tools</a><a href="/tools/device-testers/">Device testers</a><a href="/tools/converters/">Converters</a><a href="/tools/calculators/">Calculators</a><a href="/tools/utilities/">Utilities</a></div></div></div><a href="/guides/">Guides</a><a href="/about/">About</a><a href="https://waleedkhan.agency/">Agency ↗</a></nav><a class="button" href="/support/">Support</a><details class="menu"><summary>Menu</summary><nav aria-label="Mobile"><details class="nav-dd-m"><summary>Apps</summary><div class="dd-panel-m"><a class="dd-all" href="/apps/">All apps</a><a href="/apps/istiqamah/">Istiqamah</a><a href="/apps/status-saver/">Status Saver</a><a href="/apps/waraq-scanner/">Waraq Scanner</a><a href="/apps/devicescanpro/">DeviceScan Pro</a><a href="/apps/yadawana/">Yadawana</a><a href="/apps/myrides/">MyRides</a><a href="/apps/lmarsys/">LmarSys</a></div></details><details class="nav-dd-m"><summary>Tools</summary><div class="dd-panel-m"><a class="dd-all" href="/tools/">All tools</a><a href="/tools/device-testers/">Device testers</a><a href="/tools/converters/">Converters</a><a href="/tools/calculators/">Calculators</a><a href="/tools/utilities/">Utilities</a></div></details><a href="/guides/">Guides.</a><a href="/about/">About.</a><a href="/support/">Support.</a><a href="https://waleedkhan.agency/">Agency ↗</a></nav></details></div></header>
+  <div class="orb orb-1" aria-hidden="true"></div>
+  <div class="orb orb-2" aria-hidden="true"></div>
+  <div class="orb orb-3" aria-hidden="true"></div>
+
+  <div class="page"><div aria-hidden="true" style="height:5.5rem"></div>
+
+
+    <main>
+      <section class="tool glass" aria-labelledby="tool-title">
+        <h1 id="tool-title">Maund to Pounds Converter<span class="dot">.</span></h1>
+        <p class="intro">Convert maund to pounds. 1 maund = 82.2858 pounds. Type an amount and the answer updates as you type. Use the swap button to go the other way, or pick any other unit.</p>
+
+        <form id="converter" novalidate data-category="Weight and mass" data-from="Maund (South Asia)" data-to="Pound (lb)" data-amount="1">
+          <div class="field">
+            <span class="flabel" id="cat-label">Choose a type of conversion</span>
+            <div class="tabs" role="tablist" aria-labelledby="cat-label" id="tabs"></div>
+            <input type="hidden" id="category" value="Length">
+          </div>
+
+          <div class="field">
+            <label for="amount">Amount</label>
+            <input type="number" id="amount" inputmode="decimal" step="any" value="1" aria-describedby="amount-hint">
+            <p class="hint" id="amount-hint">Type any amount. Decimals work too.</p>
+          </div>
+
+          <div class="swaprow swapgrid">
+            <div class="field">
+              <span class="flabel">From</span>
+              <div class="chips" id="fromChips" role="group" aria-label="From unit"></div>
+            </div>
+            <button type="button" class="swap" id="swap" aria-label="Swap from and to units">&#8646;</button>
+            <div class="field">
+              <span class="flabel">To</span>
+              <div class="chips" id="toChips" role="group" aria-label="To unit"></div>
+            </div>
+          </div>
+
+          <div class="field" id="extra" hidden></div>
+          <input type="hidden" id="from"><input type="hidden" id="to">
+        </form>
+
+        <div class="result glass" id="result" role="status" aria-live="polite">
+          <p class="label">Result</p>
+          <p class="answer" id="answer"></p>
+          <p class="formula" id="formula"></p>
+        </div>
+
+        <div class="quick glass" style="padding:1rem 1.1rem">
+          <h2 id="quick-title">Common values</h2>
+          <table class="quick-table" aria-labelledby="quick-title"><tbody id="quick"></tbody></table>
+        </div>
+      </section>
+    </main>
+
+
+    <section class="content" aria-labelledby="guide-title">
+
+      <div class="glass content-card">
+        <h2 id="guide-title">How to convert maund to pounds</h2>
+        <p>The maund is a traditional South Asian unit of weight equal to 40 seers. The pound is a unit of weight used in the US and the UK. One pound is 0.4536 kilograms. One maund is 82.2858 pounds.</p>
+        <p>To convert maund to pounds, multiply the maunds by 82.2858. To go the other way, divide the pounds by 82.2858.</p>
+        <p>Example: 5 maund = 411.4289 lb.</p>
+      </div>
+
+      <div class="mbw-ad-inart"><span class="mbw-ad-label">Advertisement</span>
+        <ins class="adsbygoogle" style="display:block; text-align:center;" data-ad-layout="in-article" data-ad-format="fluid" data-ad-client="ca-pub-1356293872894760" data-ad-slot="3250639318"></ins></div>
+      <div class="glass content-card">
+        <h2>Maund to Pounds chart</h2>
+        <table class="quick-table"><tbody><tr><td>0.5 maund</td><td>41.1429 lb</td></tr><tr><td>1 maund</td><td>82.2858 lb</td></tr><tr><td>2 maund</td><td>164.5716 lb</td></tr><tr><td>5 maund</td><td>411.4289 lb</td></tr><tr><td>10 maund</td><td>822.8578 lb</td></tr><tr><td>20 maund</td><td>1,645.7155 lb</td></tr><tr><td>50 maund</td><td>4,114.2888 lb</td></tr><tr><td>100 maund</td><td>8,228.5776 lb</td></tr></tbody></table>
+        <details class="faq fullchart"><summary>Show full chart (1 to 100 maund)</summary><div style="max-height:360px;overflow:auto;font-size:.9rem"><table class="quick-table"><tbody><tr><td>1 maund</td><td>82.29 lb</td><td>2 maund</td><td>164.57 lb</td><td>3 maund</td><td>246.86 lb</td></tr><tr><td>4 maund</td><td>329.14 lb</td><td>5 maund</td><td>411.43 lb</td><td>6 maund</td><td>493.71 lb</td></tr><tr><td>7 maund</td><td>576.00 lb</td><td>8 maund</td><td>658.29 lb</td><td>9 maund</td><td>740.57 lb</td></tr><tr><td>10 maund</td><td>822.86 lb</td><td>11 maund</td><td>905.14 lb</td><td>12 maund</td><td>987.43 lb</td></tr><tr><td>13 maund</td><td>1069.72 lb</td><td>14 maund</td><td>1152.00 lb</td><td>15 maund</td><td>1234.29 lb</td></tr><tr><td>16 maund</td><td>1316.57 lb</td><td>17 maund</td><td>1398.86 lb</td><td>18 maund</td><td>1481.14 lb</td></tr><tr><td>19 maund</td><td>1563.43 lb</td><td>20 maund</td><td>1645.72 lb</td><td>21 maund</td><td>1728.00 lb</td></tr><tr><td>22 maund</td><td>1810.29 lb</td><td>23 maund</td><td>1892.57 lb</td><td>24 maund</td><td>1974.86 lb</td></tr><tr><td>25 maund</td><td>2057.14 lb</td><td>26 maund</td><td>2139.43 lb</td><td>27 maund</td><td>2221.72 lb</td></tr><tr><td>28 maund</td><td>2304.00 lb</td><td>29 maund</td><td>2386.29 lb</td><td>30 maund</td><td>2468.57 lb</td></tr><tr><td>31 maund</td><td>2550.86 lb</td><td>32 maund</td><td>2633.14 lb</td><td>33 maund</td><td>2715.43 lb</td></tr><tr><td>34 maund</td><td>2797.72 lb</td><td>35 maund</td><td>2880.00 lb</td><td>36 maund</td><td>2962.29 lb</td></tr><tr><td>37 maund</td><td>3044.57 lb</td><td>38 maund</td><td>3126.86 lb</td><td>39 maund</td><td>3209.15 lb</td></tr><tr><td>40 maund</td><td>3291.43 lb</td><td>41 maund</td><td>3373.72 lb</td><td>42 maund</td><td>3456.00 lb</td></tr><tr><td>43 maund</td><td>3538.29 lb</td><td>44 maund</td><td>3620.57 lb</td><td>45 maund</td><td>3702.86 lb</td></tr><tr><td>46 maund</td><td>3785.15 lb</td><td>47 maund</td><td>3867.43 lb</td><td>48 maund</td><td>3949.72 lb</td></tr><tr><td>49 maund</td><td>4032.00 lb</td><td>50 maund</td><td>4114.29 lb</td><td>51 maund</td><td>4196.57 lb</td></tr><tr><td>52 maund</td><td>4278.86 lb</td><td>53 maund</td><td>4361.15 lb</td><td>54 maund</td><td>4443.43 lb</td></tr><tr><td>55 maund</td><td>4525.72 lb</td><td>56 maund</td><td>4608.00 lb</td><td>57 maund</td><td>4690.29 lb</td></tr><tr><td>58 maund</td><td>4772.57 lb</td><td>59 maund</td><td>4854.86 lb</td><td>60 maund</td><td>4937.15 lb</td></tr><tr><td>61 maund</td><td>5019.43 lb</td><td>62 maund</td><td>5101.72 lb</td><td>63 maund</td><td>5184.00 lb</td></tr><tr><td>64 maund</td><td>5266.29 lb</td><td>65 maund</td><td>5348.58 lb</td><td>66 maund</td><td>5430.86 lb</td></tr><tr><td>67 maund</td><td>5513.15 lb</td><td>68 maund</td><td>5595.43 lb</td><td>69 maund</td><td>5677.72 lb</td></tr><tr><td>70 maund</td><td>5760.00 lb</td><td>71 maund</td><td>5842.29 lb</td><td>72 maund</td><td>5924.58 lb</td></tr><tr><td>73 maund</td><td>6006.86 lb</td><td>74 maund</td><td>6089.15 lb</td><td>75 maund</td><td>6171.43 lb</td></tr><tr><td>76 maund</td><td>6253.72 lb</td><td>77 maund</td><td>6336.00 lb</td><td>78 maund</td><td>6418.29 lb</td></tr><tr><td>79 maund</td><td>6500.58 lb</td><td>80 maund</td><td>6582.86 lb</td><td>81 maund</td><td>6665.15 lb</td></tr><tr><td>82 maund</td><td>6747.43 lb</td><td>83 maund</td><td>6829.72 lb</td><td>84 maund</td><td>6912.01 lb</td></tr><tr><td>85 maund</td><td>6994.29 lb</td><td>86 maund</td><td>7076.58 lb</td><td>87 maund</td><td>7158.86 lb</td></tr><tr><td>88 maund</td><td>7241.15 lb</td><td>89 maund</td><td>7323.43 lb</td><td>90 maund</td><td>7405.72 lb</td></tr><tr><td>91 maund</td><td>7488.01 lb</td><td>92 maund</td><td>7570.29 lb</td><td>93 maund</td><td>7652.58 lb</td></tr><tr><td>94 maund</td><td>7734.86 lb</td><td>95 maund</td><td>7817.15 lb</td><td>96 maund</td><td>7899.43 lb</td></tr><tr><td>97 maund</td><td>7981.72 lb</td><td>98 maund</td><td>8064.01 lb</td><td>99 maund</td><td>8146.29 lb</td></tr><tr><td>100 maund</td><td>8228.58 lb</td></tr></tbody></table></div></details>
+      </div>
+
+      <div class="glass content-card">
+        <h2>Pounds to Maund chart</h2>
+        <table class="quick-table"><tbody><tr><td>50 lb</td><td>0.6076 maund</td></tr><tr><td>100 lb</td><td>1.2153 maund</td></tr><tr><td>200 lb</td><td>2.4306 maund</td></tr><tr><td>500 lb</td><td>6.0764 maund</td></tr><tr><td>1,000 lb</td><td>12.1528 maund</td></tr></tbody></table>
+        <details class="faq fullchart"><summary>Show full chart (1 to 100 lb)</summary><div style="max-height:360px;overflow:auto;font-size:.9rem"><table class="quick-table"><tbody><tr><td>1 lb</td><td>0.012 maund</td><td>2 lb</td><td>0.024 maund</td><td>3 lb</td><td>0.036 maund</td></tr><tr><td>4 lb</td><td>0.049 maund</td><td>5 lb</td><td>0.061 maund</td><td>6 lb</td><td>0.073 maund</td></tr><tr><td>7 lb</td><td>0.085 maund</td><td>8 lb</td><td>0.097 maund</td><td>9 lb</td><td>0.109 maund</td></tr><tr><td>10 lb</td><td>0.122 maund</td><td>11 lb</td><td>0.134 maund</td><td>12 lb</td><td>0.146 maund</td></tr><tr><td>13 lb</td><td>0.158 maund</td><td>14 lb</td><td>0.170 maund</td><td>15 lb</td><td>0.182 maund</td></tr><tr><td>16 lb</td><td>0.194 maund</td><td>17 lb</td><td>0.207 maund</td><td>18 lb</td><td>0.219 maund</td></tr><tr><td>19 lb</td><td>0.231 maund</td><td>20 lb</td><td>0.243 maund</td><td>21 lb</td><td>0.255 maund</td></tr><tr><td>22 lb</td><td>0.267 maund</td><td>23 lb</td><td>0.280 maund</td><td>24 lb</td><td>0.292 maund</td></tr><tr><td>25 lb</td><td>0.304 maund</td><td>26 lb</td><td>0.316 maund</td><td>27 lb</td><td>0.328 maund</td></tr><tr><td>28 lb</td><td>0.340 maund</td><td>29 lb</td><td>0.352 maund</td><td>30 lb</td><td>0.365 maund</td></tr><tr><td>31 lb</td><td>0.377 maund</td><td>32 lb</td><td>0.389 maund</td><td>33 lb</td><td>0.401 maund</td></tr><tr><td>34 lb</td><td>0.413 maund</td><td>35 lb</td><td>0.425 maund</td><td>36 lb</td><td>0.437 maund</td></tr><tr><td>37 lb</td><td>0.450 maund</td><td>38 lb</td><td>0.462 maund</td><td>39 lb</td><td>0.474 maund</td></tr><tr><td>40 lb</td><td>0.486 maund</td><td>41 lb</td><td>0.498 maund</td><td>42 lb</td><td>0.510 maund</td></tr><tr><td>43 lb</td><td>0.523 maund</td><td>44 lb</td><td>0.535 maund</td><td>45 lb</td><td>0.547 maund</td></tr><tr><td>46 lb</td><td>0.559 maund</td><td>47 lb</td><td>0.571 maund</td><td>48 lb</td><td>0.583 maund</td></tr><tr><td>49 lb</td><td>0.595 maund</td><td>50 lb</td><td>0.608 maund</td><td>51 lb</td><td>0.620 maund</td></tr><tr><td>52 lb</td><td>0.632 maund</td><td>53 lb</td><td>0.644 maund</td><td>54 lb</td><td>0.656 maund</td></tr><tr><td>55 lb</td><td>0.668 maund</td><td>56 lb</td><td>0.681 maund</td><td>57 lb</td><td>0.693 maund</td></tr><tr><td>58 lb</td><td>0.705 maund</td><td>59 lb</td><td>0.717 maund</td><td>60 lb</td><td>0.729 maund</td></tr><tr><td>61 lb</td><td>0.741 maund</td><td>62 lb</td><td>0.753 maund</td><td>63 lb</td><td>0.766 maund</td></tr><tr><td>64 lb</td><td>0.778 maund</td><td>65 lb</td><td>0.790 maund</td><td>66 lb</td><td>0.802 maund</td></tr><tr><td>67 lb</td><td>0.814 maund</td><td>68 lb</td><td>0.826 maund</td><td>69 lb</td><td>0.839 maund</td></tr><tr><td>70 lb</td><td>0.851 maund</td><td>71 lb</td><td>0.863 maund</td><td>72 lb</td><td>0.875 maund</td></tr><tr><td>73 lb</td><td>0.887 maund</td><td>74 lb</td><td>0.899 maund</td><td>75 lb</td><td>0.911 maund</td></tr><tr><td>76 lb</td><td>0.924 maund</td><td>77 lb</td><td>0.936 maund</td><td>78 lb</td><td>0.948 maund</td></tr><tr><td>79 lb</td><td>0.960 maund</td><td>80 lb</td><td>0.972 maund</td><td>81 lb</td><td>0.984 maund</td></tr><tr><td>82 lb</td><td>0.997 maund</td><td>83 lb</td><td>1.01 maund</td><td>84 lb</td><td>1.02 maund</td></tr><tr><td>85 lb</td><td>1.03 maund</td><td>86 lb</td><td>1.05 maund</td><td>87 lb</td><td>1.06 maund</td></tr><tr><td>88 lb</td><td>1.07 maund</td><td>89 lb</td><td>1.08 maund</td><td>90 lb</td><td>1.09 maund</td></tr><tr><td>91 lb</td><td>1.11 maund</td><td>92 lb</td><td>1.12 maund</td><td>93 lb</td><td>1.13 maund</td></tr><tr><td>94 lb</td><td>1.14 maund</td><td>95 lb</td><td>1.15 maund</td><td>96 lb</td><td>1.17 maund</td></tr><tr><td>97 lb</td><td>1.18 maund</td><td>98 lb</td><td>1.19 maund</td><td>99 lb</td><td>1.20 maund</td></tr><tr><td>100 lb</td><td>1.22 maund</td></tr></tbody></table></div></details>
+      </div>
+
+      <div class="glass content-card">
+        <h2>Common questions</h2>
+        <details class="faq"><summary>How many pounds are in 1 maund?</summary><p>1 maund is 82.2858 pounds.</p></details>
+<details class="faq"><summary>How many maunds are in 1 pound?</summary><p>1 pound is 0.0121528 maunds.</p></details>
+<details class="faq"><summary>How do I convert maunds to pounds?</summary><p>Multiply the maunds by 82.2858. For example 5 maund = 411.4289 lb.</p></details>
+<details class="faq"><summary>How many pounds is half a maund?</summary><p>Half a maund is 20 seers, which is about 41.15 pounds (18.66 kg).</p></details>
+
+      </div>
+
+      <div class="glass content-card">
+        <h2>More conversions</h2>
+        <div class="tabs toolLinks">
+          <a class="tab" href="/tools/converters/universal-converter/tola-to-grams/">Tola to Grams</a>
+          <a class="tab" href="/tools/converters/universal-converter/seer-to-kg/">Seer to Kg</a>
+          <a class="tab" href="/tools/converters/universal-converter/maund-to-kg/">Maund to Kg</a>
+          <a class="tab" href="/tools/converters/universal-converter/kg-to-pounds/">Kg to Pounds</a>
+          <a class="tab" href="/tools/converters/universal-converter/pounds-to-kg/">Pounds to Kg</a>
+          <a class="tab" href="/tools/converters/universal-converter/maund-to-seer/">Maund to Seer</a>
+          <a class="tab" href="/tools/converters/universal-converter/tola-to-ounces/">Tola to Ounces</a>
+          <a class="tab" href="/tools/converters/universal-converter/ounces-to-grams/">Ounces to Grams</a>
+          <a class="tab" href="/tools/converters/universal-converter/grams-to-ounces/">Grams to Ounces</a>
+          <a class="tab" href="/tools/converters/universal-converter/stone-to-kg/">Stone to Kg</a>
+          <a class="tab" href="/tools/converters/universal-converter/tons-to-kg/">Tons to Kg</a>
+          <a class="tab" href="/tools/converters/universal-converter/kg-to-stone/">Kg to Stone</a>
+          <a class="tab" href="/tools/converters/universal-converter/seer-to-pounds/">Seer to Pounds</a>
+          <a class="tab" href="/tools/converters/universal-converter/kg-to-seer/">Kg to Seer</a>
+          <a class="tab" href="/tools/converters/universal-converter/kg-to-maund/">Kg to Maund</a>
+          <a class="tab" href="/tools/converters/universal-converter/kg-to-tola/">Kg to Tola</a>
+          <a class="tab" href="/tools/converters/universal-converter/grams-to-tola/">Grams to Tola</a>
+          <a class="tab" href="/tools/converters/universal-converter/tola-to-kg/">Tola to Kg</a>
+          <a class="tab" href="/tools/converters/universal-converter/seer-to-grams/">Seer to Grams</a>
+          <a class="tab" href="/tools/converters/universal-converter/">All unit conversions</a>
+          <a class="tab" href="/tools/converters/">All converters</a>
+        </div>
+      </div>
+    </section>
+
+  <div class="mbw-ad-bottom" aria-label="Advertisement"><span class="mbw-ad-label">Advertisement</span>
+    <ins class="adsbygoogle" style="display:block" data-ad-format="autorelaxed" data-ad-client="ca-pub-1356293872894760" data-ad-slot="5587147711"></ins></div>
+    <footer class="site glass">
+      <nav aria-label="Footer">
+        <a href="/privacy-policy/">Privacy Policy</a>
+        <a href="/about/">About Us</a>
+        <a href="/support/">Support</a>
+        <a href="mailto:support@madebywaleed.com">Contact</a>
+      </nav>
+      <p>&copy; 2026 MadeByWaleed, a brand of MBW Technologies (SMC-Private) Limited (CUIN 0366589). Free tool by MadeByWaleed.</p>
+    </footer>
+  </div>
+  <script src="/tools/converters/universal-converter/converter.js"></script>
+<script src="/script.js"></script>
+</body>
+</html>

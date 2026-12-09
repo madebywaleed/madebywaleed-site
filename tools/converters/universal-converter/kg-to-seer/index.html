@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-W3B9LHSJ');</script>
+<!-- End Google Tag Manager -->
+
+    <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kg to Seer Converter + Chart | MadeByWaleed</title>
+  <meta name="description" content="Convert kg to seer instantly. 1 kilogram is 1.0717 seers. Free, no sign-up, works in your browser.">
+  <meta name="theme-color" content="#0A0A0A">
+  <meta property="og:title" content="Kg to Seer Converter + Chart | MadeByWaleed">
+  <meta property="og:description" content="Convert kg to seer instantly. 1 kilogram is 1.0717 seers. Free, no sign-up, works in your browser.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://madebywaleed.com/tools/converters/universal-converter/kg-to-seer/">
+  <link rel="canonical" href="https://madebywaleed.com/tools/converters/universal-converter/kg-to-seer/">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/dev.css">
+  <style>
+    :root {
+      --base: #F7F8FD;
+      --glass: #ffffff;
+      --glass-line: #E3E6EE;
+      --text: #0A0A0A;
+      --muted: #5A6A85;
+      --violet: #0A0A0A;
+      --cyan: #0A0A0A;
+      --amber: #5A6A85;
+      --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+      --body: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--base);
+      color: var(--text);
+      font-family: var(--body);
+      font-size: 1rem;
+      line-height: 1.6;
+      position: relative;
+      overflow-x: hidden;
+    }
+    /* Site design: no coloured orbs */
+    .orb { display: none !important; }
+    /* Blurred colour orbs behind everything */
+    .orb { position: fixed; border-radius: 50%; filter: blur(90px); opacity: 0.55; z-index: 0; pointer-events: none; animation: drift 22s ease-in-out infinite alternate; }
+    .orb-1 { width: 42rem; height: 42rem; background: var(--violet); top: -12rem; left: -10rem; }
+    .orb-2 { width: 36rem; height: 36rem; background: var(--cyan); top: 30%; right: -12rem; animation-duration: 28s; }
+    .orb-3 { width: 30rem; height: 30rem; background: var(--amber); bottom: -10rem; left: 20%; opacity: 0.35; animation-duration: 24s; }
+    @keyframes drift { from { transform: translate(0,0) scale(1); } to { transform: translate(40px,-30px) scale(1.08); } }
+
+    .page { position: relative; z-index: 1; max-width: 46rem; margin: 0 auto; padding: 1.25rem 1.1rem 3rem; }
+
+    /* Frosted glass */
+    .glass {
+      background: var(--glass);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-line);
+      border-radius: 20px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    }
+
+    /* Top bar */
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.7rem 1rem; margin-bottom: 1.25rem; }
+    .topbar a { color: var(--text); text-decoration: none; font-family: var(--mono); font-size: 0.85rem; }
+    .topbar nav { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .topbar nav a:hover { color: var(--cyan); }
+    .brand { font-family: var(--display) !important; font-weight: 700; font-size: 0.95rem !important; }
+
+    /* Ad slots: spaced clear of buttons so nothing overlaps or invites accidental clicks */
+    .ad-slot { margin: 1.5rem 0; min-height: 100px; display: flex; align-items: center; justify-content: center; }
+    .ad-label { display: block; text-align: center; font-family: var(--mono); font-size: 0.7rem; color: var(--muted); margin-bottom: 0.4rem; letter-spacing: 0.04em; }
+    .ad-slot ins { display: block; width: 100%; }
+
+    /* Tool card */
+    .tool { padding: 1.6rem 1.4rem 1.7rem; }
+    h1 { font-family: var(--display); font-weight: 700; font-size: clamp(2.2rem, 7vw, 3.2rem); line-height: 0.98; letter-spacing: -0.045em; margin: 0 0 0.6rem; }
+    h1 .dot { color: var(--cyan); }
+    .intro { color: var(--muted); margin: 0 0 1.6rem; font-size: 1rem; }
+
+    label { display: block; font-family: var(--mono); font-size: 0.78rem; color: var(--muted); letter-spacing: 0.02em; margin-bottom: 0.45rem; }
+    .field { margin-bottom: 1.25rem; }
+    .row { display: flex; gap: 0.5rem; align-items: stretch; }
+    input[type="text"], input[type="number"], input[type="password"], select { background: #ffffff !important; color: var(--text) !important; border: 1px solid var(--glass-line) !important;
+      width: 100%;
+      background: rgba(15,23,42,0.6);
+      color: var(--text);
+      border: 1px solid var(--glass-line);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      font: inherit;
+      font-size: 1rem;
+    }
+    input:focus { outline: 2px solid var(--cyan); outline-offset: 2px; border-color: transparent; }
+    .toggle {
+      flex: 0 0 auto;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--glass-line);
+      border-radius: 12px;
+      padding: 0 0.9rem;
+      font: inherit;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .toggle:hover { color: var(--text); }
+    .hint { font-size: 0.82rem; color: var(--muted); margin: 0.45rem 0 0; }
+
+    /* Glowing accent button, with space around it */
+    .convert {
+      display: block;
+      width: 100%;
+      margin: 1.6rem 0 0;
+      padding: 1rem 1.2rem;
+      border: 0;
+      border-radius: 14px;
+      cursor: pointer;
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: #fff;
+      background: linear-gradient(135deg, var(--violet), var(--cyan));
+      box-shadow: 0 0 22px rgba(124,58,237,0.55), 0 0 40px rgba(6,182,212,0.25);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s;
+    }
+    .convert:hover { transform: translateY(-1px); box-shadow: 0 0 30px rgba(124,58,237,0.75), 0 0 52px rgba(6,182,212,0.35); }
+    .convert:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+    .convert:disabled { opacity: 0.6; cursor: wait; transform: none; }
+
+    /* Output panel */
+    .output { margin-top: 1.6rem; padding: 1.2rem 1.25rem; min-height: 4.5rem; }
+    .output .label { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); margin: 0 0 0.4rem; }
+    .output .answer { font-family: var(--display); font-size: clamp(1.25rem, 4vw, 1.6rem); font-weight: 600; line-height: 1.25; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .output .note { color: var(--muted); font-size: 0.92rem; margin: 0.7rem 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .output.error { border-color: rgba(248,113,113,0.6); }
+    .output.error .answer { color: #D13A47; font-size: 1.05rem; font-weight: 500; font-family: var(--body); }
+    .placeholder { color: var(--muted); font-size: 0.95rem; margin: 0; }
+
+    /* Content section */
+    .content { margin-top: 2.5rem; }
+    .glass.content-card { padding: 1.6rem 1.4rem; margin-bottom: 1.25rem; }
+    .content h2 { font-family: var(--display); font-size: clamp(1.5rem, 4vw, 1.9rem); letter-spacing: -0.03em; margin: 0 0 0.8rem; }
+    .content h3 { font-family: var(--display); font-size: 1.15rem; margin: 1.4rem 0 0.5rem; }
+    .content li::marker { color: var(--muted); }
+    .content p, .content li { color: #0A0A0A; font-size: 1.02rem; line-height: 1.65; }
+    .content ol, .content ul { padding-left: 1.25rem; margin: 0.4rem 0 0; display: grid; gap: 0.4rem; }
+    .content a { color: var(--text); text-decoration: underline; text-underline-offset: 2px; }
+    .content a.tab { text-decoration: none; }
+
+    /* FAQ accordion */
+    details.faq { border-top: 1px solid var(--glass-line); padding: 0.9rem 0; }
+    details.faq:last-child { border-bottom: 1px solid var(--glass-line); }
+    details.faq summary { cursor: pointer; font-family: var(--display); font-weight: 600; font-size: 1.05rem; list-style: none; display: flex; justify-content: space-between; gap: 1rem; align-items: center; }
+    details.faq summary::-webkit-details-marker { display: none; }
+    details.faq summary::after { content: "+"; font-family: var(--mono); color: var(--text); font-size: 1.2rem; }
+    details.faq[open] summary::after { content: "–"; }
+    details.faq p { margin: 0.6rem 0 0; }
+
+    footer.site { margin-top: 2rem; padding: 1.4rem 1.2rem; text-align: center; font-size: 0.9rem; color: var(--muted); }
+    footer.site nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.4rem 1.2rem; margin-bottom: 0.9rem; }
+    footer.site a { color: var(--text); text-decoration: none; font-family: var(--mono); font-size: 0.85rem; }
+    footer.site a:hover { color: var(--cyan); text-decoration: underline; }
+    footer.site p { margin: 0; }
+
+    @media (max-width: 480px) {
+      .row { flex-direction: column; }
+      .toggle { padding: 0.7rem; }
+      .tool { padding: 1.3rem 1.05rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { .orb { animation: none; } .convert { transition: none; } }
+  
+    /* Conversion type tabs: every type visible at once */
+    .flabel { display: block; font-family: var(--mono); font-size: 0.78rem; color: var(--muted); letter-spacing: 0.02em; margin-bottom: 0.6rem; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .tab {
+      font: inherit; font-size: 0.88rem; font-weight: 600;
+      color: var(--text); background: #fff;
+      border: 1px solid var(--glass-line); border-radius: 999px;
+      padding: 0.5rem 0.95rem; cursor: pointer; line-height: 1.2;
+      transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+    .tab:hover { border-color: #0A0A0A; background: #EEF1FA; }
+    .tab[aria-selected="true"] {
+      background: linear-gradient(135deg, var(--violet), var(--cyan));
+      border-color: transparent; color: #fff;
+      box-shadow: none;
+    }
+    .tab:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .chip {
+      font: inherit; font-size: 0.85rem; font-weight: 600; color: var(--text);
+      background: #fff; border: 1px solid var(--glass-line);
+      border-radius: 10px; padding: 0.45rem 0.7rem; cursor: pointer; line-height: 1.2;
+    }
+    .chip:hover { border-color: #0A0A0A; background: #EEF1FA; }
+    .chip[aria-pressed="true"] { background: linear-gradient(135deg, var(--violet), var(--cyan)); border-color: transparent; color: #fff; box-shadow: none; }
+    .chip:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+    .flabel + .chips, .flabel + .tabs { margin-top: 0; }
+    .toolLinks { margin-top: 0.8rem; }
+    .toolLinks a { text-decoration: none; }
+    .tabs-note { font-size: 0.82rem; color: var(--muted); margin: 0.6rem 0 0; }
+
+    /* Converter controls */
+    select { appearance: none; -webkit-appearance: none; cursor: pointer; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 18px) 55%, calc(100% - 13px) 55%; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; padding-right: 2.2rem; }
+    select option { background: #ffffff; color: var(--text); }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .swap { align-self: end; width: 3rem; height: 3rem; border-radius: 12px; border: 1px solid var(--glass-line); background: transparent; color: var(--text); font-size: 1.2rem; cursor: pointer; flex: 0 0 auto; }
+    .swap:hover { color: var(--cyan); }
+    .swaprow { display: flex; gap: 0.6rem; align-items: flex-end; }
+    .swaprow > div { flex: 1; min-width: 0; }
+    .result { margin-top: 1.4rem; padding: 1.2rem 1.25rem; }
+    .result .label { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); margin: 0 0 0.4rem; }
+    .result .answer { font-family: var(--display); font-size: clamp(1.5rem, 5vw, 2.1rem); font-weight: 700; line-height: 1.15; margin: 0; overflow-wrap: anywhere; }
+    .result .formula { color: var(--muted); font-size: 0.92rem; margin: 0.6rem 0 0; overflow-wrap: anywhere; }
+    .result.error .answer { color: #D13A47; font-size: 1.05rem; font-weight: 500; font-family: var(--body); }
+    .quick { margin-top: 1.1rem; }
+    .quick h2 { font-family: var(--mono); font-size: 0.75rem; font-weight: 500; color: var(--muted); letter-spacing: 0.02em; margin: 0 0 0.5rem; }
+    table.quick-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+    table.quick-table td { padding: 0.45rem 0.2rem; border-top: 1px solid var(--glass-line); overflow-wrap: anywhere; }
+    table.quick-table td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+    .hint { font-size: 0.82rem; color: var(--muted); margin: 0.45rem 0 0; }
+    @media (max-width: 480px) { .grid2 { grid-template-columns: 1fr; } }
+
+    /* Two-column tool: type list on the left, converter on the right */
+    @media (min-width: 860px) {
+      .page { max-width: calc(1232px + 2.2rem); }
+      .tool { display: grid; grid-template-columns: 15rem minmax(0, 1fr); grid-template-rows: repeat(7, auto) 1fr; column-gap: 1.75rem; align-content: start; }
+      .tool > h1, .tool > .intro { grid-column: 1 / -1; }
+      #converter { display: contents; }
+      #converter > .field:first-child { grid-column: 1; grid-row: 3 / span 6; align-self: start; padding-right: 1.5rem; border-right: 1px solid var(--glass-line); }
+      #converter > :not(:first-child), .tool > .result, .tool > .quick { grid-column: 2; }
+      #tabs { flex-direction: column; flex-wrap: nowrap; gap: 0.35rem; }
+      #tabs .tab { width: 100%; text-align: left; border-radius: 10px; }
+    }
+</style>
+<link rel="stylesheet" href="/header.css"><style>.site-header{font-family:"Instrument Sans",system-ui,sans-serif;font-size:17px;line-height:1.5}.site-header .nav > a,.site-header .nav-dd-btn{font-size:.82rem}</style>
+  <meta name="google-adsense-account" content="ca-pub-1356293872894760">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1356293872894760"
+     crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="/ads.css">
+  <script defer src="/ads.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Kg to Seer Converter", "url": "https://madebywaleed.com/tools/converters/universal-converter/kg-to-seer/", "description": "Convert kg to seer instantly. 1 kilogram is 1.0717 seers. Free, no sign-up, works in your browser.", "isPartOf": {"@type": "WebSite", "name": "MadeByWaleed", "url": "https://madebywaleed.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Converters", "item": "https://madebywaleed.com/tools/converters/"}, {"@type": "ListItem", "position": 2, "name": "Universal Converter", "item": "https://madebywaleed.com/tools/converters/universal-converter/"}, {"@type": "ListItem", "position": 3, "name": "Kg to Seer", "item": "https://madebywaleed.com/tools/converters/universal-converter/kg-to-seer/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many seers are in 1 kilogram?", "acceptedAnswer": {"@type": "Answer", "text": "1 kilogram is 1.0717 seers."}}, {"@type": "Question", "name": "How many kilograms are in 1 seer?", "acceptedAnswer": {"@type": "Answer", "text": "1 seer is 0.9331 kilograms."}}, {"@type": "Question", "name": "How do I convert kilograms to seers?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply the kilograms by 1.0717. For example 10 kg = 10.717 seer."}}]}]}</script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W3B9LHSJ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+
+  <header class="site-header"><div class="wrap"><span class="brand"><a class="brand-mark" href="/" tabindex="-1" aria-hidden="true"></a><a class="wordmark" href="/">MadeByWaleed</a></span><nav class="nav" aria-label="Main"><div class="nav-dd"><a class="nav-dd-btn" href="/apps/">Apps</a><div class="dd"><div class="dd-panel"><a class="dd-all" href="/apps/">All apps</a><a href="/apps/istiqamah/">Istiqamah</a><a href="/apps/status-saver/">Status Saver</a><a href="/apps/waraq-scanner/">Waraq Scanner</a><a href="/apps/devicescanpro/">DeviceScan Pro</a><a href="/apps/yadawana/">Yadawana</a><a href="/apps/myrides/">MyRides</a><a href="/apps/lmarsys/">LmarSys</a></div></div></div><div class="nav-dd"><a class="nav-dd-btn" href="/tools/" aria-current="page">Tools</a><div class="dd"><div class="dd-panel"><a class="dd-all" href="/tools/">All tools</a><a href="/tools/device-testers/">Device testers</a><a href="/tools/converters/">Converters</a><a href="/tools/calculators/">Calculators</a><a href="/tools/utilities/">Utilities</a></div></div></div><a href="/guides/">Guides</a><a href="/about/">About</a><a href="https://waleedkhan.agency/">Agency ↗</a></nav><a class="button" href="/support/">Support</a><details class="menu"><summary>Menu</summary><nav aria-label="Mobile"><details class="nav-dd-m"><summary>Apps</summary><div class="dd-panel-m"><a class="dd-all" href="/apps/">All apps</a><a href="/apps/istiqamah/">Istiqamah</a><a href="/apps/status-saver/">Status Saver</a><a href="/apps/waraq-scanner/">Waraq Scanner</a><a href="/apps/devicescanpro/">DeviceScan Pro</a><a href="/apps/yadawana/">Yadawana</a><a href="/apps/myrides/">MyRides</a><a href="/apps/lmarsys/">LmarSys</a></div></details><details class="nav-dd-m"><summary>Tools</summary><div class="dd-panel-m"><a class="dd-all" href="/tools/">All tools</a><a href="/tools/device-testers/">Device testers</a><a href="/tools/converters/">Converters</a><a href="/tools/calculators/">Calculators</a><a href="/tools/utilities/">Utilities</a></div></details><a href="/guides/">Guides.</a><a href="/about/">About.</a><a href="/support/">Support.</a><a href="https://waleedkhan.agency/">Agency ↗</a></nav></details></div></header>
+  <div class="orb orb-1" aria-hidden="true"></div>
+  <div class="orb orb-2" aria-hidden="true"></div>
+  <div class="orb orb-3" aria-hidden="true"></div>
+
+  <div class="page"><div aria-hidden="true" style="height:5.5rem"></div>
+
+
+    <main>
+      <section class="tool glass" aria-labelledby="tool-title">
+        <h1 id="tool-title">Kg to Seer Converter<span class="dot">.</span></h1>
+        <p class="intro">Convert kg to seer. 1 kilogram = 1.0717 seers. Type an amount and the answer updates as you type. Use the swap button to go the other way, or pick any other unit.</p>
+
+        <form id="converter" novalidate data-category="Weight and mass" data-from="Kilogram (kg)" data-to="Seer (South Asia)" data-amount="1">
+          <div class="field">
+            <span class="flabel" id="cat-label">Choose a type of conversion</span>
+            <div class="tabs" role="tablist" aria-labelledby="cat-label" id="tabs"></div>
+            <input type="hidden" id="category" value="Length">
+          </div>
+
+          <div class="field">
+            <label for="amount">Amount</label>
+            <input type="number" id="amount" inputmode="decimal" step="any" value="1" aria-describedby="amount-hint">
+            <p class="hint" id="amount-hint">Type any amount. Decimals work too.</p>
+          </div>
+
+          <div class="swaprow swapgrid">
+            <div class="field">
+              <span class="flabel">From</span>
+              <div class="chips" id="fromChips" role="group" aria-label="From unit"></div>
+            </div>
+            <button type="button" class="swap" id="swap" aria-label="Swap from and to units">&#8646;</button>
+            <div class="field">
+              <span class="flabel">To</span>
+              <div class="chips" id="toChips" role="group" aria-label="To unit"></div>
+            </div>
+          </div>
+
+          <div class="field" id="extra" hidden></div>
+          <input type="hidden" id="from"><input type="hidden" id="to">
+        </form>
+
+        <div class="result glass" id="result" role="status" aria-live="polite">
+          <p class="label">Result</p>
+          <p class="answer" id="answer"></p>
+          <p class="formula" id="formula"></p>
+        </div>
+
+        <div class="quick glass" style="padding:1rem 1.1rem">
+          <h2 id="quick-title">Common values</h2>
+          <table class="quick-table" aria-labelledby="quick-title"><tbody id="quick"></tbody></table>
+        </div>
+      </section>
+    </main>
+
+
+    <section class="content" aria-labelledby="guide-title">
+
+      <div class="glass content-card">
+        <h2 id="guide-title">How to convert kg to seer</h2>
+        <p>The kilogram is the base unit of weight in the metric system. The seer is a traditional South Asian unit of weight used for grain and groceries. One kilogram is 1.0717 seers.</p>
+        <p>To convert kg to seer, multiply the kilograms by 1.0717. To go the other way, divide the seers by 1.0717.</p>
+        <p>Example: 10 kg = 10.717 seer.</p>
+      </div>
+
+      <div class="mbw-ad-inart"><span class="mbw-ad-label">Advertisement</span>
+        <ins class="adsbygoogle" style="display:block; text-align:center;" data-ad-layout="in-article" data-ad-format="fluid" data-ad-client="ca-pub-1356293872894760" data-ad-slot="3250639318"></ins></div>
+      <div class="glass content-card">
+        <h2>Kg to Seer chart</h2>
+        <table class="quick-table"><tbody><tr><td>1 kg</td><td>1.0717 seer</td></tr><tr><td>2 kg</td><td>2.1434 seer</td></tr><tr><td>5 kg</td><td>5.3585 seer</td></tr><tr><td>10 kg</td><td>10.717 seer</td></tr><tr><td>20 kg</td><td>21.4339 seer</td></tr><tr><td>50 kg</td><td>53.5848 seer</td></tr><tr><td>100 kg</td><td>107.1696 seer</td></tr><tr><td>500 kg</td><td>535.8482 seer</td></tr></tbody></table>
+        <details class="faq fullchart"><summary>Show full chart (1 to 100 kg)</summary><div style="max-height:360px;overflow:auto;font-size:.9rem"><table class="quick-table"><tbody><tr><td>1 kg</td><td>1.07 seer</td><td>2 kg</td><td>2.14 seer</td><td>3 kg</td><td>3.22 seer</td></tr><tr><td>4 kg</td><td>4.29 seer</td><td>5 kg</td><td>5.36 seer</td><td>6 kg</td><td>6.43 seer</td></tr><tr><td>7 kg</td><td>7.50 seer</td><td>8 kg</td><td>8.57 seer</td><td>9 kg</td><td>9.65 seer</td></tr><tr><td>10 kg</td><td>10.72 seer</td><td>11 kg</td><td>11.79 seer</td><td>12 kg</td><td>12.86 seer</td></tr><tr><td>13 kg</td><td>13.93 seer</td><td>14 kg</td><td>15.00 seer</td><td>15 kg</td><td>16.08 seer</td></tr><tr><td>16 kg</td><td>17.15 seer</td><td>17 kg</td><td>18.22 seer</td><td>18 kg</td><td>19.29 seer</td></tr><tr><td>19 kg</td><td>20.36 seer</td><td>20 kg</td><td>21.43 seer</td><td>21 kg</td><td>22.51 seer</td></tr><tr><td>22 kg</td><td>23.58 seer</td><td>23 kg</td><td>24.65 seer</td><td>24 kg</td><td>25.72 seer</td></tr><tr><td>25 kg</td><td>26.79 seer</td><td>26 kg</td><td>27.86 seer</td><td>27 kg</td><td>28.94 seer</td></tr><tr><td>28 kg</td><td>30.01 seer</td><td>29 kg</td><td>31.08 seer</td><td>30 kg</td><td>32.15 seer</td></tr><tr><td>31 kg</td><td>33.22 seer</td><td>32 kg</td><td>34.29 seer</td><td>33 kg</td><td>35.37 seer</td></tr><tr><td>34 kg</td><td>36.44 seer</td><td>35 kg</td><td>37.51 seer</td><td>36 kg</td><td>38.58 seer</td></tr><tr><td>37 kg</td><td>39.65 seer</td><td>38 kg</td><td>40.72 seer</td><td>39 kg</td><td>41.80 seer</td></tr><tr><td>40 kg</td><td>42.87 seer</td><td>41 kg</td><td>43.94 seer</td><td>42 kg</td><td>45.01 seer</td></tr><tr><td>43 kg</td><td>46.08 seer</td><td>44 kg</td><td>47.15 seer</td><td>45 kg</td><td>48.23 seer</td></tr><tr><td>46 kg</td><td>49.30 seer</td><td>47 kg</td><td>50.37 seer</td><td>48 kg</td><td>51.44 seer</td></tr><tr><td>49 kg</td><td>52.51 seer</td><td>50 kg</td><td>53.58 seer</td><td>51 kg</td><td>54.66 seer</td></tr><tr><td>52 kg</td><td>55.73 seer</td><td>53 kg</td><td>56.80 seer</td><td>54 kg</td><td>57.87 seer</td></tr><tr><td>55 kg</td><td>58.94 seer</td><td>56 kg</td><td>60.02 seer</td><td>57 kg</td><td>61.09 seer</td></tr><tr><td>58 kg</td><td>62.16 seer</td><td>59 kg</td><td>63.23 seer</td><td>60 kg</td><td>64.30 seer</td></tr><tr><td>61 kg</td><td>65.37 seer</td><td>62 kg</td><td>66.45 seer</td><td>63 kg</td><td>67.52 seer</td></tr><tr><td>64 kg</td><td>68.59 seer</td><td>65 kg</td><td>69.66 seer</td><td>66 kg</td><td>70.73 seer</td></tr><tr><td>67 kg</td><td>71.80 seer</td><td>68 kg</td><td>72.88 seer</td><td>69 kg</td><td>73.95 seer</td></tr><tr><td>70 kg</td><td>75.02 seer</td><td>71 kg</td><td>76.09 seer</td><td>72 kg</td><td>77.16 seer</td></tr><tr><td>73 kg</td><td>78.23 seer</td><td>74 kg</td><td>79.31 seer</td><td>75 kg</td><td>80.38 seer</td></tr><tr><td>76 kg</td><td>81.45 seer</td><td>77 kg</td><td>82.52 seer</td><td>78 kg</td><td>83.59 seer</td></tr><tr><td>79 kg</td><td>84.66 seer</td><td>80 kg</td><td>85.74 seer</td><td>81 kg</td><td>86.81 seer</td></tr><tr><td>82 kg</td><td>87.88 seer</td><td>83 kg</td><td>88.95 seer</td><td>84 kg</td><td>90.02 seer</td></tr><tr><td>85 kg</td><td>91.09 seer</td><td>86 kg</td><td>92.17 seer</td><td>87 kg</td><td>93.24 seer</td></tr><tr><td>88 kg</td><td>94.31 seer</td><td>89 kg</td><td>95.38 seer</td><td>90 kg</td><td>96.45 seer</td></tr><tr><td>91 kg</td><td>97.52 seer</td><td>92 kg</td><td>98.60 seer</td><td>93 kg</td><td>99.67 seer</td></tr><tr><td>94 kg</td><td>100.74 seer</td><td>95 kg</td><td>101.81 seer</td><td>96 kg</td><td>102.88 seer</td></tr><tr><td>97 kg</td><td>103.95 seer</td><td>98 kg</td><td>105.03 seer</td><td>99 kg</td><td>106.10 seer</td></tr><tr><td>100 kg</td><td>107.17 seer</td></tr></tbody></table></div></details>
+      </div>
+
+      <div class="glass content-card">
+        <h2>Seer to Kg chart</h2>
+        <table class="quick-table"><tbody><tr><td>1 seer</td><td>0.9331 kg</td></tr><tr><td>2 seer</td><td>1.8662 kg</td></tr><tr><td>5 seer</td><td>4.6655 kg</td></tr><tr><td>10 seer</td><td>9.331 kg</td></tr><tr><td>20 seer</td><td>18.662 kg</td></tr><tr><td>40 seer</td><td>37.324 kg</td></tr></tbody></table>
+        <details class="faq fullchart"><summary>Show full chart (1 to 100 seer)</summary><div style="max-height:360px;overflow:auto;font-size:.9rem"><table class="quick-table"><tbody><tr><td>1 seer</td><td>0.933 kg</td><td>2 seer</td><td>1.87 kg</td><td>3 seer</td><td>2.80 kg</td></tr><tr><td>4 seer</td><td>3.73 kg</td><td>5 seer</td><td>4.67 kg</td><td>6 seer</td><td>5.60 kg</td></tr><tr><td>7 seer</td><td>6.53 kg</td><td>8 seer</td><td>7.46 kg</td><td>9 seer</td><td>8.40 kg</td></tr><tr><td>10 seer</td><td>9.33 kg</td><td>11 seer</td><td>10.26 kg</td><td>12 seer</td><td>11.20 kg</td></tr><tr><td>13 seer</td><td>12.13 kg</td><td>14 seer</td><td>13.06 kg</td><td>15 seer</td><td>14.00 kg</td></tr><tr><td>16 seer</td><td>14.93 kg</td><td>17 seer</td><td>15.86 kg</td><td>18 seer</td><td>16.80 kg</td></tr><tr><td>19 seer</td><td>17.73 kg</td><td>20 seer</td><td>18.66 kg</td><td>21 seer</td><td>19.60 kg</td></tr><tr><td>22 seer</td><td>20.53 kg</td><td>23 seer</td><td>21.46 kg</td><td>24 seer</td><td>22.39 kg</td></tr><tr><td>25 seer</td><td>23.33 kg</td><td>26 seer</td><td>24.26 kg</td><td>27 seer</td><td>25.19 kg</td></tr><tr><td>28 seer</td><td>26.13 kg</td><td>29 seer</td><td>27.06 kg</td><td>30 seer</td><td>27.99 kg</td></tr><tr><td>31 seer</td><td>28.93 kg</td><td>32 seer</td><td>29.86 kg</td><td>33 seer</td><td>30.79 kg</td></tr><tr><td>34 seer</td><td>31.73 kg</td><td>35 seer</td><td>32.66 kg</td><td>36 seer</td><td>33.59 kg</td></tr><tr><td>37 seer</td><td>34.52 kg</td><td>38 seer</td><td>35.46 kg</td><td>39 seer</td><td>36.39 kg</td></tr><tr><td>40 seer</td><td>37.32 kg</td><td>41 seer</td><td>38.26 kg</td><td>42 seer</td><td>39.19 kg</td></tr><tr><td>43 seer</td><td>40.12 kg</td><td>44 seer</td><td>41.06 kg</td><td>45 seer</td><td>41.99 kg</td></tr><tr><td>46 seer</td><td>42.92 kg</td><td>47 seer</td><td>43.86 kg</td><td>48 seer</td><td>44.79 kg</td></tr><tr><td>49 seer</td><td>45.72 kg</td><td>50 seer</td><td>46.66 kg</td><td>51 seer</td><td>47.59 kg</td></tr><tr><td>52 seer</td><td>48.52 kg</td><td>53 seer</td><td>49.45 kg</td><td>54 seer</td><td>50.39 kg</td></tr><tr><td>55 seer</td><td>51.32 kg</td><td>56 seer</td><td>52.25 kg</td><td>57 seer</td><td>53.19 kg</td></tr><tr><td>58 seer</td><td>54.12 kg</td><td>59 seer</td><td>55.05 kg</td><td>60 seer</td><td>55.99 kg</td></tr><tr><td>61 seer</td><td>56.92 kg</td><td>62 seer</td><td>57.85 kg</td><td>63 seer</td><td>58.79 kg</td></tr><tr><td>64 seer</td><td>59.72 kg</td><td>65 seer</td><td>60.65 kg</td><td>66 seer</td><td>61.58 kg</td></tr><tr><td>67 seer</td><td>62.52 kg</td><td>68 seer</td><td>63.45 kg</td><td>69 seer</td><td>64.38 kg</td></tr><tr><td>70 seer</td><td>65.32 kg</td><td>71 seer</td><td>66.25 kg</td><td>72 seer</td><td>67.18 kg</td></tr><tr><td>73 seer</td><td>68.12 kg</td><td>74 seer</td><td>69.05 kg</td><td>75 seer</td><td>69.98 kg</td></tr><tr><td>76 seer</td><td>70.92 kg</td><td>77 seer</td><td>71.85 kg</td><td>78 seer</td><td>72.78 kg</td></tr><tr><td>79 seer</td><td>73.71 kg</td><td>80 seer</td><td>74.65 kg</td><td>81 seer</td><td>75.58 kg</td></tr><tr><td>82 seer</td><td>76.51 kg</td><td>83 seer</td><td>77.45 kg</td><td>84 seer</td><td>78.38 kg</td></tr><tr><td>85 seer</td><td>79.31 kg</td><td>86 seer</td><td>80.25 kg</td><td>87 seer</td><td>81.18 kg</td></tr><tr><td>88 seer</td><td>82.11 kg</td><td>89 seer</td><td>83.05 kg</td><td>90 seer</td><td>83.98 kg</td></tr><tr><td>91 seer</td><td>84.91 kg</td><td>92 seer</td><td>85.85 kg</td><td>93 seer</td><td>86.78 kg</td></tr><tr><td>94 seer</td><td>87.71 kg</td><td>95 seer</td><td>88.64 kg</td><td>96 seer</td><td>89.58 kg</td></tr><tr><td>97 seer</td><td>90.51 kg</td><td>98 seer</td><td>91.44 kg</td><td>99 seer</td><td>92.38 kg</td></tr><tr><td>100 seer</td><td>93.31 kg</td></tr></tbody></table></div></details>
+      </div>
+
+      <div class="glass content-card">
+        <h2>Common questions</h2>
+        <details class="faq"><summary>How many seers are in 1 kilogram?</summary><p>1 kilogram is 1.0717 seers.</p></details>
+<details class="faq"><summary>How many kilograms are in 1 seer?</summary><p>1 seer is 0.9331 kilograms.</p></details>
+<details class="faq"><summary>How do I convert kilograms to seers?</summary><p>Multiply the kilograms by 1.0717. For example 10 kg = 10.717 seer.</p></details>
+
+      </div>
+
+      <div class="glass content-card">
+        <h2>More conversions</h2>
+        <div class="tabs toolLinks">
+          <a class="tab" href="/tools/converters/universal-converter/tola-to-grams/">Tola to Grams</a>
+          <a class="tab" href="/tools/converters/universal-converter/seer-to-kg/">Seer to Kg</a>
+          <a class="tab" href="/tools/converters/universal-converter/maund-to-kg/">Maund to Kg</a>
+          <a class="tab" href="/tools/converters/universal-converter/kg-to-pounds/">Kg to Pounds</a>
+          <a class="tab" href="/tools/converters/universal-converter/pounds-to-kg/">Pounds to Kg</a>
+          <a class="tab" href="/tools/converters/universal-converter/maund-to-seer/">Maund to Seer</a>
+          <a class="tab" href="/tools/converters/universal-converter/tola-to-ounces/">Tola to Ounces</a>
+          <a class="tab" href="/tools/converters/universal-converter/ounces-to-grams/">Ounces to Grams</a>
+          <a class="tab" href="/tools/converters/universal-converter/grams-to-ounces/">Grams to Ounces</a>
+          <a class="tab" href="/tools/converters/universal-converter/stone-to-kg/">Stone to Kg</a>
+          <a class="tab" href="/tools/converters/universal-converter/tons-to-kg/">Tons to Kg</a>
+          <a class="tab" href="/tools/converters/universal-converter/kg-to-stone/">Kg to Stone</a>
+          <a class="tab" href="/tools/converters/universal-converter/seer-to-pounds/">Seer to Pounds</a>
+          <a class="tab" href="/tools/converters/universal-converter/maund-to-pounds/">Maund to Pounds</a>
+          <a class="tab" href="/tools/converters/universal-converter/kg-to-maund/">Kg to Maund</a>
+          <a class="tab" href="/tools/converters/universal-converter/kg-to-tola/">Kg to Tola</a>
+          <a class="tab" href="/tools/converters/universal-converter/grams-to-tola/">Grams to Tola</a>
+          <a class="tab" href="/tools/converters/universal-converter/tola-to-kg/">Tola to Kg</a>
+          <a class="tab" href="/tools/converters/universal-converter/seer-to-grams/">Seer to Grams</a>
+          <a class="tab" href="/tools/converters/universal-converter/">All unit conversions</a>
+          <a class="tab" href="/tools/converters/">All converters</a>
+        </div>
+      </div>
+    </section>
+
+  <div class="mbw-ad-bottom" aria-label="Advertisement"><span class="mbw-ad-label">Advertisement</span>
+    <ins class="adsbygoogle" style="display:block" data-ad-format="autorelaxed" data-ad-client="ca-pub-1356293872894760" data-ad-slot="5587147711"></ins></div>
+    <footer class="site glass">
+      <nav aria-label="Footer">
+        <a href="/privacy-policy/">Privacy Policy</a>
+        <a href="/about/">About Us</a>
+        <a href="/support/">Support</a>
+        <a href="mailto:support@madebywaleed.com">Contact</a>
+      </nav>
+      <p>&copy; 2026 MadeByWaleed, a brand of MBW Technologies (SMC-Private) Limited (CUIN 0366589). Free tool by MadeByWaleed.</p>
+    </footer>
+  </div>
+  <script src="/tools/converters/universal-converter/converter.js"></script>
+<script src="/script.js"></script>
+</body>
+</html>

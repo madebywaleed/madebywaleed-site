@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-W3B9LHSJ');</script>
+<!-- End Google Tag Manager -->
+
+    <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grams to Tola Converter + Chart | MadeByWaleed</title>
+  <meta name="description" content="Convert grams to tola instantly. 1 gram is 0.0857354 tola. Free, no sign-up, works in your browser.">
+  <meta name="theme-color" content="#0A0A0A">
+  <meta property="og:title" content="Grams to Tola Converter + Chart | MadeByWaleed">
+  <meta property="og:description" content="Convert grams to tola instantly. 1 gram is 0.0857354 tola. Free, no sign-up, works in your browser.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://madebywaleed.com/tools/converters/universal-converter/grams-to-tola/">
+  <link rel="canonical" href="https://madebywaleed.com/tools/converters/universal-converter/grams-to-tola/">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/dev.css">
+  <style>
+    :root {
+      --base: #F7F8FD;
+      --glass: #ffffff;
+      --glass-line: #E3E6EE;
+      --text: #0A0A0A;
+      --muted: #5A6A85;
+      --violet: #0A0A0A;
+      --cyan: #0A0A0A;
+      --amber: #5A6A85;
+      --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+      --body: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--base);
+      color: var(--text);
+      font-family: var(--body);
+      font-size: 1rem;
+      line-height: 1.6;
+      position: relative;
+      overflow-x: hidden;
+    }
+    /* Site design: no coloured orbs */
+    .orb { display: none !important; }
+    /* Blurred colour orbs behind everything */
+    .orb { position: fixed; border-radius: 50%; filter: blur(90px); opacity: 0.55; z-index: 0; pointer-events: none; animation: drift 22s ease-in-out infinite alternate; }
+    .orb-1 { width: 42rem; height: 42rem; background: var(--violet); top: -12rem; left: -10rem; }
+    .orb-2 { width: 36rem; height: 36rem; background: var(--cyan); top: 30%; right: -12rem; animation-duration: 28s; }
+    .orb-3 { width: 30rem; height: 30rem; background: var(--amber); bottom: -10rem; left: 20%; opacity: 0.35; animation-duration: 24s; }
+    @keyframes drift { from { transform: translate(0,0) scale(1); } to { transform: translate(40px,-30px) scale(1.08); } }
+
+    .page { position: relative; z-index: 1; max-width: 46rem; margin: 0 auto; padding: 1.25rem 1.1rem 3rem; }
+
+    /* Frosted glass */
+    .glass {
+      background: var(--glass);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-line);
+      border-radius: 20px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    }
+
+    /* Top bar */
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.7rem 1rem; margin-bottom: 1.25rem; }
+    .topbar a { color: var(--text); text-decoration: none; font-family: var(--mono); font-size: 0.85rem; }
+    .topbar nav { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .topbar nav a:hover { color: var(--cyan); }
+    .brand { font-family: var(--display) !important; font-weight: 700; font-size: 0.95rem !important; }
+
+    /* Ad slots: spaced clear of buttons so nothing overlaps or invites accidental clicks */
+    .ad-slot { margin: 1.5rem 0; min-height: 100px; display: flex; align-items: center; justify-content: center; }
+    .ad-label { display: block; text-align: center; font-family: var(--mono); font-size: 0.7rem; color: var(--muted); margin-bottom: 0.4rem; letter-spacing: 0.04em; }
+    .ad-slot ins { display: block; width: 100%; }
+
+    /* Tool card */
+    .tool { padding: 1.6rem 1.4rem 1.7rem; }
+    h1 { font-family: var(--display); font-weight: 700; font-size: clamp(2.2rem, 7vw, 3.2rem); line-height: 0.98; letter-spacing: -0.045em; margin: 0 0 0.6rem; }
+    h1 .dot { color: var(--cyan); }
+    .intro { color: var(--muted); margin: 0 0 1.6rem; font-size: 1rem; }
+
+    label { display: block; font-family: var(--mono); font-size: 0.78rem; color: var(--muted); letter-spacing: 0.02em; margin-bottom: 0.45rem; }
+    .field { margin-bottom: 1.25rem; }
+    .row { display: flex; gap: 0.5rem; align-items: stretch; }
+    input[type="text"], input[type="number"], input[type="password"], select { background: #ffffff !important; color: var(--text) !important; border: 1px solid var(--glass-line) !important;
+      width: 100%;
+      background: rgba(15,23,42,0.6);
+      color: var(--text);
+      border: 1px solid var(--glass-line);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      font: inherit;
+      font-size: 1rem;
+    }
+    input:focus { outline: 2px solid var(--cyan); outline-offset: 2px; border-color: transparent; }
+    .toggle {
+      flex: 0 0 auto;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--glass-line);
+      border-radius: 12px;
+      padding: 0 0.9rem;
+      font: inherit;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .toggle:hover { color: var(--text); }
+    .hint { font-size: 0.82rem; color: var(--muted); margin: 0.45rem 0 0; }
+
+    /* Glowing accent button, with space around it */
+    .convert {
+      display: block;
+      width: 100%;
+      margin: 1.6rem 0 0;
+      padding: 1rem 1.2rem;
+      border: 0;
+      border-radius: 14px;
+      cursor: pointer;
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: #fff;
+      background: linear-gradient(135deg, var(--violet), var(--cyan));
+      box-shadow: 0 0 22px rgba(124,58,237,0.55), 0 0 40px rgba(6,182,212,0.25);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s;
+    }
+    .convert:hover { transform: translateY(-1px); box-shadow: 0 0 30px rgba(124,58,237,0.75), 0 0 52px rgba(6,182,212,0.35); }
+    .convert:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+    .convert:disabled { opacity: 0.6; cursor: wait; transform: none; }
+
+    /* Output panel */
+    .output { margin-top: 1.6rem; padding: 1.2rem 1.25rem; min-height: 4.5rem; }
+    .output .label { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); margin: 0 0 0.4rem; }
+    .output .answer { font-family: var(--display); font-size: clamp(1.25rem, 4vw, 1.6rem); font-weight: 600; line-height: 1.25; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .output .note { color: var(--muted); font-size: 0.92rem; margin: 0.7rem 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .output.error { border-color: rgba(248,113,113,0.6); }
+    .output.error .answer { color: #D13A47; font-size: 1.05rem; font-weight: 500; font-family: var(--body); }
+    .placeholder { color: var(--muted); font-size: 0.95rem; margin: 0; }
+
+    /* Content section */
+    .content { margin-top: 2.5rem; }
+    .glass.content-card { padding: 1.6rem 1.4rem; margin-bottom: 1.25rem; }
+    .content h2 { font-family: var(--display); font-size: clamp(1.5rem, 4vw, 1.9rem); letter-spacing: -0.03em; margin: 0 0 0.8rem; }
+    .content h3 { font-family: var(--display); font-size: 1.15rem; margin: 1.4rem 0 0.5rem; }
+    .content li::marker { color: var(--muted); }
+    .content p, .content li { color: #0A0A0A; font-size: 1.02rem; line-height: 1.65; }
+    .content ol, .content ul { padding-left: 1.25rem; margin: 0.4rem 0 0; display: grid; gap: 0.4rem; }
+    .content a { color: var(--text); text-decoration: underline; text-underline-offset: 2px; }
+    .content a.tab { text-decoration: none; }
+
+    /* FAQ accordion */
+    details.faq { border-top: 1px solid var(--glass-line); padding: 0.9rem 0; }
+    details.faq:last-child { border-bottom: 1px solid var(--glass-line); }
+    details.faq summary { cursor: pointer; font-family: var(--display); font-weight: 600; font-size: 1.05rem; list-style: none; display: flex; justify-content: space-between; gap: 1rem; align-items: center; }
+    details.faq summary::-webkit-details-marker { display: none; }
+    details.faq summary::after { content: "+"; font-family: var(--mono); color: var(--text); font-size: 1.2rem; }
+    details.faq[open] summary::after { content: "–"; }
+    details.faq p { margin: 0.6rem 0 0; }
+
+    footer.site { margin-top: 2rem; padding: 1.4rem 1.2rem; text-align: center; font-size: 0.9rem; color: var(--muted); }
+    footer.site nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.4rem 1.2rem; margin-bottom: 0.9rem; }
+    footer.site a { color: var(--text); text-decoration: none; font-family: var(--mono); font-size: 0.85rem; }
+    footer.site a:hover { color: var(--cyan); text-decoration: underline; }
+    footer.site p { margin: 0; }
+
+    @media (max-width: 480px) {
+      .row { flex-direction: column; }
+      .toggle { padding: 0.7rem; }
+      .tool { padding: 1.3rem 1.05rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { .orb { animation: none; } .convert { transition: none; } }
+  
+    /* Conversion type tabs: every type visible at once */
+    .flabel { display: block; font-family: var(--mono); font-size: 0.78rem; color: var(--muted); letter-spacing: 0.02em; margin-bottom: 0.6rem; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .tab {
+      font: inherit; font-size: 0.88rem; font-weight: 600;
+      color: var(--text); background: #fff;
+      border: 1px solid var(--glass-line); border-radius: 999px;
+      padding: 0.5rem 0.95rem; cursor: pointer; line-height: 1.2;
+      transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+    .tab:hover { border-color: #0A0A0A; background: #EEF1FA; }
+    .tab[aria-selected="true"] {
+      background: linear-gradient(135deg, var(--violet), var(--cyan));
+      border-color: transparent; color: #fff;
+      box-shadow: none;
+    }
+    .tab:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .chip {
+      font: inherit; font-size: 0.85rem; font-weight: 600; color: var(--text);
+      background: #fff; border: 1px solid var(--glass-line);
+      border-radius: 10px; padding: 0.45rem 0.7rem; cursor: pointer; line-height: 1.2;
+    }
+    .chip:hover { border-color: #0A0A0A; background: #EEF1FA; }
+    .chip[aria-pressed="true"] { background: linear-gradient(135deg, var(--violet), var(--cyan)); border-color: transparent; color: #fff; box-shadow: none; }
+    .chip:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+    .flabel + .chips, .flabel + .tabs { margin-top: 0; }
+    .toolLinks { margin-top: 0.8rem; }
+    .toolLinks a { text-decoration: none; }
+    .tabs-note { font-size: 0.82rem; color: var(--muted); margin: 0.6rem 0 0; }
+
+    /* Converter controls */
+    select { appearance: none; -webkit-appearance: none; cursor: pointer; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 18px) 55%, calc(100% - 13px) 55%; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; padding-right: 2.2rem; }
+    select option { background: #ffffff; color: var(--text); }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .swap { align-self: end; width: 3rem; height: 3rem; border-radius: 12px; border: 1px solid var(--glass-line); background: transparent; color: var(--text); font-size: 1.2rem; cursor: pointer; flex: 0 0 auto; }
+    .swap:hover { color: var(--cyan); }
+    .swaprow { display: flex; gap: 0.6rem; align-items: flex-end; }
+    .swaprow > div { flex: 1; min-width: 0; }
+    .result { margin-top: 1.4rem; padding: 1.2rem 1.25rem; }
+    .result .label { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); margin: 0 0 0.4rem; }
+    .result .answer { font-family: var(--display); font-size: clamp(1.5rem, 5vw, 2.1rem); font-weight: 700; line-height: 1.15; margin: 0; overflow-wrap: anywhere; }
+    .result .formula { color: var(--muted); font-size: 0.92rem; margin: 0.6rem 0 0; overflow-wrap: anywhere; }
+    .result.error .answer { color: #D13A47; font-size: 1.05rem; font-weight: 500; font-family: var(--body); }
+    .quick { margin-top: 1.1rem; }
+    .quick h2 { font-family: var(--mono); font-size: 0.75rem; font-weight: 500; color: var(--muted); letter-spacing: 0.02em; margin: 0 0 0.5rem; }
+    table.quick-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+    table.quick-table td { padding: 0.45rem 0.2rem; border-top: 1px solid var(--glass-line); overflow-wrap: anywhere; }
+    table.quick-table td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+    .hint { font-size: 0.82rem; color: var(--muted); margin: 0.45rem 0 0; }
+    @media (max-width: 480px) { .grid2 { grid-template-columns: 1fr; } }
+
+    /* Two-column tool: type list on the left, converter on the right */
+    @media (min-width: 860px) {
+      .page { max-width: calc(1232px + 2.2rem); }
+      .tool { display: grid; grid-template-columns: 15rem minmax(0, 1fr); grid-template-rows: repeat(7, auto) 1fr; column-gap: 1.75rem; align-content: start; }
+      .tool > h1, .tool > .intro { grid-column: 1 / -1; }
+      #converter { display: contents; }
+      #converter > .field:first-child { grid-column: 1; grid-row: 3 / span 6; align-self: start; padding-right: 1.5rem; border-right: 1px solid var(--glass-line); }
+      #converter > :not(:first-child), .tool > .result, .tool > .quick { grid-column: 2; }
+      #tabs { flex-direction: column; flex-wrap: nowrap; gap: 0.35rem; }
+      #tabs .tab { width: 100%; text-align: left; border-radius: 10px; }
+    }
+</style>
+<link rel="stylesheet" href="/header.css"><style>.site-header{font-family:"Instrument Sans",system-ui,sans-serif;font-size:17px;line-height:1.5}.site-header .nav > a,.site-header .nav-dd-btn{font-size:.82rem}</style>
+  <meta name="google-adsense-account" content="ca-pub-1356293872894760">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1356293872894760"
+     crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="/ads.css">
+  <script defer src="/ads.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Grams to Tola Converter", "url": "https://madebywaleed.com/tools/converters/universal-converter/grams-to-tola/", "description": "Convert grams to tola instantly. 1 gram is 0.0857354 tola. Free, no sign-up, works in your browser.", "isPartOf": {"@type": "WebSite", "name": "MadeByWaleed", "url": "https://madebywaleed.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Converters", "item": "https://madebywaleed.com/tools/converters/"}, {"@type": "ListItem", "position": 2, "name": "Universal Converter", "item": "https://madebywaleed.com/tools/converters/universal-converter/"}, {"@type": "ListItem", "position": 3, "name": "Grams to Tola", "item": "https://madebywaleed.com/tools/converters/universal-converter/grams-to-tola/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many tola are in 1 gram?", "acceptedAnswer": {"@type": "Answer", "text": "1 gram is 0.0857354 tola."}}, {"@type": "Question", "name": "How many grams are in 1 tola?", "acceptedAnswer": {"@type": "Answer", "text": "1 tola is 11.6638 grams."}}, {"@type": "Question", "name": "How do I convert grams to tola?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply the grams by 0.0857354. For example 100 g = 8.5735 tola."}}]}]}</script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W3B9LHSJ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+
+  <header class="site-header"><div class="wrap"><span class="brand"><a class="brand-mark" href="/" tabindex="-1" aria-hidden="true"></a><a class="wordmark" href="/">MadeByWaleed</a></span><nav class="nav" aria-label="Main"><div class="nav-dd"><a class="nav-dd-btn" href="/apps/">Apps</a><div class="dd"><div class="dd-panel"><a class="dd-all" href="/apps/">All apps</a><a href="/apps/istiqamah/">Istiqamah</a><a href="/apps/status-saver/">Status Saver</a><a href="/apps/waraq-scanner/">Waraq Scanner</a><a href="/apps/devicescanpro/">DeviceScan Pro</a><a href="/apps/yadawana/">Yadawana</a><a href="/apps/myrides/">MyRides</a><a href="/apps/lmarsys/">LmarSys</a></div></div></div><div class="nav-dd"><a class="nav-dd-btn" href="/tools/" aria-current="page">Tools</a><div class="dd"><div class="dd-panel"><a class="dd-all" href="/tools/">All tools</a><a href="/tools/device-testers/">Device testers</a><a href="/tools/converters/">Converters</a><a href="/tools/calculators/">Calculators</a><a href="/tools/utilities/">Utilities</a></div></div></div><a href="/guides/">Guides</a><a href="/about/">About</a><a href="https://waleedkhan.agency/">Agency ↗</a></nav><a class="button" href="/support/">Support</a><details class="menu"><summary>Menu</summary><nav aria-label="Mobile"><details class="nav-dd-m"><summary>Apps</summary><div class="dd-panel-m"><a class="dd-all" href="/apps/">All apps</a><a href="/apps/istiqamah/">Istiqamah</a><a href="/apps/status-saver/">Status Saver</a><a href="/apps/waraq-scanner/">Waraq Scanner</a><a href="/apps/devicescanpro/">DeviceScan Pro</a><a href="/apps/yadawana/">Yadawana</a><a href="/apps/myrides/">MyRides</a><a href="/apps/lmarsys/">LmarSys</a></div></details><details class="nav-dd-m"><summary>Tools</summary><div class="dd-panel-m"><a class="dd-all" href="/tools/">All tools</a><a href="/tools/device-testers/">Device testers</a><a href="/tools/converters/">Converters</a><a href="/tools/calculators/">Calculators</a><a href="/tools/utilities/">Utilities</a></div></details><a href="/guides/">Guides.</a><a href="/about/">About.</a><a href="/support/">Support.</a><a href="https://waleedkhan.agency/">Agency ↗</a></nav></details></div></header>
+  <div class="orb orb-1" aria-hidden="true"></div>
+  <div class="orb orb-2" aria-hidden="true"></div>
+  <div class="orb orb-3" aria-hidden="true"></div>
+
+  <div class="page"><div aria-hidden="true" style="height:5.5rem"></div>
+
+
+    <main>
+      <section class="tool glass" aria-labelledby="tool-title">
+        <h1 id="tool-title">Grams to Tola Converter<span class="dot">.</span></h1>
+        <p class="intro">Convert grams to tola. 1 gram = 0.0857354 tola. Type an amount and the answer updates as you type. Use the swap button to go the other way, or pick any other unit.</p>
+
+        <form id="converter" novalidate data-category="Weight and mass" data-from="Gram (g)" data-to="Tola" data-amount="1">
+          <div class="field">
+            <span class="flabel" id="cat-label">Choose a type of conversion</span>
+            <div class="tabs" role="tablist" aria-labelledby="cat-label" id="tabs"></div>
+            <input type="hidden" id="category" value="Length">
+          </div>
+
+          <div class="field">
+            <label for="amount">Amount</label>
+            <input type="number" id="amount" inputmode="decimal" step="any" value="1" aria-describedby="amount-hint">
+            <p class="hint" id="amount-hint">Type any amount. Decimals work too.</p>
+          </div>
+
+          <div class="swaprow swapgrid">
+            <div class="field">
+              <span class="flabel">From</span>
+              <div class="chips" id="fromChips" role="group" aria-label="From unit"></div>
+            </div>
+            <button type="button" class="swap" id="swap" aria-label="Swap from and to units">&#8646;</button>
+            <div class="field">
+              <span class="flabel">To</span>
+              <div class="chips" id="toChips" role="group" aria-label="To unit"></div>
+            </div>
+          </div>
+
+          <div class="field" id="extra" hidden></div>
+          <input type="hidden" id="from"><input type="hidden" id="to">
+        </form>
+
+        <div class="result glass" id="result" role="status" aria-live="polite">
+          <p class="label">Result</p>
+          <p class="answer" id="answer"></p>
+          <p class="formula" id="formula"></p>
+        </div>
+
+        <div class="quick glass" style="padding:1rem 1.1rem">
+          <h2 id="quick-title">Common values</h2>
+          <table class="quick-table" aria-labelledby="quick-title"><tbody id="quick"></tbody></table>
+        </div>
+      </section>
+    </main>
+
+
+    <section class="content" aria-labelledby="guide-title">
+
+      <div class="glass content-card">
+        <h2 id="guide-title">How to convert grams to tola</h2>
+        <p>The gram is a metric unit of weight, one thousandth of a kilogram. The tola is a traditional unit of weight in Pakistan, India and Bangladesh, used mostly for gold and silver. One gram is 0.0857354 tola.</p>
+        <p>To convert grams to tola, multiply the grams by 0.0857354. To go the other way, divide the tola by 0.0857354.</p>
+        <p>Example: 100 g = 8.5735 tola.</p>
+      </div>
+
+      <div class="mbw-ad-inart"><span class="mbw-ad-label">Advertisement</span>
+        <ins class="adsbygoogle" style="display:block; text-align:center;" data-ad-layout="in-article" data-ad-format="fluid" data-ad-client="ca-pub-1356293872894760" data-ad-slot="3250639318"></ins></div>
+      <div class="glass content-card">
+        <h2>Grams to Tola chart</h2>
+        <table class="quick-table"><tbody><tr><td>5 g</td><td>0.4287 tola</td></tr><tr><td>10 g</td><td>0.8574 tola</td></tr><tr><td>20 g</td><td>1.7147 tola</td></tr><tr><td>50 g</td><td>4.2868 tola</td></tr><tr><td>100 g</td><td>8.5735 tola</td></tr><tr><td>250 g</td><td>21.4338 tola</td></tr><tr><td>500 g</td><td>42.8677 tola</td></tr><tr><td>1,000 g</td><td>85.7354 tola</td></tr></tbody></table>
+        <details class="faq fullchart"><summary>Show full chart (1 to 100 g)</summary><div style="max-height:360px;overflow:auto;font-size:.9rem"><table class="quick-table"><tbody><tr><td>1 g</td><td>0.086 tola</td><td>2 g</td><td>0.171 tola</td><td>3 g</td><td>0.257 tola</td></tr><tr><td>4 g</td><td>0.343 tola</td><td>5 g</td><td>0.429 tola</td><td>6 g</td><td>0.514 tola</td></tr><tr><td>7 g</td><td>0.600 tola</td><td>8 g</td><td>0.686 tola</td><td>9 g</td><td>0.772 tola</td></tr><tr><td>10 g</td><td>0.857 tola</td><td>11 g</td><td>0.943 tola</td><td>12 g</td><td>1.03 tola</td></tr><tr><td>13 g</td><td>1.11 tola</td><td>14 g</td><td>1.20 tola</td><td>15 g</td><td>1.29 tola</td></tr><tr><td>16 g</td><td>1.37 tola</td><td>17 g</td><td>1.46 tola</td><td>18 g</td><td>1.54 tola</td></tr><tr><td>19 g</td><td>1.63 tola</td><td>20 g</td><td>1.71 tola</td><td>21 g</td><td>1.80 tola</td></tr><tr><td>22 g</td><td>1.89 tola</td><td>23 g</td><td>1.97 tola</td><td>24 g</td><td>2.06 tola</td></tr><tr><td>25 g</td><td>2.14 tola</td><td>26 g</td><td>2.23 tola</td><td>27 g</td><td>2.31 tola</td></tr><tr><td>28 g</td><td>2.40 tola</td><td>29 g</td><td>2.49 tola</td><td>30 g</td><td>2.57 tola</td></tr><tr><td>31 g</td><td>2.66 tola</td><td>32 g</td><td>2.74 tola</td><td>33 g</td><td>2.83 tola</td></tr><tr><td>34 g</td><td>2.92 tola</td><td>35 g</td><td>3.00 tola</td><td>36 g</td><td>3.09 tola</td></tr><tr><td>37 g</td><td>3.17 tola</td><td>38 g</td><td>3.26 tola</td><td>39 g</td><td>3.34 tola</td></tr><tr><td>40 g</td><td>3.43 tola</td><td>41 g</td><td>3.52 tola</td><td>42 g</td><td>3.60 tola</td></tr><tr><td>43 g</td><td>3.69 tola</td><td>44 g</td><td>3.77 tola</td><td>45 g</td><td>3.86 tola</td></tr><tr><td>46 g</td><td>3.94 tola</td><td>47 g</td><td>4.03 tola</td><td>48 g</td><td>4.12 tola</td></tr><tr><td>49 g</td><td>4.20 tola</td><td>50 g</td><td>4.29 tola</td><td>51 g</td><td>4.37 tola</td></tr><tr><td>52 g</td><td>4.46 tola</td><td>53 g</td><td>4.54 tola</td><td>54 g</td><td>4.63 tola</td></tr><tr><td>55 g</td><td>4.72 tola</td><td>56 g</td><td>4.80 tola</td><td>57 g</td><td>4.89 tola</td></tr><tr><td>58 g</td><td>4.97 tola</td><td>59 g</td><td>5.06 tola</td><td>60 g</td><td>5.14 tola</td></tr><tr><td>61 g</td><td>5.23 tola</td><td>62 g</td><td>5.32 tola</td><td>63 g</td><td>5.40 tola</td></tr><tr><td>64 g</td><td>5.49 tola</td><td>65 g</td><td>5.57 tola</td><td>66 g</td><td>5.66 tola</td></tr><tr><td>67 g</td><td>5.74 tola</td><td>68 g</td><td>5.83 tola</td><td>69 g</td><td>5.92 tola</td></tr><tr><td>70 g</td><td>6.00 tola</td><td>71 g</td><td>6.09 tola</td><td>72 g</td><td>6.17 tola</td></tr><tr><td>73 g</td><td>6.26 tola</td><td>74 g</td><td>6.34 tola</td><td>75 g</td><td>6.43 tola</td></tr><tr><td>76 g</td><td>6.52 tola</td><td>77 g</td><td>6.60 tola</td><td>78 g</td><td>6.69 tola</td></tr><tr><td>79 g</td><td>6.77 tola</td><td>80 g</td><td>6.86 tola</td><td>81 g</td><td>6.94 tola</td></tr><tr><td>82 g</td><td>7.03 tola</td><td>83 g</td><td>7.12 tola</td><td>84 g</td><td>7.20 tola</td></tr><tr><td>85 g</td><td>7.29 tola</td><td>86 g</td><td>7.37 tola</td><td>87 g</td><td>7.46 tola</td></tr><tr><td>88 g</td><td>7.54 tola</td><td>89 g</td><td>7.63 tola</td><td>90 g</td><td>7.72 tola</td></tr><tr><td>91 g</td><td>7.80 tola</td><td>92 g</td><td>7.89 tola</td><td>93 g</td><td>7.97 tola</td></tr><tr><td>94 g</td><td>8.06 tola</td><td>95 g</td><td>8.14 tola</td><td>96 g</td><td>8.23 tola</td></tr><tr><td>97 g</td><td>8.32 tola</td><td>98 g</td><td>8.40 tola</td><td>99 g</td><td>8.49 tola</td></tr><tr><td>100 g</td><td>8.57 tola</td></tr></tbody></table></div></details>
+      </div>
+
+      <div class="glass content-card">
+        <h2>Tola to Grams chart</h2>
+        <table class="quick-table"><tbody><tr><td>0.5 tola</td><td>5.8319 g</td></tr><tr><td>1 tola</td><td>11.6638 g</td></tr><tr><td>2 tola</td><td>23.3276 g</td></tr><tr><td>5 tola</td><td>58.319 g</td></tr><tr><td>10 tola</td><td>116.638 g</td></tr><tr><td>20 tola</td><td>233.276 g</td></tr><tr><td>50 tola</td><td>583.19 g</td></tr></tbody></table>
+        <details class="faq fullchart"><summary>Show full chart (1 to 100 tola)</summary><div style="max-height:360px;overflow:auto;font-size:.9rem"><table class="quick-table"><tbody><tr><td>1 tola</td><td>11.66 g</td><td>2 tola</td><td>23.33 g</td><td>3 tola</td><td>34.99 g</td></tr><tr><td>4 tola</td><td>46.66 g</td><td>5 tola</td><td>58.32 g</td><td>6 tola</td><td>69.98 g</td></tr><tr><td>7 tola</td><td>81.65 g</td><td>8 tola</td><td>93.31 g</td><td>9 tola</td><td>104.97 g</td></tr><tr><td>10 tola</td><td>116.64 g</td><td>11 tola</td><td>128.30 g</td><td>12 tola</td><td>139.97 g</td></tr><tr><td>13 tola</td><td>151.63 g</td><td>14 tola</td><td>163.29 g</td><td>15 tola</td><td>174.96 g</td></tr><tr><td>16 tola</td><td>186.62 g</td><td>17 tola</td><td>198.28 g</td><td>18 tola</td><td>209.95 g</td></tr><tr><td>19 tola</td><td>221.61 g</td><td>20 tola</td><td>233.28 g</td><td>21 tola</td><td>244.94 g</td></tr><tr><td>22 tola</td><td>256.60 g</td><td>23 tola</td><td>268.27 g</td><td>24 tola</td><td>279.93 g</td></tr><tr><td>25 tola</td><td>291.59 g</td><td>26 tola</td><td>303.26 g</td><td>27 tola</td><td>314.92 g</td></tr><tr><td>28 tola</td><td>326.59 g</td><td>29 tola</td><td>338.25 g</td><td>30 tola</td><td>349.91 g</td></tr><tr><td>31 tola</td><td>361.58 g</td><td>32 tola</td><td>373.24 g</td><td>33 tola</td><td>384.91 g</td></tr><tr><td>34 tola</td><td>396.57 g</td><td>35 tola</td><td>408.23 g</td><td>36 tola</td><td>419.90 g</td></tr><tr><td>37 tola</td><td>431.56 g</td><td>38 tola</td><td>443.22 g</td><td>39 tola</td><td>454.89 g</td></tr><tr><td>40 tola</td><td>466.55 g</td><td>41 tola</td><td>478.22 g</td><td>42 tola</td><td>489.88 g</td></tr><tr><td>43 tola</td><td>501.54 g</td><td>44 tola</td><td>513.21 g</td><td>45 tola</td><td>524.87 g</td></tr><tr><td>46 tola</td><td>536.53 g</td><td>47 tola</td><td>548.20 g</td><td>48 tola</td><td>559.86 g</td></tr><tr><td>49 tola</td><td>571.53 g</td><td>50 tola</td><td>583.19 g</td><td>51 tola</td><td>594.85 g</td></tr><tr><td>52 tola</td><td>606.52 g</td><td>53 tola</td><td>618.18 g</td><td>54 tola</td><td>629.85 g</td></tr><tr><td>55 tola</td><td>641.51 g</td><td>56 tola</td><td>653.17 g</td><td>57 tola</td><td>664.84 g</td></tr><tr><td>58 tola</td><td>676.50 g</td><td>59 tola</td><td>688.16 g</td><td>60 tola</td><td>699.83 g</td></tr><tr><td>61 tola</td><td>711.49 g</td><td>62 tola</td><td>723.16 g</td><td>63 tola</td><td>734.82 g</td></tr><tr><td>64 tola</td><td>746.48 g</td><td>65 tola</td><td>758.15 g</td><td>66 tola</td><td>769.81 g</td></tr><tr><td>67 tola</td><td>781.47 g</td><td>68 tola</td><td>793.14 g</td><td>69 tola</td><td>804.80 g</td></tr><tr><td>70 tola</td><td>816.47 g</td><td>71 tola</td><td>828.13 g</td><td>72 tola</td><td>839.79 g</td></tr><tr><td>73 tola</td><td>851.46 g</td><td>74 tola</td><td>863.12 g</td><td>75 tola</td><td>874.78 g</td></tr><tr><td>76 tola</td><td>886.45 g</td><td>77 tola</td><td>898.11 g</td><td>78 tola</td><td>909.78 g</td></tr><tr><td>79 tola</td><td>921.44 g</td><td>80 tola</td><td>933.10 g</td><td>81 tola</td><td>944.77 g</td></tr><tr><td>82 tola</td><td>956.43 g</td><td>83 tola</td><td>968.10 g</td><td>84 tola</td><td>979.76 g</td></tr><tr><td>85 tola</td><td>991.42 g</td><td>86 tola</td><td>1003.09 g</td><td>87 tola</td><td>1014.75 g</td></tr><tr><td>88 tola</td><td>1026.41 g</td><td>89 tola</td><td>1038.08 g</td><td>90 tola</td><td>1049.74 g</td></tr><tr><td>91 tola</td><td>1061.41 g</td><td>92 tola</td><td>1073.07 g</td><td>93 tola</td><td>1084.73 g</td></tr><tr><td>94 tola</td><td>1096.40 g</td><td>95 tola</td><td>1108.06 g</td><td>96 tola</td><td>1119.72 g</td></tr><tr><td>97 tola</td><td>1131.39 g</td><td>98 tola</td><td>1143.05 g</td><td>99 tola</td><td>1154.72 g</td></tr><tr><td>100 tola</td><td>1166.38 g</td></tr></tbody></table></div></details>
+      </div>
+
+      <div class="glass content-card">
+        <h2>Common questions</h2>
+        <details class="faq"><summary>How many tola are in 1 gram?</summary><p>1 gram is 0.0857354 tola.</p></details>
+<details class="faq"><summary>How many grams are in 1 tola?</summary><p>1 tola is 11.6638 grams.</p></details>
+<details class="faq"><summary>How do I convert grams to tola?</summary><p>Multiply the grams by 0.0857354. For example 100 g = 8.5735 tola.</p></details>
+
+      </div>
+
+      <div class="glass content-card">
+        <h2>More conversions</h2>
+        <div class="tabs toolLinks">
+          <a class="tab" href="/tools/converters/universal-converter/tola-to-grams/">Tola to Grams</a>
+          <a class="tab" href="/tools/converters/universal-converter/seer-to-kg/">Seer to Kg</a>
+          <a class="tab" href="/tools/converters/universal-converter/maund-to-kg/">Maund to Kg</a>
+          <a class="tab" href="/tools/converters/universal-converter/kg-to-pounds/">Kg to Pounds</a>
+          <a class="tab" href="/tools/converters/universal-converter/pounds-to-kg/">Pounds to Kg</a>
+          <a class="tab" href="/tools/converters/universal-converter/maund-to-seer/">Maund to Seer</a>
+          <a class="tab" href="/tools/converters/universal-converter/tola-to-ounces/">Tola to Ounces</a>
+          <a class="tab" href="/tools/converters/universal-converter/ounces-to-grams/">Ounces to Grams</a>
+          <a class="tab" href="/tools/converters/universal-converter/grams-to-ounces/">Grams to Ounces</a>
+          <a class="tab" href="/tools/converters/universal-converter/stone-to-kg/">Stone to Kg</a>
+          <a class="tab" href="/tools/converters/universal-converter/tons-to-kg/">Tons to Kg</a>
+          <a class="tab" href="/tools/converters/universal-converter/kg-to-stone/">Kg to Stone</a>
+          <a class="tab" href="/tools/converters/universal-converter/seer-to-pounds/">Seer to Pounds</a>
+          <a class="tab" href="/tools/converters/universal-converter/maund-to-pounds/">Maund to Pounds</a>
+          <a class="tab" href="/tools/converters/universal-converter/kg-to-seer/">Kg to Seer</a>
+          <a class="tab" href="/tools/converters/universal-converter/kg-to-maund/">Kg to Maund</a>
+          <a class="tab" href="/tools/converters/universal-converter/kg-to-tola/">Kg to Tola</a>
+          <a class="tab" href="/tools/converters/universal-converter/tola-to-kg/">Tola to Kg</a>
+          <a class="tab" href="/tools/converters/universal-converter/seer-to-grams/">Seer to Grams</a>
+          <a class="tab" href="/tools/converters/universal-converter/">All unit conversions</a>
+          <a class="tab" href="/tools/converters/">All converters</a>
+        </div>
+      </div>
+    </section>
+
+  <div class="mbw-ad-bottom" aria-label="Advertisement"><span class="mbw-ad-label">Advertisement</span>
+    <ins class="adsbygoogle" style="display:block" data-ad-format="autorelaxed" data-ad-client="ca-pub-1356293872894760" data-ad-slot="5587147711"></ins></div>
+    <footer class="site glass">
+      <nav aria-label="Footer">
+        <a href="/privacy-policy/">Privacy Policy</a>
+        <a href="/about/">About Us</a>
+        <a href="/support/">Support</a>
+        <a href="mailto:support@madebywaleed.com">Contact</a>
+      </nav>
+      <p>&copy; 2026 MadeByWaleed, a brand of MBW Technologies (SMC-Private) Limited (CUIN 0366589). Free tool by MadeByWaleed.</p>
+    </footer>
+  </div>
+  <script src="/tools/converters/universal-converter/converter.js"></script>
+<script src="/script.js"></script>
+</body>
+</html>

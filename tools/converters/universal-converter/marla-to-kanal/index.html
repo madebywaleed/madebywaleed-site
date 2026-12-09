@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-W3B9LHSJ');</script>
+<!-- End Google Tag Manager -->
+
+    <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marla to Kanal Converter + Chart | MadeByWaleed</title>
+  <meta name="description" content="Convert marla to kanal instantly. 1 marla is 0.05 kanal. Free, no sign-up, works in your browser.">
+  <meta name="theme-color" content="#0A0A0A">
+  <meta property="og:title" content="Marla to Kanal Converter + Chart | MadeByWaleed">
+  <meta property="og:description" content="Convert marla to kanal instantly. 1 marla is 0.05 kanal. Free, no sign-up, works in your browser.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://madebywaleed.com/tools/converters/universal-converter/marla-to-kanal/">
+  <link rel="canonical" href="https://madebywaleed.com/tools/converters/universal-converter/marla-to-kanal/">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/dev.css">
+  <style>
+    :root {
+      --base: #F7F8FD;
+      --glass: #ffffff;
+      --glass-line: #E3E6EE;
+      --text: #0A0A0A;
+      --muted: #5A6A85;
+      --violet: #0A0A0A;
+      --cyan: #0A0A0A;
+      --amber: #5A6A85;
+      --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+      --body: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--base);
+      color: var(--text);
+      font-family: var(--body);
+      font-size: 1rem;
+      line-height: 1.6;
+      position: relative;
+      overflow-x: hidden;
+    }
+    /* Site design: no coloured orbs */
+    .orb { display: none !important; }
+    /* Blurred colour orbs behind everything */
+    .orb { position: fixed; border-radius: 50%; filter: blur(90px); opacity: 0.55; z-index: 0; pointer-events: none; animation: drift 22s ease-in-out infinite alternate; }
+    .orb-1 { width: 42rem; height: 42rem; background: var(--violet); top: -12rem; left: -10rem; }
+    .orb-2 { width: 36rem; height: 36rem; background: var(--cyan); top: 30%; right: -12rem; animation-duration: 28s; }
+    .orb-3 { width: 30rem; height: 30rem; background: var(--amber); bottom: -10rem; left: 20%; opacity: 0.35; animation-duration: 24s; }
+    @keyframes drift { from { transform: translate(0,0) scale(1); } to { transform: translate(40px,-30px) scale(1.08); } }
+
+    .page { position: relative; z-index: 1; max-width: 46rem; margin: 0 auto; padding: 1.25rem 1.1rem 3rem; }
+
+    /* Frosted glass */
+    .glass {
+      background: var(--glass);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-line);
+      border-radius: 20px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    }
+
+    /* Top bar */
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.7rem 1rem; margin-bottom: 1.25rem; }
+    .topbar a { color: var(--text); text-decoration: none; font-family: var(--mono); font-size: 0.85rem; }
+    .topbar nav { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .topbar nav a:hover { color: var(--cyan); }
+    .brand { font-family: var(--display) !important; font-weight: 700; font-size: 0.95rem !important; }
+
+    /* Ad slots: spaced clear of buttons so nothing overlaps or invites accidental clicks */
+    .ad-slot { margin: 1.5rem 0; min-height: 100px; display: flex; align-items: center; justify-content: center; }
+    .ad-label { display: block; text-align: center; font-family: var(--mono); font-size: 0.7rem; color: var(--muted); margin-bottom: 0.4rem; letter-spacing: 0.04em; }
+    .ad-slot ins { display: block; width: 100%; }
+
+    /* Tool card */
+    .tool { padding: 1.6rem 1.4rem 1.7rem; }
+    h1 { font-family: var(--display); font-weight: 700; font-size: clamp(2.2rem, 7vw, 3.2rem); line-height: 0.98; letter-spacing: -0.045em; margin: 0 0 0.6rem; }
+    h1 .dot { color: var(--cyan); }
+    .intro { color: var(--muted); margin: 0 0 1.6rem; font-size: 1rem; }
+
+    label { display: block; font-family: var(--mono); font-size: 0.78rem; color: var(--muted); letter-spacing: 0.02em; margin-bottom: 0.45rem; }
+    .field { margin-bottom: 1.25rem; }
+    .row { display: flex; gap: 0.5rem; align-items: stretch; }
+    input[type="text"], input[type="number"], input[type="password"], select { background: #ffffff !important; color: var(--text) !important; border: 1px solid var(--glass-line) !important;
+      width: 100%;
+      background: rgba(15,23,42,0.6);
+      color: var(--text);
+      border: 1px solid var(--glass-line);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      font: inherit;
+      font-size: 1rem;
+    }
+    input:focus { outline: 2px solid var(--cyan); outline-offset: 2px; border-color: transparent; }
+    .toggle {
+      flex: 0 0 auto;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--glass-line);
+      border-radius: 12px;
+      padding: 0 0.9rem;
+      font: inherit;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .toggle:hover { color: var(--text); }
+    .hint { font-size: 0.82rem; color: var(--muted); margin: 0.45rem 0 0; }
+
+    /* Glowing accent button, with space around it */
+    .convert {
+      display: block;
+      width: 100%;
+      margin: 1.6rem 0 0;
+      padding: 1rem 1.2rem;
+      border: 0;
+      border-radius: 14px;
+      cursor: pointer;
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: #fff;
+      background: linear-gradient(135deg, var(--violet), var(--cyan));
+      box-shadow: 0 0 22px rgba(124,58,237,0.55), 0 0 40px rgba(6,182,212,0.25);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s;
+    }
+    .convert:hover { transform: translateY(-1px); box-shadow: 0 0 30px rgba(124,58,237,0.75), 0 0 52px rgba(6,182,212,0.35); }
+    .convert:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+    .convert:disabled { opacity: 0.6; cursor: wait; transform: none; }
+
+    /* Output panel */
+    .output { margin-top: 1.6rem; padding: 1.2rem 1.25rem; min-height: 4.5rem; }
+    .output .label { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); margin: 0 0 0.4rem; }
+    .output .answer { font-family: var(--display); font-size: clamp(1.25rem, 4vw, 1.6rem); font-weight: 600; line-height: 1.25; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .output .note { color: var(--muted); font-size: 0.92rem; margin: 0.7rem 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .output.error { border-color: rgba(248,113,113,0.6); }
+    .output.error .answer { color: #D13A47; font-size: 1.05rem; font-weight: 500; font-family: var(--body); }
+    .placeholder { color: var(--muted); font-size: 0.95rem; margin: 0; }
+
+    /* Content section */
+    .content { margin-top: 2.5rem; }
+    .glass.content-card { padding: 1.6rem 1.4rem; margin-bottom: 1.25rem; }
+    .content h2 { font-family: var(--display); font-size: clamp(1.5rem, 4vw, 1.9rem); letter-spacing: -0.03em; margin: 0 0 0.8rem; }
+    .content h3 { font-family: var(--display); font-size: 1.15rem; margin: 1.4rem 0 0.5rem; }
+    .content li::marker { color: var(--muted); }
+    .content p, .content li { color: #0A0A0A; font-size: 1.02rem; line-height: 1.65; }
+    .content ol, .content ul { padding-left: 1.25rem; margin: 0.4rem 0 0; display: grid; gap: 0.4rem; }
+    .content a { color: var(--text); text-decoration: underline; text-underline-offset: 2px; }
+    .content a.tab { text-decoration: none; }
+
+    /* FAQ accordion */
+    details.faq { border-top: 1px solid var(--glass-line); padding: 0.9rem 0; }
+    details.faq:last-child { border-bottom: 1px solid var(--glass-line); }
+    details.faq summary { cursor: pointer; font-family: var(--display); font-weight: 600; font-size: 1.05rem; list-style: none; display: flex; justify-content: space-between; gap: 1rem; align-items: center; }
+    details.faq summary::-webkit-details-marker { display: none; }
+    details.faq summary::after { content: "+"; font-family: var(--mono); color: var(--text); font-size: 1.2rem; }
+    details.faq[open] summary::after { content: "–"; }
+    details.faq p { margin: 0.6rem 0 0; }
+
+    footer.site { margin-top: 2rem; padding: 1.4rem 1.2rem; text-align: center; font-size: 0.9rem; color: var(--muted); }
+    footer.site nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.4rem 1.2rem; margin-bottom: 0.9rem; }
+    footer.site a { color: var(--text); text-decoration: none; font-family: var(--mono); font-size: 0.85rem; }
+    footer.site a:hover { color: var(--cyan); text-decoration: underline; }
+    footer.site p { margin: 0; }
+
+    @media (max-width: 480px) {
+      .row { flex-direction: column; }
+      .toggle { padding: 0.7rem; }
+      .tool { padding: 1.3rem 1.05rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { .orb { animation: none; } .convert { transition: none; } }
+  
+    /* Conversion type tabs: every type visible at once */
+    .flabel { display: block; font-family: var(--mono); font-size: 0.78rem; color: var(--muted); letter-spacing: 0.02em; margin-bottom: 0.6rem; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .tab {
+      font: inherit; font-size: 0.88rem; font-weight: 600;
+      color: var(--text); background: #fff;
+      border: 1px solid var(--glass-line); border-radius: 999px;
+      padding: 0.5rem 0.95rem; cursor: pointer; line-height: 1.2;
+      transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+    .tab:hover { border-color: #0A0A0A; background: #EEF1FA; }
+    .tab[aria-selected="true"] {
+      background: linear-gradient(135deg, var(--violet), var(--cyan));
+      border-color: transparent; color: #fff;
+      box-shadow: none;
+    }
+    .tab:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .chip {
+      font: inherit; font-size: 0.85rem; font-weight: 600; color: var(--text);
+      background: #fff; border: 1px solid var(--glass-line);
+      border-radius: 10px; padding: 0.45rem 0.7rem; cursor: pointer; line-height: 1.2;
+    }
+    .chip:hover { border-color: #0A0A0A; background: #EEF1FA; }
+    .chip[aria-pressed="true"] { background: linear-gradient(135deg, var(--violet), var(--cyan)); border-color: transparent; color: #fff; box-shadow: none; }
+    .chip:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+    .flabel + .chips, .flabel + .tabs { margin-top: 0; }
+    .toolLinks { margin-top: 0.8rem; }
+    .toolLinks a { text-decoration: none; }
+    .tabs-note { font-size: 0.82rem; color: var(--muted); margin: 0.6rem 0 0; }
+
+    /* Converter controls */
+    select { appearance: none; -webkit-appearance: none; cursor: pointer; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 18px) 55%, calc(100% - 13px) 55%; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; padding-right: 2.2rem; }
+    select option { background: #ffffff; color: var(--text); }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .swap { align-self: end; width: 3rem; height: 3rem; border-radius: 12px; border: 1px solid var(--glass-line); background: transparent; color: var(--text); font-size: 1.2rem; cursor: pointer; flex: 0 0 auto; }
+    .swap:hover { color: var(--cyan); }
+    .swaprow { display: flex; gap: 0.6rem; align-items: flex-end; }
+    .swaprow > div { flex: 1; min-width: 0; }
+    .result { margin-top: 1.4rem; padding: 1.2rem 1.25rem; }
+    .result .label { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); margin: 0 0 0.4rem; }
+    .result .answer { font-family: var(--display); font-size: clamp(1.5rem, 5vw, 2.1rem); font-weight: 700; line-height: 1.15; margin: 0; overflow-wrap: anywhere; }
+    .result .formula { color: var(--muted); font-size: 0.92rem; margin: 0.6rem 0 0; overflow-wrap: anywhere; }
+    .result.error .answer { color: #D13A47; font-size: 1.05rem; font-weight: 500; font-family: var(--body); }
+    .quick { margin-top: 1.1rem; }
+    .quick h2 { font-family: var(--mono); font-size: 0.75rem; font-weight: 500; color: var(--muted); letter-spacing: 0.02em; margin: 0 0 0.5rem; }
+    table.quick-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+    table.quick-table td { padding: 0.45rem 0.2rem; border-top: 1px solid var(--glass-line); overflow-wrap: anywhere; }
+    table.quick-table td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+    .hint { font-size: 0.82rem; color: var(--muted); margin: 0.45rem 0 0; }
+    @media (max-width: 480px) { .grid2 { grid-template-columns: 1fr; } }
+
+    /* Two-column tool: type list on the left, converter on the right */
+    @media (min-width: 860px) {
+      .page { max-width: calc(1232px + 2.2rem); }
+      .tool { display: grid; grid-template-columns: 15rem minmax(0, 1fr); grid-template-rows: repeat(7, auto) 1fr; column-gap: 1.75rem; align-content: start; }
+      .tool > h1, .tool > .intro { grid-column: 1 / -1; }
+      #converter { display: contents; }
+      #converter > .field:first-child { grid-column: 1; grid-row: 3 / span 6; align-self: start; padding-right: 1.5rem; border-right: 1px solid var(--glass-line); }
+      #converter > :not(:first-child), .tool > .result, .tool > .quick { grid-column: 2; }
+      #tabs { flex-direction: column; flex-wrap: nowrap; gap: 0.35rem; }
+      #tabs .tab { width: 100%; text-align: left; border-radius: 10px; }
+    }
+</style>
+<link rel="stylesheet" href="/header.css"><style>.site-header{font-family:"Instrument Sans",system-ui,sans-serif;font-size:17px;line-height:1.5}.site-header .nav > a,.site-header .nav-dd-btn{font-size:.82rem}</style>
+  <meta name="google-adsense-account" content="ca-pub-1356293872894760">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1356293872894760"
+     crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="/ads.css">
+  <script defer src="/ads.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Marla to Kanal Converter", "url": "https://madebywaleed.com/tools/converters/universal-converter/marla-to-kanal/", "description": "Convert marla to kanal instantly. 1 marla is 0.05 kanal. Free, no sign-up, works in your browser.", "isPartOf": {"@type": "WebSite", "name": "MadeByWaleed", "url": "https://madebywaleed.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Converters", "item": "https://madebywaleed.com/tools/converters/"}, {"@type": "ListItem", "position": 2, "name": "Universal Converter", "item": "https://madebywaleed.com/tools/converters/universal-converter/"}, {"@type": "ListItem", "position": 3, "name": "Marla to Kanal", "item": "https://madebywaleed.com/tools/converters/universal-converter/marla-to-kanal/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many kanal are in 1 marla?", "acceptedAnswer": {"@type": "Answer", "text": "1 marla is 0.05 kanal."}}, {"@type": "Question", "name": "How many marla are in 1 kanal?", "acceptedAnswer": {"@type": "Answer", "text": "1 kanal is 20 marla."}}, {"@type": "Question", "name": "How do I convert marla to kanal?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply the marla by 0.05. For example 10 marla = 0.5 kanal."}}, {"@type": "Question", "name": "How many marla make a kanal?", "acceptedAnswer": {"@type": "Answer", "text": "20 marla make 1 kanal."}}]}]}</script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W3B9LHSJ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+
+  <header class="site-header"><div class="wrap"><span class="brand"><a class="brand-mark" href="/" tabindex="-1" aria-hidden="true"></a><a class="wordmark" href="/">MadeByWaleed</a></span><nav class="nav" aria-label="Main"><div class="nav-dd"><a class="nav-dd-btn" href="/apps/">Apps</a><div class="dd"><div class="dd-panel"><a class="dd-all" href="/apps/">All apps</a><a href="/apps/istiqamah/">Istiqamah</a><a href="/apps/status-saver/">Status Saver</a><a href="/apps/waraq-scanner/">Waraq Scanner</a><a href="/apps/devicescanpro/">DeviceScan Pro</a><a href="/apps/yadawana/">Yadawana</a><a href="/apps/myrides/">MyRides</a><a href="/apps/lmarsys/">LmarSys</a></div></div></div><div class="nav-dd"><a class="nav-dd-btn" href="/tools/" aria-current="page">Tools</a><div class="dd"><div class="dd-panel"><a class="dd-all" href="/tools/">All tools</a><a href="/tools/device-testers/">Device testers</a><a href="/tools/converters/">Converters</a><a href="/tools/calculators/">Calculators</a><a href="/tools/utilities/">Utilities</a></div></div></div><a href="/guides/">Guides</a><a href="/about/">About</a><a href="https://waleedkhan.agency/">Agency ↗</a></nav><a class="button" href="/support/">Support</a><details class="menu"><summary>Menu</summary><nav aria-label="Mobile"><details class="nav-dd-m"><summary>Apps</summary><div class="dd-panel-m"><a class="dd-all" href="/apps/">All apps</a><a href="/apps/istiqamah/">Istiqamah</a><a href="/apps/status-saver/">Status Saver</a><a href="/apps/waraq-scanner/">Waraq Scanner</a><a href="/apps/devicescanpro/">DeviceScan Pro</a><a href="/apps/yadawana/">Yadawana</a><a href="/apps/myrides/">MyRides</a><a href="/apps/lmarsys/">LmarSys</a></div></details><details class="nav-dd-m"><summary>Tools</summary><div class="dd-panel-m"><a class="dd-all" href="/tools/">All tools</a><a href="/tools/device-testers/">Device testers</a><a href="/tools/converters/">Converters</a><a href="/tools/calculators/">Calculators</a><a href="/tools/utilities/">Utilities</a></div></details><a href="/guides/">Guides.</a><a href="/about/">About.</a><a href="/support/">Support.</a><a href="https://waleedkhan.agency/">Agency ↗</a></nav></details></div></header>
+  <div class="orb orb-1" aria-hidden="true"></div>
+  <div class="orb orb-2" aria-hidden="true"></div>
+  <div class="orb orb-3" aria-hidden="true"></div>
+
+  <div class="page"><div aria-hidden="true" style="height:5.5rem"></div>
+
+
+    <main>
+      <section class="tool glass" aria-labelledby="tool-title">
+        <h1 id="tool-title">Marla to Kanal Converter<span class="dot">.</span></h1>
+        <p class="intro">Convert marla to kanal. 1 marla = 0.05 kanal. Type an amount and the answer updates as you type. Use the swap button to go the other way, or pick any other unit.</p>
+
+        <form id="converter" novalidate data-category="Area and land" data-from="Marla" data-to="Kanal" data-amount="1">
+          <div class="field">
+            <span class="flabel" id="cat-label">Choose a type of conversion</span>
+            <div class="tabs" role="tablist" aria-labelledby="cat-label" id="tabs"></div>
+            <input type="hidden" id="category" value="Length">
+          </div>
+
+          <div class="field">
+            <label for="amount">Amount</label>
+            <input type="number" id="amount" inputmode="decimal" step="any" value="1" aria-describedby="amount-hint">
+            <p class="hint" id="amount-hint">Type any amount. Decimals work too.</p>
+          </div>
+
+          <div class="swaprow swapgrid">
+            <div class="field">
+              <span class="flabel">From</span>
+              <div class="chips" id="fromChips" role="group" aria-label="From unit"></div>
+            </div>
+            <button type="button" class="swap" id="swap" aria-label="Swap from and to units">&#8646;</button>
+            <div class="field">
+              <span class="flabel">To</span>
+              <div class="chips" id="toChips" role="group" aria-label="To unit"></div>
+            </div>
+          </div>
+
+          <div class="field" id="extra" hidden></div>
+          <input type="hidden" id="from"><input type="hidden" id="to">
+        </form>
+
+        <div class="result glass" id="result" role="status" aria-live="polite">
+          <p class="label">Result</p>
+          <p class="answer" id="answer"></p>
+          <p class="formula" id="formula"></p>
+        </div>
+
+        <div class="quick glass" style="padding:1rem 1.1rem">
+          <h2 id="quick-title">Common values</h2>
+          <table class="quick-table" aria-labelledby="quick-title"><tbody id="quick"></tbody></table>
+        </div>
+      </section>
+    </main>
+
+
+    <section class="content" aria-labelledby="guide-title">
+
+      <div class="glass content-card">
+        <h2 id="guide-title">How to convert marla to kanal</h2>
+        <p>The marla is a unit of land area used in Pakistan and northern India. One marla is 272.25 square feet, though local usage can differ. The kanal is a unit of land area used in Pakistan and northern India. One kanal is 20 marla, or 5,445 square feet. One marla is 0.05 kanal.</p>
+        <p>To convert marla to kanal, multiply the marla by 0.05. To go the other way, divide the kanal by 0.05.</p>
+        <p>Example: 10 marla = 0.5 kanal.</p>
+      </div>
+
+      <div class="mbw-ad-inart"><span class="mbw-ad-label">Advertisement</span>
+        <ins class="adsbygoogle" style="display:block; text-align:center;" data-ad-layout="in-article" data-ad-format="fluid" data-ad-client="ca-pub-1356293872894760" data-ad-slot="3250639318"></ins></div>
+      <div class="glass content-card">
+        <h2>Marla to Kanal chart</h2>
+        <table class="quick-table"><tbody><tr><td>1 marla</td><td>0.05 kanal</td></tr><tr><td>2 marla</td><td>0.1 kanal</td></tr><tr><td>5 marla</td><td>0.25 kanal</td></tr><tr><td>10 marla</td><td>0.5 kanal</td></tr><tr><td>20 marla</td><td>1 kanal</td></tr><tr><td>40 marla</td><td>2 kanal</td></tr><tr><td>60 marla</td><td>3 kanal</td></tr><tr><td>100 marla</td><td>5 kanal</td></tr></tbody></table>
+        <details class="faq fullchart"><summary>Show full chart (1 to 100 marla)</summary><div style="max-height:360px;overflow:auto;font-size:.9rem"><table class="quick-table"><tbody><tr><td>1 marla</td><td>0.050 kanal</td><td>2 marla</td><td>0.100 kanal</td><td>3 marla</td><td>0.150 kanal</td></tr><tr><td>4 marla</td><td>0.200 kanal</td><td>5 marla</td><td>0.250 kanal</td><td>6 marla</td><td>0.300 kanal</td></tr><tr><td>7 marla</td><td>0.350 kanal</td><td>8 marla</td><td>0.400 kanal</td><td>9 marla</td><td>0.450 kanal</td></tr><tr><td>10 marla</td><td>0.500 kanal</td><td>11 marla</td><td>0.550 kanal</td><td>12 marla</td><td>0.600 kanal</td></tr><tr><td>13 marla</td><td>0.650 kanal</td><td>14 marla</td><td>0.700 kanal</td><td>15 marla</td><td>0.750 kanal</td></tr><tr><td>16 marla</td><td>0.800 kanal</td><td>17 marla</td><td>0.850 kanal</td><td>18 marla</td><td>0.900 kanal</td></tr><tr><td>19 marla</td><td>0.950 kanal</td><td>20 marla</td><td>1.00 kanal</td><td>21 marla</td><td>1.05 kanal</td></tr><tr><td>22 marla</td><td>1.10 kanal</td><td>23 marla</td><td>1.15 kanal</td><td>24 marla</td><td>1.20 kanal</td></tr><tr><td>25 marla</td><td>1.25 kanal</td><td>26 marla</td><td>1.30 kanal</td><td>27 marla</td><td>1.35 kanal</td></tr><tr><td>28 marla</td><td>1.40 kanal</td><td>29 marla</td><td>1.45 kanal</td><td>30 marla</td><td>1.50 kanal</td></tr><tr><td>31 marla</td><td>1.55 kanal</td><td>32 marla</td><td>1.60 kanal</td><td>33 marla</td><td>1.65 kanal</td></tr><tr><td>34 marla</td><td>1.70 kanal</td><td>35 marla</td><td>1.75 kanal</td><td>36 marla</td><td>1.80 kanal</td></tr><tr><td>37 marla</td><td>1.85 kanal</td><td>38 marla</td><td>1.90 kanal</td><td>39 marla</td><td>1.95 kanal</td></tr><tr><td>40 marla</td><td>2.00 kanal</td><td>41 marla</td><td>2.05 kanal</td><td>42 marla</td><td>2.10 kanal</td></tr><tr><td>43 marla</td><td>2.15 kanal</td><td>44 marla</td><td>2.20 kanal</td><td>45 marla</td><td>2.25 kanal</td></tr><tr><td>46 marla</td><td>2.30 kanal</td><td>47 marla</td><td>2.35 kanal</td><td>48 marla</td><td>2.40 kanal</td></tr><tr><td>49 marla</td><td>2.45 kanal</td><td>50 marla</td><td>2.50 kanal</td><td>51 marla</td><td>2.55 kanal</td></tr><tr><td>52 marla</td><td>2.60 kanal</td><td>53 marla</td><td>2.65 kanal</td><td>54 marla</td><td>2.70 kanal</td></tr><tr><td>55 marla</td><td>2.75 kanal</td><td>56 marla</td><td>2.80 kanal</td><td>57 marla</td><td>2.85 kanal</td></tr><tr><td>58 marla</td><td>2.90 kanal</td><td>59 marla</td><td>2.95 kanal</td><td>60 marla</td><td>3.00 kanal</td></tr><tr><td>61 marla</td><td>3.05 kanal</td><td>62 marla</td><td>3.10 kanal</td><td>63 marla</td><td>3.15 kanal</td></tr><tr><td>64 marla</td><td>3.20 kanal</td><td>65 marla</td><td>3.25 kanal</td><td>66 marla</td><td>3.30 kanal</td></tr><tr><td>67 marla</td><td>3.35 kanal</td><td>68 marla</td><td>3.40 kanal</td><td>69 marla</td><td>3.45 kanal</td></tr><tr><td>70 marla</td><td>3.50 kanal</td><td>71 marla</td><td>3.55 kanal</td><td>72 marla</td><td>3.60 kanal</td></tr><tr><td>73 marla</td><td>3.65 kanal</td><td>74 marla</td><td>3.70 kanal</td><td>75 marla</td><td>3.75 kanal</td></tr><tr><td>76 marla</td><td>3.80 kanal</td><td>77 marla</td><td>3.85 kanal</td><td>78 marla</td><td>3.90 kanal</td></tr><tr><td>79 marla</td><td>3.95 kanal</td><td>80 marla</td><td>4.00 kanal</td><td>81 marla</td><td>4.05 kanal</td></tr><tr><td>82 marla</td><td>4.10 kanal</td><td>83 marla</td><td>4.15 kanal</td><td>84 marla</td><td>4.20 kanal</td></tr><tr><td>85 marla</td><td>4.25 kanal</td><td>86 marla</td><td>4.30 kanal</td><td>87 marla</td><td>4.35 kanal</td></tr><tr><td>88 marla</td><td>4.40 kanal</td><td>89 marla</td><td>4.45 kanal</td><td>90 marla</td><td>4.50 kanal</td></tr><tr><td>91 marla</td><td>4.55 kanal</td><td>92 marla</td><td>4.60 kanal</td><td>93 marla</td><td>4.65 kanal</td></tr><tr><td>94 marla</td><td>4.70 kanal</td><td>95 marla</td><td>4.75 kanal</td><td>96 marla</td><td>4.80 kanal</td></tr><tr><td>97 marla</td><td>4.85 kanal</td><td>98 marla</td><td>4.90 kanal</td><td>99 marla</td><td>4.95 kanal</td></tr><tr><td>100 marla</td><td>5.00 kanal</td></tr></tbody></table></div></details>
+      </div>
+
+      <div class="glass content-card">
+        <h2>Kanal to Marla chart</h2>
+        <table class="quick-table"><tbody><tr><td>1 kanal</td><td>20 marla</td></tr><tr><td>2 kanal</td><td>40 marla</td></tr><tr><td>3 kanal</td><td>60 marla</td></tr><tr><td>4 kanal</td><td>80 marla</td></tr><tr><td>5 kanal</td><td>100 marla</td></tr></tbody></table>
+        <details class="faq fullchart"><summary>Show full chart (1 to 100 kanal)</summary><div style="max-height:360px;overflow:auto;font-size:.9rem"><table class="quick-table"><tbody><tr><td>1 kanal</td><td>20.00 marla</td><td>2 kanal</td><td>40.00 marla</td><td>3 kanal</td><td>60.00 marla</td></tr><tr><td>4 kanal</td><td>80.00 marla</td><td>5 kanal</td><td>100.00 marla</td><td>6 kanal</td><td>120.00 marla</td></tr><tr><td>7 kanal</td><td>140.00 marla</td><td>8 kanal</td><td>160.00 marla</td><td>9 kanal</td><td>180.00 marla</td></tr><tr><td>10 kanal</td><td>200.00 marla</td><td>11 kanal</td><td>220.00 marla</td><td>12 kanal</td><td>240.00 marla</td></tr><tr><td>13 kanal</td><td>260.00 marla</td><td>14 kanal</td><td>280.00 marla</td><td>15 kanal</td><td>300.00 marla</td></tr><tr><td>16 kanal</td><td>320.00 marla</td><td>17 kanal</td><td>340.00 marla</td><td>18 kanal</td><td>360.00 marla</td></tr><tr><td>19 kanal</td><td>380.00 marla</td><td>20 kanal</td><td>400.00 marla</td><td>21 kanal</td><td>420.00 marla</td></tr><tr><td>22 kanal</td><td>440.00 marla</td><td>23 kanal</td><td>460.00 marla</td><td>24 kanal</td><td>480.00 marla</td></tr><tr><td>25 kanal</td><td>500.00 marla</td><td>26 kanal</td><td>520.00 marla</td><td>27 kanal</td><td>540.00 marla</td></tr><tr><td>28 kanal</td><td>560.00 marla</td><td>29 kanal</td><td>580.00 marla</td><td>30 kanal</td><td>600.00 marla</td></tr><tr><td>31 kanal</td><td>620.00 marla</td><td>32 kanal</td><td>640.00 marla</td><td>33 kanal</td><td>660.00 marla</td></tr><tr><td>34 kanal</td><td>680.00 marla</td><td>35 kanal</td><td>700.00 marla</td><td>36 kanal</td><td>720.00 marla</td></tr><tr><td>37 kanal</td><td>740.00 marla</td><td>38 kanal</td><td>760.00 marla</td><td>39 kanal</td><td>780.00 marla</td></tr><tr><td>40 kanal</td><td>800.00 marla</td><td>41 kanal</td><td>820.00 marla</td><td>42 kanal</td><td>840.00 marla</td></tr><tr><td>43 kanal</td><td>860.00 marla</td><td>44 kanal</td><td>880.00 marla</td><td>45 kanal</td><td>900.00 marla</td></tr><tr><td>46 kanal</td><td>920.00 marla</td><td>47 kanal</td><td>940.00 marla</td><td>48 kanal</td><td>960.00 marla</td></tr><tr><td>49 kanal</td><td>980.00 marla</td><td>50 kanal</td><td>1000.00 marla</td><td>51 kanal</td><td>1020.00 marla</td></tr><tr><td>52 kanal</td><td>1040.00 marla</td><td>53 kanal</td><td>1060.00 marla</td><td>54 kanal</td><td>1080.00 marla</td></tr><tr><td>55 kanal</td><td>1100.00 marla</td><td>56 kanal</td><td>1120.00 marla</td><td>57 kanal</td><td>1140.00 marla</td></tr><tr><td>58 kanal</td><td>1160.00 marla</td><td>59 kanal</td><td>1180.00 marla</td><td>60 kanal</td><td>1200.00 marla</td></tr><tr><td>61 kanal</td><td>1220.00 marla</td><td>62 kanal</td><td>1240.00 marla</td><td>63 kanal</td><td>1260.00 marla</td></tr><tr><td>64 kanal</td><td>1280.00 marla</td><td>65 kanal</td><td>1300.00 marla</td><td>66 kanal</td><td>1320.00 marla</td></tr><tr><td>67 kanal</td><td>1340.00 marla</td><td>68 kanal</td><td>1360.00 marla</td><td>69 kanal</td><td>1380.00 marla</td></tr><tr><td>70 kanal</td><td>1400.00 marla</td><td>71 kanal</td><td>1420.00 marla</td><td>72 kanal</td><td>1440.00 marla</td></tr><tr><td>73 kanal</td><td>1460.00 marla</td><td>74 kanal</td><td>1480.00 marla</td><td>75 kanal</td><td>1500.00 marla</td></tr><tr><td>76 kanal</td><td>1520.00 marla</td><td>77 kanal</td><td>1540.00 marla</td><td>78 kanal</td><td>1560.00 marla</td></tr><tr><td>79 kanal</td><td>1580.00 marla</td><td>80 kanal</td><td>1600.00 marla</td><td>81 kanal</td><td>1620.00 marla</td></tr><tr><td>82 kanal</td><td>1640.00 marla</td><td>83 kanal</td><td>1660.00 marla</td><td>84 kanal</td><td>1680.00 marla</td></tr><tr><td>85 kanal</td><td>1700.00 marla</td><td>86 kanal</td><td>1720.00 marla</td><td>87 kanal</td><td>1740.00 marla</td></tr><tr><td>88 kanal</td><td>1760.00 marla</td><td>89 kanal</td><td>1780.00 marla</td><td>90 kanal</td><td>1800.00 marla</td></tr><tr><td>91 kanal</td><td>1820.00 marla</td><td>92 kanal</td><td>1840.00 marla</td><td>93 kanal</td><td>1860.00 marla</td></tr><tr><td>94 kanal</td><td>1880.00 marla</td><td>95 kanal</td><td>1900.00 marla</td><td>96 kanal</td><td>1920.00 marla</td></tr><tr><td>97 kanal</td><td>1940.00 marla</td><td>98 kanal</td><td>1960.00 marla</td><td>99 kanal</td><td>1980.00 marla</td></tr><tr><td>100 kanal</td><td>2000.00 marla</td></tr></tbody></table></div></details>
+      </div>
+
+      <div class="glass content-card">
+        <h2>Common questions</h2>
+        <details class="faq"><summary>How many kanal are in 1 marla?</summary><p>1 marla is 0.05 kanal.</p></details>
+<details class="faq"><summary>How many marla are in 1 kanal?</summary><p>1 kanal is 20 marla.</p></details>
+<details class="faq"><summary>How do I convert marla to kanal?</summary><p>Multiply the marla by 0.05. For example 10 marla = 0.5 kanal.</p></details>
+<details class="faq"><summary>How many marla make a kanal?</summary><p>20 marla make 1 kanal.</p></details>
+
+      </div>
+
+      <div class="glass content-card">
+        <h2>More conversions</h2>
+        <div class="tabs toolLinks">
+          <a class="tab" href="/tools/converters/universal-converter/marla-to-square-feet/">Marla to Square Feet</a>
+          <a class="tab" href="/tools/converters/universal-converter/kanal-to-marla/">Kanal to Marla</a>
+          <a class="tab" href="/tools/converters/universal-converter/kanal-to-square-feet/">Kanal to Square Feet</a>
+          <a class="tab" href="/tools/converters/universal-converter/gaz-to-square-feet/">Gaz to Square Feet</a>
+          <a class="tab" href="/tools/converters/universal-converter/acre-to-kanal/">Acre to Kanal</a>
+          <a class="tab" href="/tools/converters/universal-converter/acre-to-square-feet/">Acre to Square Feet</a>
+          <a class="tab" href="/tools/converters/universal-converter/marla-to-square-meters/">Marla to Square Metres</a>
+          <a class="tab" href="/tools/converters/universal-converter/acres-to-hectares/">Acres to Hectares</a>
+          <a class="tab" href="/tools/converters/universal-converter/square-meters-to-square-feet/">Square Metres to Square Feet</a>
+          <a class="tab" href="/tools/converters/universal-converter/square-feet-to-marla/">Square Feet to Marla</a>
+          <a class="tab" href="/tools/converters/universal-converter/kanal-to-square-meters/">Kanal to Square Metres</a>
+          <a class="tab" href="/tools/converters/universal-converter/square-feet-to-square-meters/">Square Feet to Square Metres</a>
+          <a class="tab" href="/tools/converters/universal-converter/acre-to-marla/">Acre to Marla</a>
+          <a class="tab" href="/tools/converters/universal-converter/">All unit conversions</a>
+          <a class="tab" href="/tools/converters/">All converters</a>
+        </div>
+      </div>
+    </section>
+
+  <div class="mbw-ad-bottom" aria-label="Advertisement"><span class="mbw-ad-label">Advertisement</span>
+    <ins class="adsbygoogle" style="display:block" data-ad-format="autorelaxed" data-ad-client="ca-pub-1356293872894760" data-ad-slot="5587147711"></ins></div>
+    <footer class="site glass">
+      <nav aria-label="Footer">
+        <a href="/privacy-policy/">Privacy Policy</a>
+        <a href="/about/">About Us</a>
+        <a href="/support/">Support</a>
+        <a href="mailto:support@madebywaleed.com">Contact</a>
+      </nav>
+      <p>&copy; 2026 MadeByWaleed, a brand of MBW Technologies (SMC-Private) Limited (CUIN 0366589). Free tool by MadeByWaleed.</p>
+    </footer>
+  </div>
+  <script src="/tools/converters/universal-converter/converter.js"></script>
+<script src="/script.js"></script>
+</body>
+</html>
