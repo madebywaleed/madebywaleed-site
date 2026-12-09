@@ -117,6 +117,69 @@ def _cm_extra():
 ''' % rows
 
 
+TOLA_G = 11.6638
+OZ_G2 = 28.349523125
+TROY_G2 = 31.1034768
+
+
+def _tola_extra():
+    rows = ''.join('<tr><td>%s tola</td><td>%.2f g</td><td>%.3f oz</td><td>%.3f troy oz</td></tr>'
+                   % (t, t * TOLA_G, t * TOLA_G / OZ_G2, t * TOLA_G / TROY_G2)
+                   for t in (0.5, 1, 2, 5, 10, 20, 50, 100))
+    return '''      <div class="glass content-card">
+        <h2>Tola weight chart: grams, ounces and troy ounces</h2>
+        <p>Gold and silver in Pakistan and India are sold by the tola. One tola is 11.6638 grams. In ounces that is 0.4114 standard ounces, or 0.375 troy ounces. International gold prices are quoted per troy ounce, so the troy column is the one to use when you compare a local rate with the world price.</p>
+        <table class="quick-table">
+          <thead><tr><th>Tola</th><th>Grams</th><th>Standard ounces</th><th>Troy ounces</th></tr></thead>
+          <tbody>%s</tbody>
+        </table>
+        <p><strong>Standard vs troy ounce:</strong> the standard (avoirdupois) ounce is 28.35 g and the troy ounce is 31.10 g. The converter above uses the standard ounce. One troy ounce is about 2.67 tola.</p>
+        <p><strong>Gold bars and jewellery:</strong> a 10 tola bar weighs 116.64 g, which is 3.75 troy ounces. These weights are for the piece, not the pure gold in it. For example, 22 karat gold is about 91.7 percent pure, so a 10 tola piece of 22 karat gold holds about 106.9 g of pure gold.</p>
+      </div>
+
+''' % rows
+
+
+SEER_KG = 0.9331
+MAUND_KG = 37.3242
+
+
+def _seer_extra():
+    rows = ''.join('<tr><td>%s seer</td><td>%.2f kg</td><td>%.2f lb</td></tr>' % (x, x * SEER_KG, x * SEER_KG * 2.20462262)
+                   for x in (0.5, 1, 2, 5, 10, 20, 40, 50, 100))
+    return '''      <div class="glass content-card">
+        <h2>Seer and maund weight chart in kg and pounds</h2>
+        <p>The seer and the maund are traditional weights still used in Pakistani and Indian markets for flour, rice, sugar, wheat and other grains. One seer is about 0.9331 kg (933 grams), and one maund is 40 seers, which is 37.32 kg.</p>
+        <table class="quick-table">
+          <thead><tr><th>Seer</th><th>Kilograms</th><th>Pounds</th></tr></thead>
+          <tbody>%s</tbody>
+        </table>
+        <p><strong>Quick estimate:</strong> a seer is a little less than 1 kg, about 7 percent less. So 10 seers is about 9.3 kg, and 40 seers (1 maund) is about 37.3 kg.</p>
+        <p><strong>Buying in bulk:</strong> shops sometimes round a seer to a nearby weight, so on a large purchase ask for the exact weight in kilograms. To go from maund to kg, multiply by 37.3242. To go from kg to maund, divide by 37.3242.</p>
+      </div>
+
+''' % rows
+
+
+def _cups_extra():
+    from fractions import Fraction
+    labels = [('1/4', 0.25), ('1/3', 1 / 3.0), ('1/2', 0.5), ('2/3', 2 / 3.0), ('3/4', 0.75), ('1', 1), ('1 1/2', 1.5), ('2', 2), ('3', 3), ('4', 4), ('6', 6), ('8', 8)]
+    rows = ''.join('<tr><td>%s cup</td><td>%.0f ml</td><td>%.0f ml</td><td>%.0f ml</td></tr>'
+                   % (lab, v * 236.588, v * 250, v * 284.131) for lab, v in labels)
+    return '''      <div class="glass content-card">
+        <h2>Cups to ml chart: US cup, metric cup and UK cup</h2>
+        <p>A cup is not the same size everywhere. The US cup is 236.6 ml. The metric cup used in Australia, New Zealand and many UK and Canadian recipes is 250 ml. The old UK (imperial) cup is 284.1 ml, which is half an imperial pint. The converter above uses the US cup.</p>
+        <table class="quick-table">
+          <thead><tr><th>Cups</th><th>US cup in ml</th><th>Metric cup in ml</th><th>UK cup in ml</th></tr></thead>
+          <tbody>%s</tbody>
+        </table>
+        <p><strong>Which cup should I use?</strong> Use the US cup for American recipes and the metric cup for recipes from Australia, New Zealand or a metric cookbook. If a recipe does not say, the US cup is the safe default, and the difference is only about 6 percent.</p>
+        <p><strong>Dry ingredients:</strong> ml measures volume, not weight. A cup of flour weighs less than a cup of sugar, so use a kitchen scale for baking when the recipe gives grams. Spoon measures also differ: a US tablespoon is 14.8 ml and a metric tablespoon is 15 ml.</p>
+      </div>
+
+''' % rows
+
+
 OVERRIDES = {
     'gallons-to-liters': dict(
         seo='Gallons to Liters (US vs UK Gallon) + Chart',
@@ -143,5 +206,20 @@ OVERRIDES = {
         seo='Cm to Inches + Height Chart in Feet & Inches',
         metadesc='Convert cm to inches instantly. 1 inch = 2.54 cm. Includes a height chart from 140 to 200 cm in inches, feet and inches. Free.',
         extra_html=_cm_extra(),
+    ),
+    'tola-to-ounces': dict(
+        seo='Tola to Ounces & Troy Oz + Gold Weight Chart',
+        metadesc='Convert tola to ounces instantly. 1 tola = 11.66 g = 0.411 oz = 0.375 troy oz. Gold weight chart for 10 tola bars. Free.',
+        extra_html=_tola_extra(),
+    ),
+    'seer-to-kg': dict(
+        seo='Seer to Kg + Maund Weight Chart (Pakistan)',
+        metadesc='Convert seer to kg instantly. 1 seer = 0.9331 kg and 1 maund = 40 seers = 37.32 kg. Weight chart in kg and pounds. Free.',
+        extra_html=_seer_extra(),
+    ),
+    'cups-to-ml': dict(
+        seo='Cups to ml: US, UK & Metric Cup Chart',
+        metadesc='Convert cups to ml. 1 US cup = 236.6 ml, 1 metric cup = 250 ml, 1 UK cup = 284.1 ml. Baking chart for all three. Free.',
+        extra_html=_cups_extra(),
     ),
 }
