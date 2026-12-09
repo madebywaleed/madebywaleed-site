@@ -2,6 +2,9 @@
 """Generates the single-conversion pages under tools/converters/universal-converter/<slug>/.
 Run from the repo root: python3 build/gen_conversions.py"""
 import re, json, os
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from seo_overrides import OVERRIDES
 D = 'tools/converters/universal-converter/'
 H = open(D + 'index.html', encoding='utf-8').read()
 top0 = H[:H.index('</main>') + 7]
@@ -141,6 +144,7 @@ def row(p, a, b, ua, ub):
     return '<tr><td>%s %s</td><td>%s %s</td></tr>' % (num(a), ua, num(b), ub)
 
 def build(p):
+    p = dict(p, **OVERRIDES.get(p['slug'], {}))
     slug = p['slug']; URL = 'https://madebywaleed.com/' + D + slug + '/'
     title = p['title'] + ' Converter'
     desc = 'Convert %s to %s instantly. %s. Free, no sign-up, works in your browser.' % (p['title'].split(' to ')[0].lower(), p['title'].split(' to ')[1].lower(), p['desc'])
@@ -204,7 +208,7 @@ def build(p):
         <table class="quick-table"><tbody>{rows2}</tbody></table>
       </div>
 
-      <div class="glass content-card">
+{p.get('extra_html', '')}      <div class="glass content-card">
         <h2>Common questions</h2>
         {faqhtml}
       </div>
