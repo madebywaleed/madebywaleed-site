@@ -181,16 +181,18 @@ def build(p):
         rows2 = ''.join(row(p, v, conv(q, v), ub, ua) for v in p['rsamples'])
     else:
         rows2 = ''.join(row(p, v, conv(q, v), ub, ua) for v in p['rsamples'])
+    def fmtv(x):
+        return '%.3f' % x if abs(x) < 1 else '%.2f' % x
     def mkfull(pp, vals, u1, u2):
-        cells = ''.join('<td>%s %s</td><td>%.2f %s</td>' % (num(v), u1, conv(pp, v), u2) for v in vals)
-        rows = ''
         vals = list(vals)
+        rows = ''
         for i in range(0, len(vals), 3):
-            rows += '<tr>' + ''.join('<td>%s %s</td><td>%.2f %s</td>' % (num(v), u1, conv(pp, v), u2) for v in vals[i:i+3]) + '</tr>'
+            rows += '<tr>' + ''.join('<td>%s %s</td><td>%s %s</td>' % (num(v), u1, fmtv(conv(pp, v)), u2) for v in vals[i:i+3]) + '</tr>'
         return '<details class="faq fullchart"><summary>Show full chart (%s to %s %s)</summary><div style="max-height:360px;overflow:auto;font-size:.9rem"><table class="quick-table"><tbody>%s</tbody></table></div></details>' % (num(vals[0]), num(vals[-1]), u1, rows)
     full1 = full2 = ''
-    if p.get('full'):
-        rng = range(p['full'][0], p['full'][1] + 1)
+    fr = p.get('full', (1, 100))
+    if fr:
+        rng = range(fr[0], fr[1] + 1)
         full1 = mkfull(p, rng, ua, ub)
         full2 = mkfull(q, rng, ub, ua)
     ex = p['ex'][0]
