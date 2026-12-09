@@ -188,7 +188,7 @@ OVERRIDES = {
     ),
     'stone-to-kg': dict(
         full=(1, 100),
-        seo='Stone to Kg & Lbs Converter + Body Weight Chart',
+        seo='Stone to Kg &amp; Lbs Converter + Body Weight Chart',
         metadesc='Convert stone to kg and pounds instantly. 1 stone = 6.35 kg = 14 lb. Includes a body weight chart from 6 to 25 stone. Free.',
         extra_html=_stone_extra(),
     ),
@@ -208,7 +208,7 @@ OVERRIDES = {
         extra_html=_cm_extra(),
     ),
     'tola-to-ounces': dict(
-        seo='Tola to Ounces & Troy Oz + Gold Weight Chart',
+        seo='Tola to Ounces &amp; Troy Oz + Gold Weight Chart',
         metadesc='Convert tola to ounces instantly. 1 tola = 11.66 g = 0.411 oz = 0.375 troy oz. Gold weight chart for 10 tola bars. Free.',
         extra_html=_tola_extra(),
     ),
