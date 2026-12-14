@@ -180,6 +180,114 @@ def _cups_extra():
 ''' % rows
 
 
+def _tbl(head, rows):
+    return '<table class="quick-table"><thead><tr>%s</tr></thead><tbody>%s</tbody></table>' % (
+        ''.join('<th>%s</th>' % h for h in head), ''.join('<tr>%s</tr>' % ''.join('<td>%s</td>' % c for c in r) for r in rows))
+
+
+def _mph_extra():
+    t1 = _tbl(['Miles per hour', 'Kilometres per hour', 'Metres per second', 'Knots'],
+              [[m, '%.1f km/h' % (m * 1.609344), '%.1f m/s' % (m * 0.44704), '%.1f kn' % (m * 0.868976)]
+               for m in (5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 90, 100)])
+    return """      <div class="glass content-card">
+        <h2>Mph to km/h chart: 5 to 100 mph</h2>
+        <p>One mile per hour is exactly 1.609344 km/h. The US and the UK show road speed limits in mph. Most other countries use km/h. Metres per second and knots are included for physics and sailing questions.</p>
+        %s
+        <p><strong>Quick estimate:</strong> multiply mph by 1.6. So 60 mph is about 96 km/h and 70 mph is about 112 km/h. For a closer figure, add half of mph and then add a tenth: 50 mph is 50 + 25 + 5 = 80 km/h (exact: 80.5).</p>
+        <p><strong>Driving abroad:</strong> a US sign of 65 mph is about 105 km/h. A UK motorway limit of 70 mph is about 113 km/h. A speed of 100 km/h is about 62 mph.</p>
+      </div>
+
+""" % t1
+
+
+def _ml_extra():
+    rows = [[ml, '%.2f fl oz' % (ml / 29.5735295625), '%.2f fl oz' % (ml / 28.4130625), note] for ml, note in
+            ((5, '1 teaspoon'), (15, '1 tablespoon'), (30, 'US label ounce'), (50, ''), (100, ''), (150, ''), (200, ''),
+             (250, 'metric cup'), (330, 'soft drink can'), (355, 'US 12 oz can'), (500, 'bottle'), (750, 'wine bottle'), (1000, '1 litre'))]
+    return """      <div class="glass content-card">
+        <h2>Ml to ounces chart: US and UK fluid ounces</h2>
+        <p>There are two fluid ounces. The US fluid ounce is 29.5735 ml. The UK (imperial) fluid ounce is 28.4131 ml. The converter above uses the US fluid ounce. A fluid ounce measures volume, so it is not the same as an ounce of weight.</p>
+        %s
+        <p><strong>Quick estimate:</strong> divide ml by 30 to get US fluid ounces. So 250 ml is about 8.3 fl oz and 500 ml is about 16.9 fl oz. Nutrition labels in the US round one fluid ounce to 30 ml.</p>
+        <p><strong>Which one to use:</strong> use the US fluid ounce for American drinks, recipes and labels. Use the UK fluid ounce for British recipes and pub measures. The difference is about 4 percent.</p>
+      </div>
+
+""" % _tbl(['Millilitres', 'US fluid ounces', 'UK fluid ounces', 'Common size'], rows)
+
+
+def _l_extra():
+    r1 = [[l, '%.2f gal' % (l * 0.264172052), '%.2f gal' % (l * 0.219969248)] for l in (1, 2, 5, 10, 15, 20, 25, 30, 40, 50, 60, 75, 100)]
+    r2 = [[x, '%.1f mpg' % (235.214583 / x), '%.1f mpg' % (282.480936 / x)] for x in (4, 5, 6, 7, 8, 9, 10, 12, 15)]
+    return """      <div class="glass content-card">
+        <h2>Litres to gallons chart: US and UK gallons</h2>
+        <p>One litre is 0.2642 US gallons or 0.2200 UK (imperial) gallons. The converter above uses the US gallon. The UK gallon is about 20 percent bigger, so the same number of litres gives fewer UK gallons.</p>
+        %s
+        <p><strong>Quick estimate:</strong> divide litres by 3.8 for US gallons. So a 50 litre tank holds about 13.2 US gallons. For UK gallons, divide litres by 4.5.</p>
+      </div>
+
+      <div class="glass content-card">
+        <h2>Litres per 100 km to miles per gallon</h2>
+        <p>Fuel use is often given in litres per 100 km. This table turns it into miles per gallon.</p>
+        %s
+        <p>The formulas are 235.21 divided by L/100km for US mpg, and 282.48 divided by L/100km for UK mpg.</p>
+      </div>
+
+""" % (_tbl(['Litres', 'US gallons', 'UK gallons'], r1), _tbl(['L/100 km', 'US mpg', 'UK mpg'], r2))
+
+
+def _acre_extra():
+    rows = [[a, '%.4f ha' % (a * 0.40468564224), '{:,.0f} m&sup2;'.format(a * 4046.8564224), '%s' % ('%g' % (a * 160)), '%s' % ('%g' % (a * 8))]
+            for a in (0.25, 0.5, 1, 2, 2.5, 5, 10, 20, 25, 50, 100)]
+    return """      <div class="glass content-card">
+        <h2>Acres to hectares chart, with square metres, marla and kanal</h2>
+        <p>One acre is 0.4047 hectares, or 4,046.86 square metres. One hectare is 2.4711 acres. Land in Pakistan is often sold in marla and kanal, so those are included. This uses 1 marla = 272.25 square feet, which gives 1 acre = 160 marla = 8 kanal.</p>
+        %s
+        <p><strong>Quick estimate:</strong> multiply acres by 0.4 to get hectares, or divide hectares by 0.4 to get acres. So 10 acres is about 4 hectares (exact: 4.05). A hectare is a 100 m x 100 m square.</p>
+        <p><strong>Check the local marla:</strong> the size of a marla can differ between areas and in government records, so confirm it in the land papers before a purchase.</p>
+      </div>
+
+""" % _tbl(['Acres', 'Hectares', 'Square metres', 'Marla', 'Kanal'], rows)
+
+
+def _ft_extra():
+    rows = []
+    for ft in range(4, 8):
+        for inch in (0, 3, 6, 9):
+            if ft == 4 and inch < 6 or (ft == 7 and inch > 0):
+                continue
+            tot = ft * 12 + inch
+            rows.append(["%d ft %d in" % (ft, inch), '%d in' % tot, '%.1f cm' % (tot * 2.54)])
+    r2 = [[f, '%d in' % (f * 12), '%.2f m' % (f * 0.3048)] for f in (1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20)]
+    return """      <div class="glass content-card">
+        <h2>Feet and inches height chart</h2>
+        <p>There are 12 inches in 1 foot. To change feet into inches, multiply by 12. To change a height like 5 ft 8 in into inches, multiply the feet by 12 and add the inches: 5 x 12 + 8 = 68 inches. That is 172.7 cm.</p>
+        %s
+        <p><strong>Inches to feet:</strong> divide by 12. The whole number is the feet and the remainder is the inches. So 70 inches is 5 ft 10 in.</p>
+      </div>
+
+      <div class="glass content-card">
+        <h2>Whole feet in inches and metres</h2>
+        %s
+        <p>One foot is exactly 0.3048 metres, or 30.48 cm. One yard is 3 feet, which is 36 inches.</p>
+      </div>
+
+""" % (_tbl(['Height', 'Total inches', 'Centimetres'], rows), _tbl(['Feet', 'Inches', 'Metres'], r2))
+
+
+def _g_extra():
+    rows = [[g, '%.2f oz' % (g / 28.349523125), '%.2f troy oz' % (g / 31.1034768), '%.2f lb' % (g / 453.59237)]
+            for g in (1, 5, 10, 25, 50, 100, 125, 150, 200, 250, 454, 500, 750, 1000)]
+    return """      <div class="glass content-card">
+        <h2>Grams to ounces chart: standard ounce, troy ounce and pounds</h2>
+        <p>One ounce is 28.35 grams, so one gram is 0.0353 ounces. The troy ounce used for gold and silver is 31.10 grams. The converter above uses the standard ounce. There are 16 ounces in a pound, and one pound is 453.59 grams.</p>
+        %s
+        <p><strong>Quick estimate:</strong> divide grams by 28 to get ounces. So 100 g is about 3.5 oz and 250 g is about 8.8 oz. A kilogram is about 35.3 oz, or 2.2 pounds.</p>
+        <p><strong>Baking tip:</strong> grams are more exact than ounces, so many recipes list grams. Round to the nearest quarter ounce only when the recipe is forgiving.</p>
+      </div>
+
+""" % _tbl(['Grams', 'Ounces', 'Troy ounces', 'Pounds'], rows)
+
+
 OVERRIDES = {
     'gallons-to-liters': dict(
         seo='Gallons to Liters (US vs UK Gallon) + Chart',
@@ -216,6 +324,36 @@ OVERRIDES = {
         seo='Seer to Kg + Maund Weight Chart (Pakistan)',
         metadesc='Convert seer to kg instantly. 1 seer = 0.9331 kg and 1 maund = 40 seers = 37.32 kg. Weight chart in kg and pounds. Free.',
         extra_html=_seer_extra(),
+    ),
+    'mph-to-kmh': dict(
+        seo='Mph to Km/h + Speed Chart (5-100 mph)',
+        metadesc='Convert mph to km/h instantly. 60 mph = 96.6 km/h, 70 mph = 112.7 km/h. Chart from 5 to 100 mph with m/s and knots. Free.',
+        extra_html=_mph_extra(),
+    ),
+    'ml-to-ounces': dict(
+        seo='Ml to Ounces: US and UK Fluid Oz Chart',
+        metadesc='Convert ml to fluid ounces. 1 US fl oz = 29.57 ml, 1 UK fl oz = 28.41 ml. Chart for 250 ml, 330 ml, 500 ml and more. Free.',
+        extra_html=_ml_extra(),
+    ),
+    'liters-to-gallons': dict(
+        seo='Litres to Gallons (US &amp; UK) + L/100km to MPG Chart',
+        metadesc='Convert litres to gallons. 1 litre = 0.2642 US gallons = 0.2200 UK gallons. Chart plus L/100km to mpg table. Free.',
+        extra_html=_l_extra(),
+    ),
+    'acres-to-hectares': dict(
+        seo='Acres to Hectares + Marla &amp; Kanal Chart',
+        metadesc='Convert acres to hectares. 1 acre = 0.4047 ha = 4,047 m2 = 160 marla. Chart with square metres, marla and kanal. Free.',
+        extra_html=_acre_extra(),
+    ),
+    'feet-to-inches': dict(
+        seo='Feet to Inches + Height Chart (ft in to cm)',
+        metadesc='Convert feet to inches. 1 foot = 12 inches. 5 ft 8 in = 68 in = 172.7 cm. Height chart and whole feet in metres. Free.',
+        extra_html=_ft_extra(),
+    ),
+    'grams-to-ounces': dict(
+        seo='Grams to Ounces + Troy Oz &amp; Pounds Chart',
+        metadesc='Convert grams to ounces. 1 g = 0.0353 oz, 100 g = 3.53 oz, 1 kg = 35.27 oz. Chart with troy ounces and pounds. Free.',
+        extra_html=_g_extra(),
     ),
     'cups-to-ml': dict(
         seo='Cups to ml: US, UK & Metric Cup Chart',
