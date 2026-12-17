@@ -420,4 +420,4 @@ for _slug, _t in [('seer-to-pounds', 'Seer to Pounds'), ('maund-to-pounds', 'Mau
                   ('tola-to-kg', 'Tola to Kg'), ('seer-to-grams', 'Seer to Grams'), ('square-feet-to-marla', 'Square Feet to Marla'),
                   ('marla-to-kanal', 'Marla to Kanal'), ('kanal-to-square-meters', 'Kanal to Square Metres'),
                   ('square-feet-to-square-meters', 'Square Feet to Square Metres'), ('acre-to-marla', 'Acre to Marla')]:
-    OVERRIDES.setdefault(_slug, {})['seo'] = _t + ' Converter + Chart'
+    OVERRIDES.setdefault(_slug, {}).setdefault('seo', _t + ' Converter + Chart')
