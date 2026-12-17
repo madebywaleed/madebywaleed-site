@@ -288,6 +288,48 @@ def _g_extra():
 """ % _tbl(['Grams', 'Ounces', 'Troy ounces', 'Pounds'], rows)
 
 
+def _gold_extra():
+    import math
+    def tm(g):
+        t = g / 11.6638
+        w = int(t)
+        m = round((t - w) * 12, 1)
+        if m >= 12:
+            w += 1
+            m = 0
+        return '%d tola %s masha' % (w, ('%g' % m)) if w else '%s masha' % ('%g' % m)
+    rows = [[g, '%.3f' % (g / 11.6638), tm(g)] for g in (1, 2, 5, 8, 10, 12, 15, 20, 25, 30, 35, 40, 50, 60, 70, 80, 100, 250, 500, 1000)]
+    r2 = [[t, '%.2f g' % (t * 11.6638), '%.3f oz' % (t * 11.6638 / 28.349523125), '%.3f troy oz' % (t * 11.6638 / 31.1034768)]
+          for t in (0.5, 1, 2, 2.5, 5, 10, 20, 50)]
+    return """      <div class="glass content-card">
+        <h2>Grams to tola chart for gold</h2>
+        <p>Gold in Pakistan and India is sold by the tola. One tola is 11.6638 grams, and there are 12 masha in a tola. So 20 grams of gold is 1.715 tola. This chart covers the weights people ask about most. It converts weight only. The price depends on the gold rate that day and on the purity.</p>
+        %s
+        <p><strong>Quick estimate:</strong> divide grams by 11.66. For example 35 grams is about 3 tola, and 100 grams is about 8.6 tola.</p>
+      </div>
+
+      <div class="glass content-card">
+        <h2>Tola to grams and ounces</h2>
+        %s
+        <p>Shops sometimes round a tola to 11.66 or 11.664 grams, so a small difference on the bill can be normal. Check the weight on the shop scale.</p>
+      </div>
+
+""" % (_tbl(['Grams', 'Tola', 'Tola and masha'], rows), _tbl(['Tola', 'Grams', 'Ounces', 'Troy ounces'], r2))
+
+
+def _kgst_extra():
+    from conv_pk import kg_to_stlb
+    rows = [[kg, '%.1f lb' % (kg / 0.45359237), kg_to_stlb(kg)] for kg in (30, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95, 100, 110, 120, 130, 150)]
+    return """      <div class="glass content-card">
+        <h2>Kg to stones and pounds chart</h2>
+        <p>In the UK and Ireland, body weight is given in stones and pounds, for example "11 st 7 lb". One stone is 14 pounds, which is 6.35 kg. Use this chart for a quick answer, or the box above for any weight.</p>
+        %s
+        <p><strong>To do it by hand:</strong> divide the kilograms by 6.35 to get stones. Take the part after the decimal point and multiply it by 14 to get the pounds.</p>
+      </div>
+
+""" % _tbl(['Kilograms', 'Pounds', 'Stones and pounds'], rows)
+
+
 OVERRIDES = {
     'gallons-to-liters': dict(
         seo='Gallons to Liters (US vs UK Gallon) + Chart',
@@ -354,6 +396,15 @@ OVERRIDES = {
         seo='Grams to Ounces + Troy Oz &amp; Pounds Chart',
         metadesc='Convert grams to ounces. 1 g = 0.0353 oz, 100 g = 3.53 oz, 1 kg = 35.27 oz. Chart with troy ounces and pounds. Free.',
         extra_html=_g_extra(),
+    ),
+    'grams-to-tola': dict(
+        seo='Grams to Tola + Gold Weight Chart (20 g, 50 g, 100 g)',
+        metadesc='Convert grams to tola. 1 tola = 11.6638 g, so 20 g = 1.715 tola. Gold weight chart for 1 to 1000 grams, with tola and masha. Free.',
+        extra_html=_gold_extra(),
+    ),
+    'kg-to-stone': dict(
+        seo='Kg to Stone and Pounds + Chart (70 kg = 11 st 0.3 lb)',
+        extra_html=_kgst_extra(),
     ),
     'cups-to-ml': dict(
         seo='Cups to ml: US, UK & Metric Cup Chart',

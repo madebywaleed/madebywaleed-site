@@ -17,7 +17,7 @@ PK = {
    samples=[0.5,1,2,5,10,20,50,100], rsamples=[1,2,5,10,20,50],
    faqs_extra=[("How many ounces is 10 tola?","10 tola is %s ounces (116.638 grams)." % f(10*T/28.349523125,3))]),
  'seer-to-kg': dict(seo='Seer to Kg – 1 Seer = 0.933 kg', metadesc='Seer to kg converter: 1 seer = 0.9331 kg. Works for ser, sher and fractions like sawa or sada char ser. Free, no sign-up, works in your browser.',
-   kw='In Urdu and Roman Urdu it is written "ser", "sher" or "seer". People also say sawa (1.25), dera (1.5), dhai (2.5) and pauna (0.75), and sada for a half, so "sada char ser" is 4.5 seer.',
+   kw='In Urdu and Roman Urdu it is written "ser", "sher" or "seer", and you may also see "seru" or "sair". This page uses the Pakistani standard seer of 0.9331 kg, so check locally if a trader uses an older or regional seer. People also say sawa (1.25), dera (1.5), dhai (2.5) and pauna (0.75), and sada for a half, so "sada char ser" is 4.5 seer.',
    samples=[0.5,0.75,1,1.25,1.5,2,2.5,4.25,4.5,5,10,40], rsamples=[1,2,5,10,25,50,100],
    faqs_extra=[SEER_FRAC,("How many kg is 5 seer?","5 seer is %s kg." % f(5*S,3))]),
  'maund-to-kg': dict(seo='Maund to Kg – 1 Maund = 37.32 kg', metadesc='Maund to kg converter: 1 maund = 37.3242 kg (40 seer). Convert maund (man) to kilograms or kilograms to maund. Free, no sign-up.',
@@ -52,6 +52,7 @@ def kg_to_stlb(kg):
     return '%d st %s lb' % (big, ('%g' % small))
 PK.update({
  'stone-to-kg': dict(seo='Stone to Kg – 1 Stone = 6.35 kg',
+   kw='People also search this as "10st 7lb in kg", "12 stone 8 in kg" or "stones and pounds to kg". Use the stones and pounds box on this page for any weight.',
    compound=dict(kind='sum', title='Stones and pounds to kg', fields=[('Stone',ST,10),('Pounds',LB,7)], outs=[('kg',1,2),('lb',LB,1)]),
    metadesc='Stone to kg converter: 1 stone = 6.35 kg. Includes a stones and pounds box (10 st 7 lb = 66.7 kg). Free, no sign-up, works in your browser.',
    faqs_extra=[("How many kg is 10 stone 7 pounds?","10 st 7 lb is %s kg. Use the stones and pounds box on this page for any weight." % f(10*ST+7*LB,2))]),
