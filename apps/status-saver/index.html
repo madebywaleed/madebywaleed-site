@@ -45,39 +45,123 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header"><div class="wrap"><span class="brand"><a class="brand-mark" href="/" tabindex="-1" aria-hidden="true"></a><a class="wordmark" href="/">MadeByWaleed</a></span><nav class="nav" aria-label="Main"><div class="nav-dd"><a class="nav-dd-btn" href="/apps/" aria-current="page">Apps</a><div class="dd"><div class="dd-panel"><a class="dd-all" href="/apps/">All apps</a><a href="/apps/istiqamah/">Istiqamah</a><a href="/apps/status-saver/">Status Saver</a><a href="/apps/waraq-scanner/">Waraq Scanner</a><a href="/apps/devicescanpro/">DeviceScan Pro</a><a href="/apps/screentester/">ScreenTester</a><a href="/apps/yadawana/">Yadawana</a><a href="/apps/myrides/">MyRides</a><a href="/apps/lmarsys/">LmarSys</a></div></div></div><div class="nav-dd"><a class="nav-dd-btn" href="/tools/">Tools</a><div class="dd"><div class="dd-panel"><a class="dd-all" href="/tools/">All tools</a><a href="/tools/device-testers/">Device testers</a><a href="/tools/converters/">Converters</a><a href="/tools/calculators/">Calculators</a><a href="/tools/utilities/">Utilities</a></div></div></div><a href="/guides/">Guides</a><a href="/about/">About</a><a href="https://waleedkhan.agency/">Agency ↗</a></nav><a class="button" href="/support/">Support</a><details class="menu"><summary>Menu</summary><nav aria-label="Mobile"><details class="nav-dd-m"><summary>Apps</summary><div class="dd-panel-m"><a class="dd-all" href="/apps/">All apps</a><a href="/apps/istiqamah/">Istiqamah</a><a href="/apps/status-saver/">Status Saver</a><a href="/apps/waraq-scanner/">Waraq Scanner</a><a href="/apps/devicescanpro/">DeviceScan Pro</a><a href="/apps/screentester/">ScreenTester</a><a href="/apps/yadawana/">Yadawana</a><a href="/apps/myrides/">MyRides</a><a href="/apps/lmarsys/">LmarSys</a></div></details><details class="nav-dd-m"><summary>Tools</summary><div class="dd-panel-m"><a class="dd-all" href="/tools/">All tools</a><a href="/tools/device-testers/">Device testers</a><a href="/tools/converters/">Converters</a><a href="/tools/calculators/">Calculators</a><a href="/tools/utilities/">Utilities</a></div></details><a href="/guides/">Guides.</a><a href="/about/">About.</a><a href="/support/">Support.</a><a href="https://waleedkhan.agency/">Agency ↗</a></nav></details></div></header>
   <main id="main">
-    <section class="hero page-hero">
+<style>
+.ss{--ss-deep:#075E54;--ss-night:#063D2E;--ss-green:#25D366;--ss-mint:#DCF8C6;--ss-mint2:#EAF8E0;--ss-ink:#131B2E;--ss-muted:#3D4A42;--ss-bg:#FAF8FF;color:var(--ss-ink);padding-top:var(--header)}
+.ss a{color:var(--ss-deep)}.ss,.ss p,.ss li,.ss small,.ss .lead{font-family:var(--font-body)}
+.ss-hero{background:none;color:var(--ss-ink);padding:clamp(2rem,6vw,4rem) 0 clamp(3rem,7vw,5.5rem);border-radius:0;position:relative;overflow:hidden}
+.ss-hero .wrap{position:relative;z-index:1;display:grid;gap:2.5rem;align-items:center;grid-template-columns:1.15fr .85fr}
+.ss-icon{width:84px;height:84px;border-radius:22px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.ss-hero h1{font-size:clamp(2.6rem,8vw,5.5rem);line-height:.95;letter-spacing:-.045em;margin:1.2rem 0 0;color:var(--ss-night)}
+.ss-hero h1 .dot{color:var(--ss-green)}
+.ss-hero .lead{color:var(--ss-muted);max-width:32rem;margin-top:1.2rem;font-size:clamp(1.1rem,1.8vw,1.35rem);line-height:1.4}
+.ss-pill{display:inline-block;background:var(--ss-deep);color:#fff;border-radius:999px;padding:.3rem .9rem;font-size:.75rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-top:1.2rem}
+.ss-play{margin-top:1.6rem}
+.ss-play img{display:block;margin-left:-13px}
+.ss-play small{display:block;color:#5f6368;font-size:.7rem;margin-top:-.4rem}
+.ss-phones{display:flex;justify-content:center;gap:.9rem}
+.ss-phones img{width:44%;height:auto;border-radius:20px;box-shadow:0 14px 30px rgba(7,94,84,.25);border:3px solid #fff}
+.ss-phones img:nth-child(2){margin-top:2.2rem}
+.ss-sec{padding:clamp(2.5rem,6vw,4.5rem) 0}
+.ss-sec h2{font-size:clamp(1.8rem,4vw,2.8rem);letter-spacing:-.03em;color:var(--ss-ink)}
+.ss-sec h2 .dot{color:var(--ss-green)}
+.ss-eyebrow{font-family:var(--font-mono);font-size:.78rem;color:var(--ss-deep);margin-bottom:.4rem}
+.ss-about{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:start}
+.ss-card{background:#fff;border:1px solid #E3E6EE;border-radius:1.4rem;padding:1.6rem;box-shadow:0 2px 10px rgba(19,27,46,.05)}
+.ss-card.mint{background:var(--ss-mint2);border-color:var(--ss-mint)}
+.ss-card p{color:var(--ss-muted);line-height:1.55;margin-top:.7rem}
+.ss-links{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem}
+.ss-links a{display:inline-block;background:var(--ss-deep);color:#fff;text-decoration:none;border-radius:999px;padding:.65rem 1.2rem;font-weight:600;font-size:.95rem}
+.ss-links a.alt{background:var(--ss-mint);color:var(--ss-night)}
+.ss-links a:hover{background:var(--ss-night);color:#fff}
+.ss-links a.alt:hover{background:var(--ss-green);color:var(--ss-night)}
+.ss-shots{display:flex;gap:1rem;overflow-x:auto;padding:.5rem 0 1rem;margin:0;scroll-snap-type:x mandatory}
+.ss-shots img{width:210px;height:auto;flex:none;border-radius:18px;border:1px solid #E3E6EE;box-shadow:0 6px 18px rgba(19,27,46,.1);scroll-snap-align:start}
+.ss .tile{background:#fff;border:1px solid #E3E6EE;border-radius:1.4rem}
+.ss-h{font-size:clamp(1.4rem,3vw,1.9rem);letter-spacing:-.02em;margin:3rem 0 .9rem;color:var(--ss-ink)}
+.ss-h .dot{color:var(--ss-green)}
+.ss-p{color:var(--ss-muted);line-height:1.6;max-width:46rem;margin-top:.5rem}
+.ss-store .ss-shots img{width:230px}
+.ss-safety{border:1px solid #DADCE0;border-radius:14px;padding:.4rem 1.4rem 1.2rem;margin-top:1rem;max-width:46rem;background:#fff}
+.ss-row{display:flex;gap:1rem;align-items:flex-start;padding:.9rem 0}
+.ss-ic{width:2rem;text-align:center;font-size:1.2rem;flex:none}
+.ss-row strong{display:block;font-size:.95rem;color:var(--ss-ink)}
+.ss-row small{display:block;color:#5f6368;font-size:.82rem;margin-top:.15rem;line-height:1.4}
+.ss-more{display:inline-block;margin-left:3rem;color:var(--ss-deep);font-weight:600;font-size:.9rem}.ss-list{margin:.5rem 0 0;padding:0;list-style:none;color:var(--ss-muted);line-height:1.7;max-width:46rem}
+.ss-two{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem;max-width:56rem}
+.ss-narrow{max-width:34rem}
+.ss-rate{display:flex;align-items:center;justify-content:space-between;gap:1rem;max-width:46rem;margin-top:.8rem}
+.ss-stars{font-size:2.2rem;letter-spacing:.3rem;color:#C9CCD1}
+.ss-btn{background:var(--ss-deep);color:#fff!important;text-decoration:none;border-radius:8px;padding:.7rem 1.4rem;font-weight:600}
+.ss-btn:hover{background:var(--ss-night)}
+.ss-like{display:grid;grid-template-columns:repeat(auto-fit,minmax(22rem,1fr));gap:2rem 2.5rem;max-width:60rem;margin-top:1.8rem}
+.ss-like a{display:flex;align-items:center;gap:1.1rem;text-decoration:none;color:var(--ss-ink)!important}
+.ss-like img{width:72px;height:72px;border-radius:22%;border:1px solid #E3E6EE;flex:none}
+.ss-like span{flex:1;min-width:0}
+.ss-like strong{display:block;font-size:.95rem}
+.ss-like small{display:block;color:#5f6368;font-size:.82rem}
+.ss-like em{font-style:normal;background:#E8F0FE;color:#0A66D6;font-weight:600;font-size:.85rem;border-radius:999px;padding:.35rem 1.1rem}
+.ss-list li{position:relative;padding-left:1.1rem}.ss-list li:before{content:"\2022";position:absolute;left:0}
+.ss-grey{background:#EAEAEC;border-radius:16px;padding:1.6rem 1.8rem 1.8rem}
+.ss-grey .h{display:block;margin:0 auto;width:30px;height:30px;color:#0A84FF}
+.ss-grey h3{text-align:center;font-size:1.05rem;margin:.6rem 0 1.2rem}
+.ss-grey ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:1rem 1.2rem}
+.ss-grey li{display:flex;align-items:center;gap:.7rem;font-size:.92rem;color:var(--ss-ink);line-height:1.25}
+.ss-grey li .i{width:24px;height:24px;flex:none;color:#1d1d1f}
+.ss-big{background:#EAEAEC;border-radius:16px;padding:1.2rem 1.8rem;max-width:44rem;margin-top:1rem}
+.ss-grp{padding:1.2rem 0}
+.ss-grp+.ss-grp{border-top:1px solid #D4D4D8}
+.ss-gh{display:flex;align-items:center;gap:.7rem;margin-bottom:1rem}
+.ss-gh svg{width:28px;height:28px;color:#0A84FF;flex:none}
+.ss-gh h3{font-size:1.05rem;margin:0}
+.ss-grp ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:1rem 1.2rem}
+.ss-grp li{display:flex;align-items:center;gap:.7rem;font-size:.92rem;color:var(--ss-ink);line-height:1.25}
+.ss-grp li svg{width:24px;height:24px;flex:none;color:#1d1d1f}@media(max-width:760px){.ss-hero .wrap{grid-template-columns:1fr}.ss-phones{order:-1;max-width:20rem}.ss-hero{border-radius:0}.ss-shots img{width:170px}.ss-two{grid-template-columns:1fr}.ss-grey ul{grid-template-columns:1fr}.ss-rate{flex-direction:column;align-items:flex-start}}
+</style><div class="ss">
+    <section class="ss-hero">
       <div class="wrap">
-        <h1>Status Saver<span class="dot">.</span></h1>
-        <p class="lead">Save statuses to your phone, photos and videos, in a few taps.</p>
-        <p class="note-line"><span class="tag" style="border:1.5px solid var(--black);border-radius:999px;padding:0 .7rem;font-size:.72rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase">On Google Play</span></p>
+        <div>
+          <img class="ss-icon" src="/apps/status-saver/icon.png" alt="Status Saver app icon" width="84" height="84">
+          <h1>Status Saver<span class="dot">.</span></h1>
+          <p class="lead">Save statuses to your phone, photos and videos, in a few taps.</p>
+          <p class="ss-play"><a href="https://play.google.com/store/apps/details?id=com.madebywaleed.statussaver" target="_blank" rel="noopener"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" width="207" height="80"></a><small>Google Play and the Google Play logo are trademarks of Google LLC.</small></p>
+        </div>
+        <div class="ss-phones"><img src="/apps/status-saver/shot-1.png" alt="Status Saver screenshot" width="420" height="747"><img src="/apps/status-saver/shot-2.png" alt="Status Saver screenshot" width="420" height="747"></div>
       </div>
     </section>
-    <section class="section tight">
+    <section class="ss-sec ss-store">
       <div class="wrap">
-        <div class="support">
-          <p class="eyebrow">// about</p><h2>About the app<span class="dot">.</span></h2>
-          <p>Status Saver is an Android app that saves statuses to your phone, photos and videos, in a few taps.</p>
-          <p>The app is made for Android and published by MadeByWaleed. It is free to download from Google Play.</p>
-          <p><a href="https://play.google.com/store/apps/details?id=com.madebywaleed.statussaver" target="_blank" rel="noopener"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" width="207" height="80" style="display:block;margin-left:-13px"></a><small>Google Play and the Google Play logo are trademarks of Google LLC.</small></p>
-          <p><a href="/apps/status-saver/privacy">Privacy policy</a> &middot; <a href="/apps/status-saver/support">Support</a></p>
-          <p><a href="/apps/status-saver/guides/save-whatsapp-statuses/">How to save WhatsApp statuses</a></p>
+        <div class="ss-shots"><img src="/apps/status-saver/shot-1.png" alt="Status Saver screenshot" width="420" height="747"><img src="/apps/status-saver/shot-2.png" alt="Status Saver screenshot" width="420" height="747" loading="lazy"><img src="/apps/status-saver/shot-3.png" alt="Status Saver screenshot" width="420" height="747" loading="lazy"><img src="/apps/status-saver/shot-4.png" alt="Status Saver screenshot" width="420" height="747" loading="lazy"></div>
+        <h2 class="ss-h">What's new<span class="dot">.</span></h2>
+        <ul class="ss-list"><li>Small fixes and improvements.</li><li>Easier first-time setup: clearer folder-access step</li><li>Friendlier message when no statuses are found yet</li><li>Now in 16 languages, including Bengali, Marathi, Telugu, Tamil, Gujarati, Kannada, Malayalam and Punjabi</li></ul>
+        <h2 class="ss-h">About this app<span class="dot">.</span></h2>
+        <p class="ss-p">Status Saver is an Android app that saves statuses to your phone, photos and videos, in a few taps.</p>
+        <p class="ss-p">The app is made for Android and published by MadeByWaleed. It is free to download from Google Play.</p>
+        <h2 class="ss-h">Data safety<span class="dot">.</span></h2>
+        <p class="ss-p">Safety starts with understanding how developers collect and share your data. This summary comes from the app's <a href="/apps/status-saver/privacy">privacy policy</a>.</p>
+        <div class="ss-big"><div class="ss-grp"><div class="ss-gh"><svg class="h" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1 0 9z"/></svg><h3>Data that may be collected</h3></div><ul><li><svg class="i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Approximate location</span></li><li><svg class="i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span>App activity</span></li><li><svg class="i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg><span>App info and performance</span></li><li><svg class="i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.7-1.5 5.3-1.5 6 0M15 10h3M15 14h3"/></svg><span>Device or other IDs</span></li></ul></div><div class="ss-grp"><div class="ss-gh"><svg class="h" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5L15.5 10"/></svg><h3>Data not collected</h3></div><ul><li><svg class="i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/></svg><span>Name, email, phone</span></li><li><svg class="i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.7"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg><span>Photos and videos</span></li><li><svg class="i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.5 18c1.5-3 9.5-3 11 0"/></svg><span>Contacts</span></li><li><svg class="i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Direct chat messages</span></li></ul></div><div class="ss-grp"><div class="ss-gh"><svg class="h" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="7.5" r="1.3"/><path d="M7.5 10h9M12 10v4M9.5 18l2.5-4 2.5 4"/></svg><h3>Supported features</h3></div><ul><li><svg class="i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span>Dark interface</span></li><li><svg class="i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>16 languages</span></li></ul></div><div class="ss-grp"><div class="ss-gh"><svg class="h" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg><h3>Works with</h3></div><ul><li><svg class="i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>WhatsApp and Business</span></li><li><svg class="i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg><span>Direct chat</span></li><li><svg class="i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c1-5 11-5 12 0M15 20c.5-3 6-3.5 7 0"/></svg><span>Family Library</span></li><li><svg class="i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4z"/><path d="M10 21h4"/></svg><span>Daily reminder</span></li></ul></div></div>
+        <h2 class="ss-h">Rate this app<span class="dot">.</span></h2>
+        <p class="ss-p">Tell others what you think.</p>
+        <div class="ss-rate"><span class="ss-stars" aria-hidden="true">&#9734;&#9734;&#9734;&#9734;&#9734;</span><a class="ss-btn" href="https://play.google.com/store/apps/details?id=com.madebywaleed.statussaver" target="_blank" rel="noopener">Write a review</a></div>
+        <h2 class="ss-h">Support<span class="dot">.</span></h2>
+        <p class="ss-p">Need help with Status Saver? Email <a href="mailto:support@madebywaleed.com">support@madebywaleed.com</a> and tell us which phone you use.</p>
+        <div class="ss-links">
+          <a href="/apps/status-saver/privacy">Privacy policy</a>
+          <a href="/apps/status-saver/support">Support</a>
+          <a class="alt" href="/apps/status-saver/guides/save-whatsapp-statuses/">How to save WhatsApp statuses</a>
         </div>
       </div>
     </section>
-    <section class="section tight">
+    <section class="ss-sec" style="padding-top:2rem;padding-bottom:6rem">
       <div class="wrap">
-        <div class="support">
-          <p class="eyebrow">// support</p><h2>Support<span class="dot">.</span></h2>
-          <p>Need help with Status Saver? Email <a href="mailto:support@madebywaleed.com">support@madebywaleed.com</a> and tell us which phone you use.</p>
+        <h2 class="ss-h" style="margin-top:0">You might also like<span class="dot">.</span></h2>
+        <div class="ss-like">
+          <a href="https://play.google.com/store/apps/details?id=com.madebywaleed.istiqamah" target="_blank" rel="noopener"><img src="/apps/status-saver/istiqamah-icon.png" alt="" width="64" height="64" loading="lazy"><span><strong>Istiqamah</strong><small>Prayer Tracker</small></span><em>View</em></a>
+          <a href="https://play.google.com/store/apps/details?id=com.madebywaleed.waraqscanner" target="_blank" rel="noopener"><img src="/apps/status-saver/waraq-icon.png" alt="" width="64" height="64" loading="lazy"><span><strong>Waraq Scanner</strong><small>Scan documents to PDF</small></span><em>View</em></a>
+          <a href="https://play.google.com/store/apps/details?id=com.madebywaleed.statussaver" target="_blank" rel="noopener"><img src="/apps/status-saver/icon.png" alt="" width="64" height="64" loading="lazy"><span><strong>Status Saver</strong><small>Photos &amp; Videos</small></span><em>View</em></a>
         </div>
       </div>
     </section>
-    <section class="section tight">
-      <div class="wrap">
-        <p class="eyebrow">// more/</p><h2>More apps<span class="dot">.</span></h2>
-        <div class="tiles"><a class="tile compact t-strategy" href="/apps/istiqamah/" style="text-decoration:none;color:inherit"><h3>Istiqamah<span class="dot">.</span></h3><p>Keep track of your daily prayers and stay consistent.</p></a><a class="tile compact t-marketing" href="/apps/waraq-scanner/" style="text-decoration:none;color:inherit"><h3>Waraq Scanner<span class="dot">.</span></h3><p>Scan documents with your camera and turn them into clean PDFs you can share.</p></a></div>
-      </div>
-    </section>
+</div>
     <section class="finale">
       <div class="wrap">
         <p class="eyebrow">// agency</p><h2>Need something built<span class="dot">?</span></h2>
