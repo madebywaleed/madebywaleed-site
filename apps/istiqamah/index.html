@@ -22,7 +22,7 @@
   <meta property="og:image" content="https://madebywaleed.com/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Marcellus&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/dev.css">
   <script src="/script.js" defer></script>
@@ -45,39 +45,136 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header"><div class="wrap"><span class="brand"><a class="brand-mark" href="/" tabindex="-1" aria-hidden="true"></a><a class="wordmark" href="/">MadeByWaleed</a></span><nav class="nav" aria-label="Main"><div class="nav-dd"><a class="nav-dd-btn" href="/apps/" aria-current="page">Apps</a><div class="dd"><div class="dd-panel"><a class="dd-all" href="/apps/">All apps</a><a href="/apps/istiqamah/">Istiqamah</a><a href="/apps/status-saver/">Status Saver</a><a href="/apps/waraq-scanner/">Waraq Scanner</a><a href="/apps/devicescanpro/">DeviceScan Pro</a><a href="/apps/screentester/">ScreenTester</a><a href="/apps/yadawana/">Yadawana</a><a href="/apps/myrides/">MyRides</a><a href="/apps/lmarsys/">LmarSys</a></div></div></div><div class="nav-dd"><a class="nav-dd-btn" href="/tools/">Tools</a><div class="dd"><div class="dd-panel"><a class="dd-all" href="/tools/">All tools</a><a href="/tools/device-testers/">Device testers</a><a href="/tools/converters/">Converters</a><a href="/tools/calculators/">Calculators</a><a href="/tools/utilities/">Utilities</a></div></div></div><a href="/guides/">Guides</a><a href="/about/">About</a><a href="https://waleedkhan.agency/">Agency ↗</a></nav><a class="button" href="/support/">Support</a><details class="menu"><summary>Menu</summary><nav aria-label="Mobile"><details class="nav-dd-m"><summary>Apps</summary><div class="dd-panel-m"><a class="dd-all" href="/apps/">All apps</a><a href="/apps/istiqamah/">Istiqamah</a><a href="/apps/status-saver/">Status Saver</a><a href="/apps/waraq-scanner/">Waraq Scanner</a><a href="/apps/devicescanpro/">DeviceScan Pro</a><a href="/apps/screentester/">ScreenTester</a><a href="/apps/yadawana/">Yadawana</a><a href="/apps/myrides/">MyRides</a><a href="/apps/lmarsys/">LmarSys</a></div></details><details class="nav-dd-m"><summary>Tools</summary><div class="dd-panel-m"><a class="dd-all" href="/tools/">All tools</a><a href="/tools/device-testers/">Device testers</a><a href="/tools/converters/">Converters</a><a href="/tools/calculators/">Calculators</a><a href="/tools/utilities/">Utilities</a></div></details><a href="/guides/">Guides.</a><a href="/about/">About.</a><a href="/support/">Support.</a><a href="https://waleedkhan.agency/">Agency ↗</a></nav></details></div></header>
   <main id="main">
-    <section class="hero page-hero">
+<style>
+.iq{--hero:#0D4F4B;--deep:#004340;--primary:#0D5C58;--mint:#C5EBDE;--mint2:#8FD3CD;--paper:#F7F2E7;--line:#E8E0CF;--ink:#1B1C1A;--muted:#545F5C;--gold:#B8924A;--gold-on:#E7D3A3;background:var(--paper);color:var(--ink);padding-top:var(--header)}
+.iq,.iq p,.iq li,.iq small,.iq .lead,.iq h1,.iq h2,.iq h3{font-family:Marcellus,Georgia,serif;font-weight:400}
+.iq a{color:var(--primary)}
+.iq h1,.iq h2,.iq h3{letter-spacing:0}.iq .dot{color:var(--gold)}
+.iq-hero{background:var(--hero);color:#fff;padding:clamp(2.2rem,6vw,4.5rem) 0;overflow:hidden}
+.iq-hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:2.5rem;align-items:center}
+.iq-hero .wrap>*{min-width:0}
+.iq-icon{width:104px;height:104px;border-radius:24px;box-shadow:0 0 0 1px rgba(231,211,163,.5),0 10px 26px rgba(0,0,0,.35)}
+.iq-hero h1{font-size:clamp(2.6rem,8vw,5.2rem);line-height:1;margin:1.2rem 0 0;color:#fff}
+.iq-hero .lead{color:#E4F3EF;max-width:30rem;margin-top:1rem;font-size:clamp(1.15rem,2vw,1.4rem);line-height:1.45}
+.iq-pill{display:inline-block;margin-top:1.2rem;border:1px solid var(--gold-on);color:var(--gold-on);border-radius:999px;padding:.3rem 1rem;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em}
+.iq-play{margin-top:1.2rem}.iq-play img{display:block;margin-left:-13px}.iq-play small{display:block;font-size:.72rem;color:#B9D8D2;margin-top:-.4rem}
+.iq-phones{display:flex;justify-content:center;gap:1rem;align-items:flex-start}
+.iq-phones img,.iq-shots img{border-radius:26px;border:5px solid #101413;background:var(--paper);height:auto}
+.iq-phones img{width:46%;box-shadow:0 18px 36px rgba(0,0,0,.4)}
+.iq-phones img+img{margin-top:2.5rem}
+.iq-sec{padding:clamp(2.5rem,6vw,4.2rem) 0 0}.iq-sec:last-child{padding-bottom:clamp(3rem,7vw,5rem)}
+.iq h2{font-size:clamp(1.8rem,4vw,2.6rem);margin:0 0 1.3rem}
+.iq .iq-eyebrow{color:var(--gold);font-size:.85rem;margin-bottom:.3rem}
+.iq-features{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.iq-f{background:var(--mint);border-radius:1.3rem;padding:1.4rem}
+.iq-f:nth-child(even){background:#fff;border:1px solid var(--line)}
+.iq-f h3{font-size:1.3rem;color:var(--deep);margin:0}.iq-f p{color:var(--muted);line-height:1.55;margin-top:.5rem}
+.iq-shots{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.2rem 0 1rem;-webkit-overflow-scrolling:touch}
+.iq-shots img{width:230px;flex:none;scroll-snap-align:start}
+.iq-marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.iq-track{display:flex;width:max-content;animation:iq-move 30s linear infinite}
+.iq-marquee:hover .iq-track,.iq-marquee:focus-within .iq-track{animation-play-state:paused}
+@keyframes iq-move{to{transform:translateX(-50%)}}
+.iq-set{display:flex}
+.iq-app{flex:none;width:200px;display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none}
+.iq .iq-app{color:var(--ink)}
+.iq-app img{width:120px;height:120px;border-radius:26px;box-shadow:0 8px 20px rgba(13,79,75,.2)}
+.iq-app strong{font-weight:400;font-size:1.05rem;margin-top:.8rem;white-space:nowrap}
+.iq-app small{color:var(--muted);font-size:.85rem}
+@media(prefers-reduced-motion:reduce){.iq-track{animation:none;width:auto;justify-content:center}.iq-set{flex-wrap:wrap;justify-content:center;row-gap:1.5rem}.iq-set+.iq-set{display:none}}
+.iq-col>*{max-width:52rem}
+.iq-p{color:var(--muted);line-height:1.6;margin-top:.5rem}.iq-col p{color:var(--muted);line-height:1.6;margin-top:.6rem}.iq-col h2{margin-bottom:.8rem}
+.iq-list{color:var(--muted);line-height:1.7;margin:0;padding-left:1.2rem}
+.iq-safety{background:#fff;border:1px solid var(--line);border-radius:1.3rem;padding:.4rem 1.5rem;margin-top:1rem}
+.iq-grp{padding:1.2rem 0}.iq-grp+.iq-grp{border-top:1px solid var(--line)}
+.iq-grp h3{display:flex;align-items:center;gap:.7rem;font-size:1.15rem;margin:0 0 1rem;color:var(--deep)}
+.iq-grp ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.iq-grp li{display:flex;align-items:center;gap:.7rem;line-height:1.3}.iq-grp svg{flex:none;width:24px;height:24px;color:var(--primary)}
+.iq-rate{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin-top:.8rem}
+.iq-stars{font-size:2.2rem;letter-spacing:.3rem;color:var(--gold)}
+.iq a.iq-btn{background:var(--deep);color:#fff;text-decoration:none;border-radius:999px;padding:.7rem 1.4rem}
+.iq-like{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1.4rem 2.5rem}
+.iq .iq-like a{display:flex;align-items:center;gap:1.1rem;text-decoration:none;color:var(--ink)}
+.iq-like img{width:72px;height:72px;border-radius:22%;flex:none}.iq-like span{flex:1;min-width:0}
+.iq-like strong{display:block;font-weight:400;font-size:1.1rem}.iq-like small{display:block;color:var(--muted)}
+.iq-like em{font-style:normal;background:var(--mint);color:var(--deep);border-radius:999px;padding:.35rem 1.1rem}
+@media(max-width:520px){.iq-grp ul{grid-template-columns:1fr}}
+@media(max-width:860px){.iq-features{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.iq-hero .wrap{grid-template-columns:1fr}.iq-shots img{width:190px}.iq-phones{max-width:22rem;width:100%;margin:0 auto}}
+@media(max-width:520px){.iq-features{grid-template-columns:1fr}}
+</style><div class="iq">
+    <section class="iq-hero">
       <div class="wrap">
-        <h1>Istiqamah<span class="dot">.</span></h1>
-        <p class="lead">Prayer Tracker. Keep track of your daily prayers and stay consistent.</p>
-        <p class="note-line"><span class="tag" style="border:1.5px solid var(--black);border-radius:999px;padding:0 .7rem;font-size:.72rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase">On Google Play</span></p>
+        <div>
+          <img class="iq-icon" src="/apps/istiqamah/icon.png" alt="Istiqamah app icon" width="104" height="104">
+          <h1>Istiqamah<span class="dot">.</span></h1>
+          <p class="lead">Prayer Tracker. Keep track of your daily prayers and stay consistent.</p>
+          <span class="iq-pill">On Google Play</span>
+          <div class="iq-play"><a href="https://play.google.com/store/apps/details?id=com.madebywaleed.istiqamah" target="_blank" rel="noopener"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" width="207" height="80" style="display:block;margin-left:-13px"></a><small>Google Play and the Google Play logo are trademarks of Google LLC.</small></div>
+        </div>
+        <div class="iq-phones"><img src="/apps/istiqamah/shot-1.jpg" alt="Istiqamah home screen" width="540" height="1116"><img src="/apps/istiqamah/shot-3.jpg" alt="Istiqamah khatam progress screen" width="540" height="1116"></div>
       </div>
     </section>
-    <section class="section tight">
+    <section class="iq-sec">
       <div class="wrap">
-        <div class="support">
-          <p class="eyebrow">// about</p><h2>About the app<span class="dot">.</span></h2>
+        <p class="iq-eyebrow">// screens</p><h2>Inside the app<span class="dot">.</span></h2>
+        <div class="iq-shots" tabindex="0" aria-label="App screenshots"><img src="/apps/istiqamah/shot-1.jpg" alt="Istiqamah home screen" width="540" height="1116" loading="lazy"><img src="/apps/istiqamah/shot-2.jpg" alt="Istiqamah Salah calendar screen" width="540" height="1116" loading="lazy"><img src="/apps/istiqamah/shot-3.jpg" alt="Istiqamah khatam progress screen" width="540" height="1116" loading="lazy"><img src="/apps/istiqamah/shot-4.jpg" alt="Istiqamah Dhikr screen" width="540" height="1116" loading="lazy"><img src="/apps/istiqamah/shot-5.jpg" alt="Istiqamah dhikr counter screen" width="540" height="1116" loading="lazy"><img src="/apps/istiqamah/shot-6.jpg" alt="Istiqamah fasting screen" width="540" height="1116" loading="lazy"><img src="/apps/istiqamah/shot-7.jpg" alt="Istiqamah Quran position screen" width="540" height="1116" loading="lazy"><img src="/apps/istiqamah/shot-8.jpg" alt="Istiqamah appearance and widget screen" width="540" height="1116" loading="lazy"></div>
+      </div>
+    </section>
+    <section class="iq-sec">
+      <div class="wrap">
+        <p class="iq-eyebrow">// features</p><h2>What you can do<span class="dot">.</span></h2>
+        <div class="iq-features"><div class="iq-f"><h3>Prayer times</h3><p>See the next prayer with a countdown, and the times for the whole day.</p></div><div class="iq-f"><h3>Daily log and streaks</h3><p>Tap a prayer to log it. A monthly calendar shows how consistent you have been.</p></div><div class="iq-f"><h3>Reminders</h3><p>A short chime at each prayer time, with buttons to mark it prayed.</p></div><div class="iq-f"><h3>Fasting</h3><p>Track Ramadan, nafl and qada fasts, and the ones still to make up.</p></div><div class="iq-f"><h3>Quran and dhikr</h3><p>Save where you reached, follow your khatam and count your daily dhikr.</p></div><div class="iq-f"><h3>Qibla and widget</h3><p>Find the direction of the Kaaba, and see prayer times on your home screen.</p></div></div>
+      </div>
+    </section>
+    <section class="iq-sec">
+      <div class="wrap iq-col">
+        <h2>What's new<span class="dot">.</span></h2>
+        <ul class="iq-list"><li>Better Quran page: save where you reached and follow your khatam</li><li>New dhikr counters for morning and evening</li><li>New next-prayer card with Hijri date and makruh times</li><li>Gentle reminders for dhikr and Quran reading</li></ul>
+      </div>
+    </section>
+    <section class="iq-sec">
+      <div class="wrap iq-col">
+        <p class="iq-eyebrow">// about</p><h2>About the app<span class="dot">.</span></h2>
           <p>Istiqamah is a prayer tracker for Android. Log your daily prayers, see how consistent you have been, and keep building the habit.</p>
           <p>The app is made for Android and published by MadeByWaleed. It is free to download from Google Play.</p>
-          <p><a href="https://play.google.com/store/apps/details?id=com.madebywaleed.istiqamah" target="_blank" rel="noopener"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" width="207" height="80" style="display:block;margin-left:-13px"></a><small>Google Play and the Google Play logo are trademarks of Google LLC.</small></p>
           <p><a href="/apps/istiqamah/privacy">Privacy policy</a> &middot; <a href="/apps/istiqamah/support">Support</a></p>
           <p>Guides: <a href="/apps/istiqamah/guides/set-up-prayer-times/">How to set your prayer times</a> &middot; <a href="/apps/istiqamah/guides/set-up-reminders/">How to set up prayer reminders</a> &middot; <a href="/apps/istiqamah/guides/move-to-a-new-phone/">How to move your data to a new phone</a></p>
-        </div>
       </div>
     </section>
-    <section class="section tight">
-      <div class="wrap">
-        <div class="support">
-          <p class="eyebrow">// support</p><h2>Support<span class="dot">.</span></h2>
+    <section class="iq-sec">
+      <div class="wrap iq-col">
+        <h2>Data safety<span class="dot">.</span></h2>
+        <p class="iq-p">Safety starts with understanding how developers collect and share your data. The developer says no data is shared with other companies, data is encrypted in transit, and you can ask for it to be deleted. See the app's <a href="/apps/istiqamah/privacy">privacy policy</a>.</p>
+        <div class="iq-safety"><div class="iq-grp"><h3><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1 0 9z"/></svg>Data that may be collected</h3><ul><li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Approximate location</span></li><li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span>Email address (optional)</span></li><li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span>App activity</span></li><li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></svg><span>Your records, if you turn on sync (optional)</span></li><li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>Crash logs and diagnostics</span></li><li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c1-1.5 5-1.5 6 0M15 10h3M15 14h3"/></svg><span>Device or other IDs</span></li></ul></div><div class="iq-grp"><h3><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-4.5"/></svg>Data not collected</h3><ul><li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/></svg><span>Your name</span></li><li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Precise location</span></li><li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/></svg><span>Contacts</span></li><li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.7"/><path d="m4 18 5-5 4 4 3-3 4 4"/></svg><span>Photos and videos</span></li></ul></div><div class="iq-grp"><h3><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 3 3 5-6"/></svg>Supported features</h3><ul><li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span>Light and dark themes</span></li><li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="16" height="7" rx="1"/></svg><span>Home-screen widget</span></li><li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m16 8-2 6-6 2 2-6z"/></svg><span>Qibla compass</span></li><li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17v-6a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/></svg><span>Prayer reminders</span></li><li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1 0 9z"/></svg><span>Google Drive sync</span></li><li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10M8 10l4 4 4-4M5 20h14"/></svg><span>Backup and CSV export</span></li></ul></div></div>
+      </div>
+    </section>
+    <section class="iq-sec">
+      <div class="wrap iq-col">
+        <h2>Rate this app<span class="dot">.</span></h2>
+        <p class="iq-p">Tell others what you think.</p>
+        <div class="iq-rate"><span class="iq-stars" aria-hidden="true">&#9734;&#9734;&#9734;&#9734;&#9734;</span><a class="iq-btn" href="https://play.google.com/store/apps/details?id=com.madebywaleed.istiqamah" target="_blank" rel="noopener">Write a review</a></div>
+      </div>
+    </section>
+    <section class="iq-sec">
+      <div class="wrap iq-col">
+        <p class="iq-eyebrow">// support</p><h2>Support<span class="dot">.</span></h2>
           <p>Need help with Istiqamah? Email <a href="mailto:support@madebywaleed.com">support@madebywaleed.com</a> and tell us which phone you use.</p>
-        </div>
       </div>
     </section>
-    <section class="section tight">
+    <section class="iq-sec">
       <div class="wrap">
-        <p class="eyebrow">// more/</p><h2>More apps<span class="dot">.</span></h2>
-        <div class="tiles"><a class="tile compact t-design" href="/apps/status-saver/" style="text-decoration:none;color:inherit"><h3>Status Saver<span class="dot">.</span></h3><p>Save statuses to your phone, photos and videos, in a few taps.</p></a><a class="tile compact t-marketing" href="/apps/waraq-scanner/" style="text-decoration:none;color:inherit"><h3>Waraq Scanner<span class="dot">.</span></h3><p>Scan documents with your camera and turn them into clean PDFs you can share.</p></a></div>
+        <h2>Our apps on Google Play<span class="dot">.</span></h2>
+        <div class="iq-marquee"><div class="iq-track"><div class="iq-set"><a class="iq-app" href="https://play.google.com/store/apps/details?id=com.madebywaleed.istiqamah" target="_blank" rel="noopener"><img src="/apps/istiqamah/icon.png" alt="" width="120" height="120" loading="lazy"><strong>Istiqamah</strong><small>MadeByWaleed</small></a><a class="iq-app" href="https://play.google.com/store/apps/details?id=com.madebywaleed.statussaver" target="_blank" rel="noopener"><img src="/apps/istiqamah/icon-status-saver.png" alt="" width="120" height="120" loading="lazy"><strong>Status Saver</strong><small>MadeByWaleed</small></a><a class="iq-app" href="https://play.google.com/store/apps/details?id=com.madebywaleed.waraqscanner" target="_blank" rel="noopener"><img src="/apps/istiqamah/icon-waraq.png" alt="" width="120" height="120" loading="lazy"><strong>Waraq Scanner</strong><small>MadeByWaleed</small></a><a class="iq-app" href="https://play.google.com/store/apps/details?id=com.madebywaleed.istiqamah" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/apps/istiqamah/icon.png" alt="" width="120" height="120" loading="lazy"><strong>Istiqamah</strong><small>MadeByWaleed</small></a><a class="iq-app" href="https://play.google.com/store/apps/details?id=com.madebywaleed.statussaver" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/apps/istiqamah/icon-status-saver.png" alt="" width="120" height="120" loading="lazy"><strong>Status Saver</strong><small>MadeByWaleed</small></a><a class="iq-app" href="https://play.google.com/store/apps/details?id=com.madebywaleed.waraqscanner" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/apps/istiqamah/icon-waraq.png" alt="" width="120" height="120" loading="lazy"><strong>Waraq Scanner</strong><small>MadeByWaleed</small></a></div><div class="iq-set"><a class="iq-app" href="https://play.google.com/store/apps/details?id=com.madebywaleed.istiqamah" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/apps/istiqamah/icon.png" alt="" width="120" height="120" loading="lazy"><strong>Istiqamah</strong><small>MadeByWaleed</small></a><a class="iq-app" href="https://play.google.com/store/apps/details?id=com.madebywaleed.statussaver" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/apps/istiqamah/icon-status-saver.png" alt="" width="120" height="120" loading="lazy"><strong>Status Saver</strong><small>MadeByWaleed</small></a><a class="iq-app" href="https://play.google.com/store/apps/details?id=com.madebywaleed.waraqscanner" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/apps/istiqamah/icon-waraq.png" alt="" width="120" height="120" loading="lazy"><strong>Waraq Scanner</strong><small>MadeByWaleed</small></a><a class="iq-app" href="https://play.google.com/store/apps/details?id=com.madebywaleed.istiqamah" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/apps/istiqamah/icon.png" alt="" width="120" height="120" loading="lazy"><strong>Istiqamah</strong><small>MadeByWaleed</small></a><a class="iq-app" href="https://play.google.com/store/apps/details?id=com.madebywaleed.statussaver" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/apps/istiqamah/icon-status-saver.png" alt="" width="120" height="120" loading="lazy"><strong>Status Saver</strong><small>MadeByWaleed</small></a><a class="iq-app" href="https://play.google.com/store/apps/details?id=com.madebywaleed.waraqscanner" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/apps/istiqamah/icon-waraq.png" alt="" width="120" height="120" loading="lazy"><strong>Waraq Scanner</strong><small>MadeByWaleed</small></a></div></div></div>
       </div>
     </section>
+    <section class="iq-sec">
+      <div class="wrap">
+        <p class="iq-eyebrow">// more/</p><h2>More apps<span class="dot">.</span></h2>
+        <div class="iq-like"><a href="/apps/status-saver/"><img src="/apps/istiqamah/icon-status-saver.png" alt="" width="64" height="64" loading="lazy"><span><strong>Status Saver</strong><small>Save statuses to your phone, photos and videos, in a few taps.</small></span><em>View</em></a><a href="/apps/waraq-scanner/"><img src="/apps/istiqamah/icon-waraq.png" alt="" width="64" height="64" loading="lazy"><span><strong>Waraq Scanner</strong><small>Scan documents with your camera and turn them into clean PDFs you can share.</small></span><em>View</em></a></div>
+      </div>
+    </section>
+</div>
     <section class="finale">
       <div class="wrap">
         <p class="eyebrow">// agency</p><h2>Need something built<span class="dot">?</span></h2>
